@@ -1,1 +1,46 @@
-7
+{
+  "modules": [
+    {
+      "id": "hotel-checkout-chat",
+      "title": "18 · 飯店退房與寄物",
+      "sentences": [
+        { "id": "co-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "We’re all set to check out whenever you’re ready.", "zh": "我們準備好退房了，你方便就可以。", "context": "走到櫃檯的輕鬆開場。" },
+        { "id": "co-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "We had such a comfortable stay—thanks for everything!", "zh": "我們住得很舒服，謝謝你們這幾天的照顧！", "context": "退房時留給飯店人員的好印象。" },
+        { "id": "co-3", "tone": "pro", "toneLabel": "得體專業", "en": "Could you email the itemized receipt to this address?", "zh": "請問可以把明細收據寄到這個信箱嗎？", "context": "差旅報帳時必備。" }
+      ],
+      "vocab": [
+        { "word": "all set", "pos": "phrase", "meaning": "準備好了", "example": "I’m all set for the flight." },
+        { "word": "itemized receipt", "pos": "noun", "meaning": "明細收據", "example": "Accounting needs an itemized receipt for the hotel." }
+      ],
+      "quiz": {
+        "id": "q-co",
+        "prompt": "出差報帳需要「逐項列出的明細收據」，英文怎麼說？",
+        "options": [
+          { "text": "A. itemized receipt", "correct": true, "feedback": "答對了！飯店與餐廳都很常用這個詞。" },
+          { "text": "B. story paper", "correct": false, "feedback": "不是正確用語。" }
+        ]
+      }
+    },
+    {
+      "id": "transit-rideshare",
+      "title": "19 · 叫車與市區移動",
+      "sentences": [
+        { "id": "tr-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "I’ll call a ride so we don’t have to haul our bags.", "zh": "我叫台車吧，這樣我們不用拖著行李走。", "context": "與旅伴討論交通方式。" },
+        { "id": "tr-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Take your time—traffic looks pretty light right now.", "zh": "慢慢來沒關係，現在路況看起來滿順的。", "context": "安撫同行親友不用趕。" },
+        { "id": "tr-3", "tone": "pro", "toneLabel": "得體專業", "en": "The pickup spot is just around the corner by the main entrance.", "zh": "上車點就在主入口轉角處。", "context": "跟司機或同行人確認集合點。" }
+      ],
+      "vocab": [
+        { "word": "haul", "pos": "verb", "meaning": "費力拖拉、搬運", "example": "I didn’t want to haul two suitcases up the stairs." },
+        { "word": "pickup spot", "pos": "noun", "meaning": "上車點、接送處", "example": "Let’s meet at the rideshare pickup spot." }
+      ],
+      "quiz": {
+        "id": "q-tr",
+        "prompt": "形容「現在交通很順暢、沒塞車」，哪句最自然？",
+        "options": [
+          { "text": "A. Traffic looks pretty light.", "correct": true, "feedback": "答對了！light traffic 是車流順暢，heavy traffic 是塞車。" },
+          { "text": "B. Traffic looks very skinny.", "correct": false, "feedback": "不用 skinny 形容車流。" }
+        ]
+      }
+    }
+  ]
+}
