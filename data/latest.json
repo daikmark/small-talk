@@ -1,7 +1,160 @@
 {
   "date": "2026-12-31",
-  "source": "fallback",
+  "source": "gemini-ready-seed",
   "title": "每日英文 Small Talk 練習（每日自動更新版）",
-  "subtitle": "固定網址自動讀取 data/latest.json · 支援 Web Speech API、雲端 TTS 備援。",
-  "modules": []
+  "subtitle": "固定網址自動讀取 data/latest.json · 支援 Web Speech API 與快取破壞",
+  "modules": [
+    {
+      "id": "shows-media",
+      "title": "01 · 影集與休閒",
+      "badge": 3,
+      "sentences": [
+        {
+          "id": "s1",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "Have you been binge-watching anything good lately?",
+          "zh": "你最近有在狂追什麼好看的劇嗎？",
+          "context": "binge-watch 指一口氣連看好幾集。"
+        },
+        {
+          "id": "s2",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "I got totally hooked after the first episode.",
+          "zh": "我看完第一集就整個入迷停不下來了。",
+          "context": "get hooked 形容被影集或書深深吸引。"
+        },
+        {
+          "id": "s3",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "No spoilers, please—I’m still catching up!",
+          "zh": "拜託不要爆雷，我還在補進度中！",
+          "context": "笑著提醒同事別劇透。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "binge-watch",
+          "pos": "verb",
+          "meaning": "追劇（一口氣連看多集）",
+          "example": "We binge-watched the whole season over the weekend."
+        },
+        {
+          "word": "hooked",
+          "pos": "adjective",
+          "meaning": "著迷的、上癮的",
+          "example": "I’m completely hooked on this new sci-fi series."
+        },
+        {
+          "word": "spoiler",
+          "pos": "noun",
+          "meaning": "劇透、爆雷",
+          "example": "Don’t worry, I won’t drop any spoilers."
+        }
+      ],
+      "quiz": {
+        "id": "q1",
+        "prompt": "同事聊到你還沒看完的熱門影集，你想笑著說「先別爆雷，我還在追進度！」，哪一句最自然？",
+        "options": [
+          { "text": "A. Please do not tell me the end because I did not finish.", "correct": false, "feedback": "語氣太生硬且不夠道地。" },
+          { "text": "B. No spoilers, please—I’m still catching up!", "correct": true, "feedback": "答對了！No spoilers 加上 catching up 最自然。" },
+          { "text": "C. Keep the story secret from my ears.", "correct": false, "feedback": "secret 無法用來表達劇透。" }
+        ]
+      }
+    },
+    {
+      "id": "coffee-breaks",
+      "title": "02 · 茶水間與咖啡",
+      "badge": 2,
+      "sentences": [
+        {
+          "id": "s4",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "Running on caffeine today?",
+          "zh": "今天是靠咖啡因撐場嗎？",
+          "context": "早茶或咖啡機旁很自然的開場。"
+        },
+        {
+          "id": "s5",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "I’m grabbing a quick coffee before the sync—need anything?",
+          "zh": "開同步會前我去買杯咖啡，你要順便帶什麼嗎？",
+          "context": "展現親切與團隊默契。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "sync",
+          "pos": "noun",
+          "meaning": "同步會議、對齊進度",
+          "example": "Let’s do a quick sync after lunch."
+        },
+        {
+          "word": "refill",
+          "pos": "noun/verb",
+          "meaning": "續杯、補滿",
+          "example": "I need a coffee refill."
+        }
+      ],
+      "quiz": {
+        "id": "q2",
+        "prompt": "想在會前問同事要不要一起買咖啡，哪一句最自然？",
+        "options": [
+          { "text": "A. Do you require liquid energy?", "correct": false, "feedback": "過於生硬。" },
+          { "text": "B. I’m grabbing a quick coffee—need anything?", "correct": true, "feedback": "答對了！口語自然且親切。" },
+          { "text": "C. Coffee is mandatory for my survival.", "correct": false, "feedback": "比較像玩笑誇飾，不適合當邀約。" }
+        ]
+      }
+    },
+    {
+      "id": "weekend-plans",
+      "title": "03 · 週末與旅行",
+      "badge": 2,
+      "sentences": [
+        {
+          "id": "s6",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "Do you have any fun plans for the long weekend?",
+          "zh": "連假你有安排什麼好玩的行程嗎？",
+          "context": "週四、週五最實用的破冰句。"
+        },
+        {
+          "id": "s7",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "I’m hoping to just recharge and try a new cafe.",
+          "zh": "我打算好好充個電，順便去試一家新咖啡廳。",
+          "context": "不想講太細的行程時很好用。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "recharge",
+          "pos": "verb",
+          "meaning": "充電、恢復精力",
+          "example": "I need a quiet Sunday to recharge."
+        },
+        {
+          "word": "itinerary",
+          "pos": "noun",
+          "meaning": "行程表",
+          "example": "We haven’t locked in our itinerary yet."
+        }
+      ],
+      "quiz": {
+        "id": "q3",
+        "prompt": "想用自然口氣問同事連假安排，哪一句最適合？",
+        "options": [
+          { "text": "A. State your holiday movements.", "correct": false, "feedback": "像盤問，不像聊天。" },
+          { "text": "B. Do you have any fun plans for the long weekend?", "correct": true, "feedback": "答對了！親切自然。" },
+          { "text": "C. Are you exiting the city limits?", "correct": false, "feedback": "過於官僚或機械。" }
+        ]
+      }
+    }
+  ]
 }
