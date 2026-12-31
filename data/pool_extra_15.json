@@ -1,1 +1,46 @@
-15
+{
+  "modules": [
+    {
+      "id": "housewarming-gift-chat",
+      "title": "34 · 挑禮物與送禮心意",
+      "sentences": [
+        { "id": "hg-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "I figured something practical beats another knickknack.", "zh": "我覺得實用的東西比小擺設耐看多了。", "context": "聊挑禮物的想法。" },
+        { "id": "hg-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "It’s the thought that counts—and you really nailed their taste.", "zh": "心意最重要，而且你超精準抓到他們的品味。", "context": "稱讚別人挑禮物很用心。" },
+        { "id": "hg-3", "tone": "pro", "toneLabel": "得體專業", "en": "A classic, understated piece usually fits any style best.", "zh": "經典低調的款式通常最能融入各種風格。", "context": "給送禮建議時很得體。" }
+      ],
+      "vocab": [
+        { "word": "understated", "pos": "adj", "meaning": "低調內斂的", "example": "I prefer understated packaging." },
+        { "word": "nail", "pos": "verb", "meaning": "精準掌握、做得超到位", "example": "You totally nailed the color choice." }
+      ],
+      "quiz": {
+        "id": "q-hg",
+        "prompt": "想誇獎對方「挑得超準、完全對味」，口語可以用哪個動詞？",
+        "options": [
+          { "text": "A. nailed", "correct": true, "feedback": "答對了！nail it 在口語裡就是精準命中。" },
+          { "text": "B. hammered", "correct": false, "feedback": "不是這個意思。" }
+        ]
+      }
+    },
+    {
+      "id": "declutter-weekend-chat",
+      "title": "35 · 斷捨離與桌面整理",
+      "sentences": [
+        { "id": "dw-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Clearing off my desk always tricks my brain into focusing.", "zh": "把桌面清乾淨總能騙大腦進入專心模式。", "context": "聊整理習慣。" },
+        { "id": "dw-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "One drawer at a time—no need to overhaul the whole place.", "zh": "一次清一個抽屜就好，不用一次大翻修。", "context": "給正在整理的人一點鼓勵。" },
+        { "id": "dw-3", "tone": "pro", "toneLabel": "得體專業", "en": "Keeping only active cables and notes cuts down daily friction.", "zh": "只留目前在用的線材與筆記，能減少每天的摩擦成本。", "context": "聊工作區效率。" }
+      ],
+      "vocab": [
+        { "word": "overhaul", "pos": "verb", "meaning": "徹底改造、大翻修", "example": "We don’t need to overhaul the whole workflow today." },
+        { "word": "friction", "pos": "noun", "meaning": "阻力、摩擦成本", "example": "Shorter checklists reduce friction." }
+      ],
+      "quiz": {
+        "id": "q-dw",
+        "prompt": "想說「不用一次大翻修」，哪個字最貼切？",
+        "options": [
+          { "text": "A. overhaul", "correct": true, "feedback": "答對了！overhaul 指全面檢修或大改造。" },
+          { "text": "B. repaint", "correct": false, "feedback": "repaint 單指重新油漆。" }
+        ]
+      }
+    }
+  ]
+}
