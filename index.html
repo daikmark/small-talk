@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#2c1f18" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Small Talk Studio · 每日英文練習</title>
 <style>
@@ -366,7 +366,11 @@ else break;
 }
 return { doneModules, total: modules.length, pct, streak: Math.max(streak, 1) };
 }
-function stripLeadingNumber(t) { return String(t || "").replace(/^\s*\d+\s*[·．.-、:：]?\s*/u, "").trim(); }
+function stripLeadingNumber(t) {
+const s = String(t || "").trim();
+const match = s.match(/^\d+\s*[·．.-、:：]?\s*/);
+return match ? s.slice(match[0].length).trim() : s;
+}
 function classifyTopic(text) {
 if (/手沖|咖啡|茶飲|茶/.test(text)) return { icon: "☕", label: "咖啡" };
 if (/賽車|F1/i.test(text)) return { icon: "🏎️", label: "賽車" };
