@@ -1,305 +1,305 @@
 {
   "date": "2026-12-31",
-  "source": "pool-180d-cooldown (5/10 in 180d)",
+  "source": "pool-180d-cooldown (5/20 in 180d)",
   "title": "每日英文 Small Talk 練習（每日自動更新版）",
   "subtitle": "固定網址自動讀取 data/latest.json · 目標 180 天不重複",
   "modules": [
     {
-      "id": "post-meeting-wrap",
-      "title": "06 · 跨部門會議收尾",
+      "id": "long-weekend-plans",
+      "title": "24 · 連假與出遊計畫",
       "sentences": [
         {
-          "id": "pmw-1",
+          "id": "lw-1",
           "tone": "casual",
           "toneLabel": "輕鬆自然",
-          "en": "Alright, let’s not keep everyone much longer.",
-          "zh": "好啦，就不耽誤大家太久了。",
-          "context": "會議接近尾聲時的自然收尾。"
+          "en": "Are you heading out of town for the long weekend?",
+          "zh": "這個連假你有要出去玩嗎？",
+          "context": "連假前最常聊的話題。"
         },
         {
-          "id": "pmw-2",
+          "id": "lw-2",
           "tone": "warm",
           "toneLabel": "溫暖親切",
-          "en": "Thanks for flagging that early—it saves us a lot of rework.",
-          "zh": "謝謝你提早提醒，幫我們省了好多重工。",
-          "context": "跨團隊協作時很有溫度的肯定。"
+          "en": "Sounds like a great mix of good food and slow mornings.",
+          "zh": "聽起來是美食跟悠閒早晨的完美組合。",
+          "context": "附和別人的旅遊計畫。"
         },
         {
-          "id": "pmw-3",
+          "id": "lw-3",
           "tone": "pro",
           "toneLabel": "得體專業",
-          "en": "I’ll circulate the action items and owners right after this call.",
-          "zh": "會後我會立刻把待辦事項與負責人發給大家。",
-          "context": "收斂共識與責任歸屬。"
+          "en": "I’ll be out of office Monday, so feel free to ping me before Friday afternoon.",
+          "zh": "我週一休假，所以週五下午前有任何事都歡迎先跟我說。",
+          "context": "兼顧禮貌與工作交接。"
         }
       ],
       "vocab": [
         {
-          "word": "rework",
-          "pos": "noun",
-          "meaning": "重工、返工",
-          "example": "Clear specs reduce rework during validation."
+          "word": "head out of town",
+          "pos": "phrase",
+          "meaning": "出城旅遊、離開當地",
+          "example": "We’re heading out of town for a couple of days."
         },
         {
-          "word": "circulate",
+          "word": "out of office",
+          "pos": "phrase",
+          "meaning": "休假中、不在辦公室",
+          "example": "I’ll set my out-of-office reply tonight."
+        }
+      ],
+      "quiz": {
+        "id": "q-lw",
+        "prompt": "想問同事「連假有沒有要出去外縣市玩？」，哪句最自然？",
+        "options": [
+          {
+            "text": "A. Are you heading out of town for the long weekend?",
+            "correct": true,
+            "feedback": "答對了！head out of town 超級道地。"
+          },
+          {
+            "text": "B. Are you exiting the city?",
+            "correct": false,
+            "feedback": "聽起來像在逃難或離開系統。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cars-and-commute",
+      "title": "25 · 開車通勤與路況",
+      "sentences": [
+        {
+          "id": "cc-1",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "The highway was surprisingly smooth this morning.",
+          "zh": "今天早上高速公路意外地順。",
+          "context": "到辦公室的破冰開場。"
+        },
+        {
+          "id": "cc-2",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "Drive safe—looks like rain later tonight.",
+          "zh": "開車小心喔，晚點看起來會下雨。",
+          "context": "下班道別時的貼心提醒。"
+        },
+        {
+          "id": "cc-3",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "I usually leave ten minutes early to avoid the peak-hour bottleneck.",
+          "zh": "我通常會提早十分鐘出門避開尖峰塞車路段。",
+          "context": "聊通勤習慣。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "bottleneck",
+          "pos": "noun",
+          "meaning": "瓶頸、塞車路段",
+          "example": "That merge lane is always a morning bottleneck."
+        },
+        {
+          "word": "peak-hour",
+          "pos": "adj",
+          "meaning": "尖峰時段的",
+          "example": "Peak-hour traffic adds twenty minutes to my drive."
+        }
+      ],
+      "quiz": {
+        "id": "q-cc",
+        "prompt": "形容「容易塞車的瓶頸路段」，最合適的詞是？",
+        "options": [
+          {
+            "text": "A. bottleneck",
+            "correct": true,
+            "feedback": "答對了！職場專案卡點也可以用 bottleneck。"
+          },
+          {
+            "text": "B. cup holder",
+            "correct": false,
+            "feedback": "cup holder 是置杯架。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "local-food-spot",
+      "title": "11 · 餐廳踩點與推薦",
+      "sentences": [
+        {
+          "id": "lf-1",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "That place totally lived up to the hype.",
+          "zh": "那間店真的名不虛傳。",
+          "context": "推薦吃過覺得很讚的店。"
+        },
+        {
+          "id": "lf-2",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "Save room for dessert—I heard their tart is amazing.",
+          "zh": "記得留點胃吃甜點，聽說他們的塔超厲害。",
+          "context": "跟同行親友輕鬆互動。"
+        },
+        {
+          "id": "lf-3",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "I’d be happy to send over a few local dining spots before your visit.",
+          "zh": "在你來訪前我很樂意先傳幾間在地餐廳清單給你。",
+          "context": "接待外國客戶或主管的貼心說法。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "live up to the hype",
+          "pos": "phrase",
+          "meaning": "名不虛傳、符合期待",
+          "example": "The ramen shop really lived up to the hype."
+        },
+        {
+          "word": "save room",
+          "pos": "phrase",
+          "meaning": "留點胃口",
+          "example": "I always save room for coffee and cake."
+        }
+      ],
+      "quiz": {
+        "id": "q-lf",
+        "prompt": "朋友問那間排隊名店值不值得去，你想說「名不虛傳」？",
+        "options": [
+          {
+            "text": "A. It totally lived up to the hype.",
+            "correct": true,
+            "feedback": "答對了！非常道地的口語。"
+          },
+          {
+            "text": "B. It followed the loud noise.",
+            "correct": false,
+            "feedback": "中式直譯。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pickleball-rally",
+      "title": "12 · 運動與球拍閒聊",
+      "sentences": [
+        {
+          "id": "pr-1",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "Nice rally! That shot caught me off guard.",
+          "zh": "好精彩的對抽！剛剛那球嚇我一跳。",
+          "context": "打完一球跟球友互動。"
+        },
+        {
+          "id": "pr-2",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "It’s always more fun when everyone’s just playing to sweat.",
+          "zh": "大家純粹為了流汗開心打球真的比較好玩。",
+          "context": "緩和勝負欲、氣氛更好。"
+        },
+        {
+          "id": "pr-3",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "A midweight paddle feels much easier on the wrist during long games.",
+          "zh": "中等重量的球拍在長時間對打時對手腕友善很多。",
+          "context": "交流裝備挑選心得。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "rally",
+          "pos": "noun",
+          "meaning": "連續對抽、來回球",
+          "example": "That was the longest rally of the match."
+        },
+        {
+          "word": "off guard",
+          "pos": "phrase",
+          "meaning": "措手不及",
+          "example": "The fast drop shot caught me off guard."
+        }
+      ],
+      "quiz": {
+        "id": "q-pr",
+        "prompt": "對方打出一記讓你「措手不及」的球，怎麼說？",
+        "options": [
+          {
+            "text": "A. That shot caught me off guard.",
+            "correct": true,
+            "feedback": "答對了！catch someone off guard 非常實用。"
+          },
+          {
+            "text": "B. That shot took my guard away.",
+            "correct": false,
+            "feedback": "不是慣用片語。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "weekend-recharge",
+      "title": "13 · 週末充電與慢活",
+      "sentences": [
+        {
+          "id": "wr-1",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "Any plans to unplug this weekend?",
+          "zh": "這週末有打算放空、不上網嗎？",
+          "context": "週五聊天很自然的開場。"
+        },
+        {
+          "id": "wr-2",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "Sometimes doing nothing at all is the best reset.",
+          "zh": "有時候什麼都不做，反而是最好的重開機。",
+          "context": "附和同事想休息的心情。"
+        },
+        {
+          "id": "wr-3",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "Hope you get some real downtime before Monday kicks off.",
+          "zh": "希望週一開工前你能好好喘口氣。",
+          "context": "對主管或客戶也很合適的祝福。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "unplug",
           "pos": "verb",
-          "meaning": "傳閱、分發",
-          "example": "Please circulate the deck before noon."
+          "meaning": "斷開螢幕、放空休息",
+          "example": "I try to unplug on Sunday afternoons."
+        },
+        {
+          "word": "downtime",
+          "pos": "noun",
+          "meaning": "休息時間、停機空檔",
+          "example": "Travel days still need a bit of downtime."
         }
       ],
       "quiz": {
-        "id": "q-pmw",
-        "prompt": "會議結束要同步後續行動清單，哪句最得體？",
+        "id": "q-wr",
+        "prompt": "想祝夥伴週末有真正的休息時間，最適合用哪個詞？",
         "options": [
           {
-            "text": "A. I’ll circulate the action items and owners right after this call.",
+            "text": "A. downtime",
             "correct": true,
-            "feedback": "答對了！清楚交代行動項與負責人。"
+            "feedback": "答對了！downtime 在口語裡很常指喘息時間。"
           },
           {
-            "text": "B. Everybody knows what to do, probably.",
+            "text": "B. overtime",
             "correct": false,
-            "feedback": "缺乏明確對齊。"
-          }
-        ]
-      }
-    },
-    {
-      "id": "schedule-alignment",
-      "title": "07 · 職場時程對齊",
-      "sentences": [
-        {
-          "id": "sa-1",
-          "tone": "casual",
-          "toneLabel": "輕鬆自然",
-          "en": "Are we still on track for Friday?",
-          "zh": "我們週五的進度還照常嗎？",
-          "context": "快速確認專案是否如期。"
-        },
-        {
-          "id": "sa-2",
-          "tone": "warm",
-          "toneLabel": "溫暖親切",
-          "en": "Let me know if you need a hand clearing any blockers.",
-          "zh": "如果有卡關的地方需要幫忙，隨時跟我說。",
-          "context": "展現支持與合作意願。"
-        },
-        {
-          "id": "sa-3",
-          "tone": "pro",
-          "toneLabel": "得體專業",
-          "en": "We may need a two-day buffer to finalize the verification report.",
-          "zh": "我們可能需要兩天的緩衝時間來定稿驗證報告。",
-          "context": "專業且提前預警風險。"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "blocker",
-          "pos": "noun",
-          "meaning": "阻礙、卡點",
-          "example": "Let’s escalate this blocker to the manager today."
-        },
-        {
-          "word": "buffer",
-          "pos": "noun",
-          "meaning": "緩衝時間",
-          "example": "Always build a small buffer into your timeline."
-        }
-      ],
-      "quiz": {
-        "id": "q-sa",
-        "prompt": "想表達「進度需要預留一點緩衝時間」，最適合用哪個詞？",
-        "options": [
-          {
-            "text": "A. buffer",
-            "correct": true,
-            "feedback": "答對了！buffer 就是緩衝期。"
-          },
-          {
-            "text": "B. deadline",
-            "correct": false,
-            "feedback": "deadline 是截止日。"
-          }
-        ]
-      }
-    },
-    {
-      "id": "hotel-checkin-chat",
-      "title": "08 · 飯店入住與寄放",
-      "sentences": [
-        {
-          "id": "hc-1",
-          "tone": "casual",
-          "toneLabel": "輕鬆自然",
-          "en": "Is it alright if we leave our bags here for a bit?",
-          "zh": "我們可以先把行李寄放在這裡一下嗎？",
-          "context": "提早抵達飯店時最常用的口語。"
-        },
-        {
-          "id": "hc-2",
-          "tone": "warm",
-          "toneLabel": "溫暖親切",
-          "en": "Thanks so much—we’re really excited to explore the neighborhood.",
-          "zh": "太感謝了，我們很期待逛逛這附近。",
-          "context": "拉近與櫃檯人員的互動。"
-        },
-        {
-          "id": "hc-3",
-          "tone": "pro",
-          "toneLabel": "得體專業",
-          "en": "Could we request a quiet room on a higher floor, if available?",
-          "zh": "請問如果方便的話，可以安排高樓層安靜一點的房間嗎？",
-          "context": "禮貌提出住宿偏好。"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "neighborhood",
-          "pos": "noun",
-          "meaning": "街區、附近一帶",
-          "example": "This neighborhood has great coffee shops."
-        },
-        {
-          "word": "available",
-          "pos": "adj",
-          "meaning": "可用的、有空的",
-          "example": "Early check-in is available upon request."
-        }
-      ],
-      "quiz": {
-        "id": "q-hc",
-        "prompt": "想禮貌詢問能否先寄放行李，哪句最自然？",
-        "options": [
-          {
-            "text": "A. Is it alright if we leave our bags here for a bit?",
-            "correct": true,
-            "feedback": "答對了！口語自然又禮貌。"
-          },
-          {
-            "text": "B. Hold my luggage right now.",
-            "correct": false,
-            "feedback": "語氣過於命令。"
-          }
-        ]
-      }
-    },
-    {
-      "id": "airport-seat-chat",
-      "title": "09 · 機場候機與選位",
-      "sentences": [
-        {
-          "id": "as-1",
-          "tone": "casual",
-          "toneLabel": "輕鬆自然",
-          "en": "I always grab a window seat when the weather’s clear.",
-          "zh": "天氣好的時候我都會選靠窗位。",
-          "context": "跟旅伴聊搭機習慣。"
-        },
-        {
-          "id": "as-2",
-          "tone": "warm",
-          "toneLabel": "溫暖親切",
-          "en": "Hope you have a smooth flight and a great trip!",
-          "zh": "祝你飛行順利、旅途愉快！",
-          "context": "送行或跟同機乘客道別。"
-        },
-        {
-          "id": "as-3",
-          "tone": "pro",
-          "toneLabel": "得體專業",
-          "en": "Let’s double-check the gate number before heading to the lounge.",
-          "zh": "我們去貴賓室前先再確認一次登機門號碼吧。",
-          "context": "差旅同行的貼心提醒。"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "window seat",
-          "pos": "noun",
-          "meaning": "靠窗座位",
-          "example": "I prefer a window seat on morning flights."
-        },
-        {
-          "word": "smooth",
-          "pos": "adj",
-          "meaning": "平穩的、順利的",
-          "example": "We had a really smooth landing."
-        }
-      ],
-      "quiz": {
-        "id": "q-as",
-        "prompt": "祝對方「飛行順利」，最道地的說法是？",
-        "options": [
-          {
-            "text": "A. Have a smooth flight!",
-            "correct": true,
-            "feedback": "答對了！smooth flight 是母語人士最常用說法。"
-          },
-          {
-            "text": "B. Have a flat airplane!",
-            "correct": false,
-            "feedback": "沒有這種表達喔。"
-          }
-        ]
-      }
-    },
-    {
-      "id": "pour-over-notes",
-      "title": "10 · 手沖咖啡風味閒聊",
-      "sentences": [
-        {
-          "id": "po-1",
-          "tone": "casual",
-          "toneLabel": "輕鬆自然",
-          "en": "This roast is super smooth—barely any bitterness.",
-          "zh": "這支烘焙喝起來很順口，幾乎不苦。",
-          "context": "跟朋友或咖啡師分享口感。"
-        },
-        {
-          "id": "po-2",
-          "tone": "warm",
-          "toneLabel": "溫暖親切",
-          "en": "Nothing beats a slow pour-over on a quiet morning.",
-          "zh": "安靜的早晨配一杯手沖最棒了。",
-          "context": "聊早上的生活儀式感。"
-        },
-        {
-          "id": "po-3",
-          "tone": "pro",
-          "toneLabel": "得體專業",
-          "en": "Do you have a light-to-medium roast with a clean finish?",
-          "zh": "請問你們有尾韻乾淨的中淺焙豆子嗎？",
-          "context": "在精品咖啡店點單時很道地。"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "bitterness",
-          "pos": "noun",
-          "meaning": "苦味",
-          "example": "A lower water temperature reduces bitterness."
-        },
-        {
-          "word": "finish",
-          "pos": "noun",
-          "meaning": "尾韻、餘韻",
-          "example": "This coffee has a bright citrus finish."
-        }
-      ],
-      "quiz": {
-        "id": "q-po",
-        "prompt": "想形容咖啡喝起來「尾韻乾淨」，哪個詞最貼切？",
-        "options": [
-          {
-            "text": "A. a clean finish",
-            "correct": true,
-            "feedback": "答對了！finish 在咖啡與紅酒裡就是尾韻。"
-          },
-          {
-            "text": "B. a clean ending",
-            "correct": false,
-            "feedback": "ending 通常指故事或電影結局。"
+            "feedback": "overtime 是加班。"
           }
         ]
       }
