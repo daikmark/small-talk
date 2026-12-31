@@ -1,1 +1,46 @@
-3
+{
+  "modules": [
+    {
+      "id": "pour-over-notes",
+      "title": "10 · 手沖咖啡風味閒聊",
+      "sentences": [
+        { "id": "po-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "This roast is super smooth—barely any bitterness.", "zh": "這支烘焙喝起來很順口，幾乎不苦。", "context": "跟朋友或咖啡師分享口感。" },
+        { "id": "po-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Nothing beats a slow pour-over on a quiet morning.", "zh": "安靜的早晨配一杯手沖最棒了。", "context": "聊早上的生活儀式感。" },
+        { "id": "po-3", "tone": "pro", "toneLabel": "得體專業", "en": "Do you have a light-to-medium roast with a clean finish?", "zh": "請問你們有尾韻乾淨的中淺焙豆子嗎？", "context": "在精品咖啡店點單時很道地。" }
+      ],
+      "vocab": [
+        { "word": "bitterness", "pos": "noun", "meaning": "苦味", "example": "A lower water temperature reduces bitterness." },
+        { "word": "finish", "pos": "noun", "meaning": "尾韻、餘韻", "example": "This coffee has a bright citrus finish." }
+      ],
+      "quiz": {
+        "id": "q-po",
+        "prompt": "想形容咖啡喝起來「尾韻乾淨」，哪個詞最貼切？",
+        "options": [
+          { "text": "A. a clean finish", "correct": true, "feedback": "答對了！finish 在咖啡與紅酒裡就是尾韻。" },
+          { "text": "B. a clean ending", "correct": false, "feedback": "ending 通常指故事或電影結局。" }
+        ]
+      }
+    },
+    {
+      "id": "local-food-spot",
+      "title": "11 · 餐廳踩點與推薦",
+      "sentences": [
+        { "id": "lf-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "That place totally lived up to the hype.", "zh": "那間店真的名不虛傳。", "context": "推薦吃過覺得很讚的店。" },
+        { "id": "lf-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Save room for dessert—I heard their tart is amazing.", "zh": "記得留點胃吃甜點，聽說他們的塔超厲害。", "context": "跟同行親友輕鬆互動。" },
+        { "id": "lf-3", "tone": "pro", "toneLabel": "得體專業", "en": "I’d be happy to send over a few local dining spots before your visit.", "zh": "在你來訪前我很樂意先傳幾間在地餐廳清單給你。", "context": "接待外國客戶或主管的貼心說法。" }
+      ],
+      "vocab": [
+        { "word": "live up to the hype", "pos": "phrase", "meaning": "名不虛傳、符合期待", "example": "The ramen shop really lived up to the hype." },
+        { "word": "save room", "pos": "phrase", "meaning": "留點胃口", "example": "I always save room for coffee and cake." }
+      ],
+      "quiz": {
+        "id": "q-lf",
+        "prompt": "朋友問那間排隊名店值不值得去，你想說「名不虛傳」？",
+        "options": [
+          { "text": "A. It totally lived up to the hype.", "correct": true, "feedback": "答對了！非常道地的口語。" },
+          { "text": "B. It followed the loud noise.", "correct": false, "feedback": "中式直譯。" }
+        ]
+      }
+    }
+  ]
+}
