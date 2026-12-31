@@ -34,7 +34,14 @@
     }
 
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "Noto Sans TC", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "Noto Sans TC", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
 
     .app {
       min-height: 100dvh;
@@ -80,7 +87,13 @@
     .streak-metric strong { display: block; font-size: 20px; color: #fff; }
     .streak-metric span { font-size: 12px; color: rgba(226, 232, 240, 0.72); }
 
-    .nav-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: rgba(226, 232, 240, 0.55); padding: 0 8px; }
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(226, 232, 240, 0.55);
+      padding: 0 8px;
+    }
     .module-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
 
     .module-btn {
@@ -180,7 +193,13 @@
     .progress-wrap { display: grid; gap: 8px; }
     .progress-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--muted); }
     .progress-bar { height: 9px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand), var(--accent)); border-radius: 999px; transition: width 0.35s ease; }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
 
     /* Section */
     .section-head {
@@ -204,7 +223,11 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .tone-tab.active { background: var(--brand-soft); color: var(--brand); border-color: rgba(37, 99, 235, 0.28); }
+    .tone-tab.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: rgba(37, 99, 235, 0.28);
+    }
 
     /* Sentences */
     .cards { display: grid; gap: 14px; }
@@ -229,7 +252,13 @@
     .en-text { font-size: clamp(17px, 2.2vw, 21px); font-weight: 750; line-height: 1.45; margin: 0 0 8px; color: var(--ink); }
     .zh-text { font-size: 15px; color: #334155; margin: 0 0 10px; }
     .zh-hidden .zh-text { filter: blur(6px); user-select: none; }
-    .ctx-text { font-size: 13px; color: var(--muted); background: var(--surface-soft); padding: 10px 12px; border-radius: var(--radius-md); }
+    .ctx-text {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+    }
 
     .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .mini-btn {
@@ -244,20 +273,76 @@
     }
     .mini-btn.checked { background: var(--ok-soft); color: var(--ok); border-color: rgba(5, 150, 105, 0.25); }
 
-    /* Vocab */
-    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    /* Vocab 3D Flip Cards */
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .vocab-scene {
+      perspective: 1000px;
+      min-height: 164px;
+      cursor: pointer;
+    }
+    .vocab-scene:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.45);
+      outline-offset: 3px;
+      border-radius: var(--radius-lg);
+    }
     .vocab-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 164px;
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .vocab-scene.is-flipped .vocab-card { transform: rotateY(180deg); }
+    .vocab-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       padding: 18px;
       box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vocab-face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 100%);
+      color: #f8fafc;
+      border-color: rgba(147, 197, 253, 0.25);
     }
     .vocab-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .vocab-word { font-size: 17px; font-weight: 800; color: var(--brand); }
+    .vocab-word { font-size: 18px; font-weight: 800; color: var(--brand); }
+    .vocab-face.back .vocab-word { color: #93c5fd; font-size: 14px; }
     .vocab-pos { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .vocab-meaning { margin: 8px 0; font-size: 14px; font-weight: 700; }
-    .vocab-ex { font-size: 13px; color: var(--muted); line-height: 1.5; font-style: italic; }
+    .vocab-face.back .vocab-pos { color: rgba(226, 232, 240, 0.75); }
+    .vocab-meaning { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .vocab-ex { font-size: 14px; line-height: 1.55; color: #f1f5f9; font-style: italic; margin: 0; }
+    .vocab-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .vocab-face.back .vocab-foot { color: rgba(226, 232, 240, 0.8); }
+    .vocab-speak {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vocab-speak:hover { background: rgba(255, 255, 255, 0.24); }
 
     /* Quiz */
     .quiz-card {
@@ -287,7 +372,7 @@
     .opt-btn.wrong { background: var(--err-soft); border-color: var(--err); color: #991b1b; }
     .quiz-feedback { margin-top: 12px; font-size: 14px; font-weight: 700; min-height: 20px; }
 
-    /* Mobile horizontal capsule layout */
+    /* Mobile 5-column capsule layout */
     @media (max-width: 900px) {
       .app { grid-template-columns: 1fr; }
       .sidebar {
@@ -303,23 +388,39 @@
       .streak-box, .nav-label, .brand p { display: none; }
       .brand h1 { font-size: 16px; margin: 0; }
       .brand-row { display: flex; align-items: center; justify-content: space-between; }
+
       .module-list {
-        flex-direction: row;
-        gap: 8px;
-        overflow-x: auto;
-        padding-bottom: 2px;
-        scrollbar-width: none;
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        overflow-x: visible !important;
+        padding-bottom: 0 !important;
       }
-      .module-list::-webkit-scrollbar { display: none; }
       .module-btn {
-        flex: 0 0 auto;
-        white-space: nowrap;
-        padding: 8px 13px;
-        border-radius: 999px;
-        font-size: 13px;
-        background: rgba(255, 255, 255, 0.1);
+        width: 100% !important;
+        min-width: 0 !important;
+        justify-content: center !important;
+        padding: 8px 4px !important;
+        border-radius: 12px !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
+        background: rgba(255, 255, 255, 0.12) !important;
       }
-      .module-btn .badge { display: none; }
+      .module-btn.active {
+        background: #ffffff !important;
+        color: var(--ink) !important;
+      }
+      .module-btn .mod-title-full { display: none; }
+      .module-btn .mod-num-only { display: inline; }
+      .module-btn .badge, .module-btn .done-dot { display: none !important; }
+
+      .tone-tabs {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .tone-tab { text-align: center; padding: 7px 4px; }
+
       .main { padding: 14px 14px 48px; }
       .hero { padding: 18px; border-radius: 18px; }
     }
@@ -514,17 +615,21 @@
       document.getElementById("progressText").textContent = `${stats.pct}%`;
       document.getElementById("progressFill").style.width = `${stats.pct}%`;
 
-      // Sidebar / Capsule list
+      // Sidebar / Mobile 5-column capsule list
       const listEl = document.getElementById("moduleList");
       listEl.innerHTML = "";
       modules.forEach((m, idx) => {
         const k = m.id || String(idx);
         const isDone = practicedSet.has(k) || Object.values((dayState.quiz || {})[k] || {}).some(Boolean);
+        const titleText = m.title || `主題 ${idx + 1}`;
+        const numMatch = titleText.match(/^\d+/);
+        const shortNum = numMatch ? numMatch[0] : String(idx + 1).padStart(2, "0");
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `module-btn ${idx === activeModIdx ? "active" : ""} ${isDone ? "done" : ""}`;
         btn.innerHTML = `
-          <span>${m.title || `主題 ${idx + 1}`}</span>
+          <span class="mod-title-full">${titleText}</span>
+          <span class="mod-num-only" style="display:none;">${shortNum}</span>
           <span class="module-meta">
             <span class="done-dot"></span>
             <span class="badge">${(m.sentences || []).length}</span>
@@ -572,20 +677,64 @@
         cardsEl.appendChild(card);
       });
 
-      // Vocab
+      // Vocab (3D Flip Cards)
       const vocabEl = document.getElementById("vocabCards");
       vocabEl.innerHTML = "";
       (mod.vocab || []).forEach(v => {
-        const div = document.createElement("div");
-        div.className = "vocab-card";
-        div.innerHTML = `
-          <div class="vocab-head">
-            <span class="vocab-word">${v.word || ""}</span>
-            <span class="vocab-pos">${v.pos || ""}</span>
-          </div>
-          <div class="vocab-meaning">${v.meaning || ""}</div>
-          <div class="vocab-ex">${v.example || ""}</div>`;
-        vocabEl.appendChild(div);
+        const scene = document.createElement("div");
+        scene.className = "vocab-scene";
+        scene.tabIndex = 0;
+        scene.setAttribute("role", "button");
+        scene.setAttribute("aria-pressed", "false");
+        scene.innerHTML = `
+          <div class="vocab-card">
+            <div class="vocab-face front">
+              <div>
+                <div class="vocab-head">
+                  <span class="vocab-word">${v.word || ""}</span>
+                  <span class="vocab-pos">${v.pos || ""}</span>
+                </div>
+                <div class="vocab-meaning" style="margin-top:8px;">${v.meaning || ""}</div>
+              </div>
+              <div class="vocab-foot">
+                <span>點一下翻面看例句</span>
+                <span>↻</span>
+              </div>
+            </div>
+            <div class="vocab-face back">
+              <div>
+                <div class="vocab-head">
+                  <span class="vocab-word">${v.word || ""} · EXAMPLE</span>
+                  <span class="vocab-pos">${v.pos || ""}</span>
+                </div>
+                <p class="vocab-ex" style="margin-top:8px;">“${v.example || ""}”</p>
+              </div>
+              <div class="vocab-foot">
+                <button class="vocab-speak" type="button">🔊 朗讀例句</button>
+                <span>再點一下翻回</span>
+              </div>
+            </div>
+          </div>`;
+
+        const toggleFlip = () => {
+          const flipped = scene.classList.toggle("is-flipped");
+          scene.setAttribute("aria-pressed", String(flipped));
+        };
+        scene.onclick = toggleFlip;
+        scene.onkeydown = (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleFlip();
+          }
+        };
+        const speakBtn = scene.querySelector(".vocab-speak");
+        if (speakBtn) {
+          speakBtn.onclick = (e) => {
+            e.stopPropagation();
+            speak(v.example || v.word || "");
+          };
+        }
+        vocabEl.appendChild(scene);
       });
 
       // Quiz
