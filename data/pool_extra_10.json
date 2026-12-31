@@ -1,1 +1,46 @@
-10
+{
+  "modules": [
+    {
+      "id": "long-weekend-plans",
+      "title": "24 · 連假與出遊計畫",
+      "sentences": [
+        { "id": "lw-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Are you heading out of town for the long weekend?", "zh": "這個連假你有要出去玩嗎？", "context": "連假前最常聊的話題。" },
+        { "id": "lw-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Sounds like a great mix of good food and slow mornings.", "zh": "聽起來是美食跟悠閒早晨的完美組合。", "context": "附和別人的旅遊計畫。" },
+        { "id": "lw-3", "tone": "pro", "toneLabel": "得體專業", "en": "I’ll be out of office Monday, so feel free to ping me before Friday afternoon.", "zh": "我週一休假，所以週五下午前有任何事都歡迎先跟我說。", "context": "兼顧禮貌與工作交接。" }
+      ],
+      "vocab": [
+        { "word": "head out of town", "pos": "phrase", "meaning": "出城旅遊、離開當地", "example": "We’re heading out of town for a couple of days." },
+        { "word": "out of office", "pos": "phrase", "meaning": "休假中、不在辦公室", "example": "I’ll set my out-of-office reply tonight." }
+      ],
+      "quiz": {
+        "id": "q-lw",
+        "prompt": "想問同事「連假有沒有要出去外縣市玩？」，哪句最自然？",
+        "options": [
+          { "text": "A. Are you heading out of town for the long weekend?", "correct": true, "feedback": "答對了！head out of town 超級道地。" },
+          { "text": "B. Are you exiting the city?", "correct": false, "feedback": "聽起來像在逃難或離開系統。" }
+        ]
+      }
+    },
+    {
+      "id": "cars-and-commute",
+      "title": "25 · 開車通勤與路況",
+      "sentences": [
+        { "id": "cc-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "The highway was surprisingly smooth this morning.", "zh": "今天早上高速公路意外地順。", "context": "到辦公室的破冰開場。" },
+        { "id": "cc-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Drive safe—looks like rain later tonight.", "zh": "開車小心喔，晚點看起來會下雨。", "context": "下班道別時的貼心提醒。" },
+        { "id": "cc-3", "tone": "pro", "toneLabel": "得體專業", "en": "I usually leave ten minutes early to avoid the peak-hour bottleneck.", "zh": "我通常會提早十分鐘出門避開尖峰塞車路段。", "context": "聊通勤習慣。" }
+      ],
+      "vocab": [
+        { "word": "bottleneck", "pos": "noun", "meaning": "瓶頸、塞車路段", "example": "That merge lane is always a morning bottleneck." },
+        { "word": "peak-hour", "pos": "adj", "meaning": "尖峰時段的", "example": "Peak-hour traffic adds twenty minutes to my drive." }
+      ],
+      "quiz": {
+        "id": "q-cc",
+        "prompt": "形容「容易塞車的瓶頸路段」，最合適的詞是？",
+        "options": [
+          { "text": "A. bottleneck", "correct": true, "feedback": "答對了！職場專案卡點也可以用 bottleneck。" },
+          { "text": "B. cup holder", "correct": false, "feedback": "cup holder 是置杯架。" }
+        ]
+      }
+    }
+  ]
+}
