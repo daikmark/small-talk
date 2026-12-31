@@ -141,6 +141,7 @@
     }
     .vocab-card { cursor: pointer; transition: transform .12s ease; }
     .vocab-card:hover { transform: translateY(-2px); }
+    .vocab-word-row { display: inline-flex; align-items: center; gap: 4px; }
     .quiz-opt {
       display: block;
       width: 100%;
@@ -155,7 +156,7 @@
     .quiz-opt.ok { border-color: var(--ok); background: #f0fdf4; }
     .quiz-opt.bad { border-color: var(--bad); background: #fef2f2; }
     .feedback { margin-top: 10px; font-size: 13px; color: #334155; }
-    .icon-btn { border: 0; background: transparent; cursor: pointer; font-size: 16px; padding: 2px 6px; }
+    .icon-btn { border: 0; background: transparent; cursor: pointer; font-size: 16px; padding: 2px 6px; vertical-align: middle; }
     @media (max-width: 780px) {
       body { flex-direction: column; }
       aside { width: 100%; }
@@ -271,7 +272,7 @@
       return escapeHtml(str).replace(/'/g, "&#39;");
     }
 
-    function speakText(text, sentenceId) {
+    window.speakText = function (text, sentenceId) {
       if (sentenceId && !progress.heard.includes(sentenceId)) {
         progress.heard.push(sentenceId);
         saveProgress();
@@ -282,10 +283,10 @@
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "en-US";
       window.speechSynthesis.speak(utter);
-    }
+    };
 
     window.testSpeech = function () {
-      speakText("Hey there! Great to catch up with you today.");
+      window.speakText("Hey there! Great to catch up with you today.");
     };
 
     window.switchTab = function (modId, btnEl) {
@@ -415,9 +416,16 @@
           const key = mod.id + "_" + idx;
           const flipped = (progress.flipped || []).includes(key);
           return '<div class="card vocab-card" onclick="window.toggleFlip(\'' + escapeAttr(key) + '\')">'
-            + '<div class="card-top"><strong>' + escapeHtml(v.word) + '</strong><span class="tone">' + escapeHtml(v.pos || "vocab") + '</span></div>'
+            + '<div class="card-top">'
+            + '<div class="vocab-word-row"><strong>' + escapeHtml(v.word) + '</strong>'
+            + '<button class="icon-btn" title="聽單字發音" onclick="event.stopPropagation(); window.speakText(\'' + escapeAttr(v.word) + '\')">🔊</button></div>'
+            + '<span class="tone">' + escapeHtml(v.pos || "vocab") + '</span>'
+            + '</div>'
             + '<p class="zh" style="margin-top:8px;">' + (flipped ? escapeHtml(v.meaning) : "點擊翻面查看中文釋義") + '</p>'
-            + (flipped ? '<p class="ctx">' + escapeHtml(v.example || "") + '</p>' : "")
+            + (flipped && v.example
+                ? '<p class="ctx">' + escapeHtml(v.example)
+                  + ' <button class="icon-btn" title="聽例句發音" onclick="event.stopPropagation(); window.speakText(\'' + escapeAttr(v.example) + '\')">🔊</button></p>'
+                : "")
             + '</div>';
         }).join("");
 
