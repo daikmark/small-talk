@@ -1,104 +1,100 @@
-import datetime
 import json
-import os
+from datetime import datetime, timedelta
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-POOL_PATH = DATA_DIR / "pool.json"
-USED_PATH = DATA_DIR / "used_ids.json"
-DAILY_COUNT = 5
+STATE_PATH = DATA_DIR / "rotation_state.json"
+LATEST_PATH = DATA_DIR / "latest.json"
+
+MODULES_PER_DAY = 5
+COOLDOWN_DAYS = 180
 
 
-def load_pool() -> list[dict]:
-    files = [POOL_PATH] + sorted(DATA_DIR.glob("pool_*.json"))
+def load_all_modules() -> list[dict]:
+    files = [DATA_DIR / "pool.json"]
+    files.extend(sorted(DATA_DIR.glob("pool_extra_*.json")))
+
     merged: list[dict] = []
     seen_ids: set[str] = set()
-    for p in files:
-        if not p.exists():
+
+    for path in files:
+        if not path.exists():
             continue
-        items = json.loads(p.read_text(encoding="utf-8"))
-        if not isinstance(items, list):
-            continue
-        for item in items:
-            mid = item.get("id")
-            if mid and mid not in seen_ids:
-                seen_ids.add(mid)
-                merged.append(item)
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        modules = payload.get("modules", payload if isinstance(payload, list) else [])
+        for mod in modules:
+            mod_id = str(mod.get("id") or mod.get("title") or "").strip()
+            if not mod_id or mod_id in seen_ids:
+                continue
+            seen_ids.add(mod_id)
+            merged.append(mod)
     return merged
 
 
+def load_state() -> dict:
+    if STATE_PATH.exists():
+        return json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    return {"history": []}  # [{"date": "2026-12-31", "ids": ["..."]}]
+
+
+def pick_modules(modules: list[dict], state: dict, today_str: str) -> list[dict]:
+    today = datetime.strptime(today_str, "%Y-%m-%d").date()
+    cutoff = today - timedelta(days=COOLDOWN_DAYS)
+
+    last_used: dict[str, datetime.date] = {}
+    for entry in state.get("history", []):
+        entry_date = datetime.strptime(entry["date"], "%Y-%m-%d").date()
+        for mid in entry.get("ids", []):
+            if mid not in last_used or entry_date > last_used[mid]:
+                last_used[mid] = entry_date
+
+    # 1. 優先挑從未使用過的模組
+    never_used = [m for m in modules if m["id"] not in last_used]
+    # 2. 再挑超過 180 天冷卻期的模組
+    cooled_down = [m for m in modules if m["id"] in last_used and last_used[m["id"]] <= cutoff]
+    # 3. 若題庫總數尚不足 900，按「最久未出現」排序補齊
+    remaining = [m for m in modules if m["id"] in last_used and last_used[m["id"]] > cutoff]
+    remaining.sort(key=lambda m: last_used[m["id"]])
+
+    ordered = never_used + cooled_down + remaining
+    return ordered[:MODULES_PER_DAY]
+
+
 def main() -> None:
-    tz_name = os.environ.get("TZ", "Asia/Taipei")
-    today = datetime.datetime.now(ZoneInfo(tz_name)).date()
-    today_str = today.strftime("%Y-%m-%d")
+    today_str = datetime.now().strftime("%Y-%m-%d")
+    modules = load_all_modules()
+    if not modules:
+        raise RuntimeError("No modules found in data/pool*.json")
 
-    pool = load_pool()
-    if not pool:
-        raise ValueError("No modules found in data/pool.json or data/pool_*.json.")
+    state = load_state()
+    picked = pick_modules(modules, state, today_str)
+    picked_ids = [m["id"] for m in picked]
 
-    used_ids: list[str] = []
-    if USED_PATH.exists():
-        loaded = json.loads(USED_PATH.read_text(encoding="utf-8"))
-        if isinstance(loaded, list):
-            used_ids = [str(x) for x in loaded]
+    # 更新歷史紀錄（保留近 400 天避免檔案膨脹）
+    history = [h for h in state.get("history", []) if h.get("date") != today_str]
+    history.append({"date": today_str, "ids": picked_ids})
+    history = sorted(history, key=lambda h: h["date"])[-400:]
+    state["history"] = history
+    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    used_set = set(used_ids)
-    available = [m for m in pool if m.get("id") not in used_set]
+    total_pool = len(modules)
+    used_180_count = len({
+        mid
+        for h in history
+        if (datetime.now().date() - datetime.strptime(h["date"], "%Y-%m-%d").date()).days <= COOLDOWN_DAYS
+        for mid in h.get("ids", [])
+    })
 
-    # 剩餘不足 5 個時，先拿完剩餘再重置已用清單補齊
-    selected_raw: list[dict] = list(available[:DAILY_COUNT])
-    if len(selected_raw) < DAILY_COUNT:
-        needed = DAILY_COUNT - len(selected_raw)
-        picked_ids = {m.get("id") for m in selected_raw}
-        used_ids = []
-        refill = [m for m in pool if m.get("id") not in picked_ids]
-        selected_raw.extend(refill[:needed])
-
-    modules = []
-    s_counter = 1
-    for m_idx, raw in enumerate(selected_raw, start=1):
-        mod_id = str(raw.get("id", f"mod-{m_idx}"))
-        base_title = str(raw.get("title", f"主題 {m_idx}"))
-        sentences = []
-        for s in raw.get("sentences", []):
-            sentences.append({
-                "id": f"s{s_counter}",
-                "tone": s.get("tone", "casual"),
-                "toneLabel": s.get("toneLabel", "輕鬆自然"),
-                "en": s.get("en", ""),
-                "zh": s.get("zh", ""),
-                "context": s.get("context", ""),
-            })
-            s_counter += 1
-
-        modules.append({
-            "id": mod_id,
-            "title": f"{m_idx:02d} · {base_title}",
-            "badge": len(sentences),
-            "sentences": sentences,
-            "vocab": list(raw.get("vocab", [])),
-            "quiz": raw.get("quiz"),
-        })
-        if mod_id not in used_ids:
-            used_ids.append(mod_id)
-
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    USED_PATH.write_text(json.dumps(used_ids, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-    payload = {
+    latest = {
         "date": today_str,
-        "source": f"pool-no-repeat ({len(used_ids)}/{len(pool)} used)",
+        "source": f"pool-180d-cooldown ({used_180_count}/{total_pool} in 180d)",
         "title": "每日英文 Small Talk 練習（每日自動更新版）",
-        "subtitle": "固定網址自動讀取 data/latest.json · 每日 5 主題不重複",
-        "modules": modules,
+        "subtitle": "固定網址自動讀取 data/latest.json · 目標 180 天不重複",
+        "modules": picked,
     }
-
-    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
-    (DATA_DIR / "latest.json").write_text(text, encoding="utf-8")
-    (DATA_DIR / f"{today_str}.json").write_text(text, encoding="utf-8")
-    print(f"Wrote {len(modules)} modules for {today_str} ({len(used_ids)}/{len(pool)} used).")
+    LATEST_PATH.write_text(json.dumps(latest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Generated {MODULES_PER_DAY} modules for {today_str} (pool={total_pool})")
 
 
 if __name__ == "__main__":
