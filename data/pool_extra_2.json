@@ -1,1 +1,46 @@
-1
+{
+  "modules": [
+    {
+      "id": "hotel-checkin-chat",
+      "title": "08 · 飯店入住與寄放",
+      "sentences": [
+        { "id": "hc-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Is it alright if we leave our bags here for a bit?", "zh": "我們可以先把行李寄放在這裡一下嗎？", "context": "提早抵達飯店時最常用的口語。" },
+        { "id": "hc-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Thanks so much—we’re really excited to explore the neighborhood.", "zh": "太感謝了，我們很期待逛逛這附近。", "context": "拉近與櫃檯人員的互動。" },
+        { "id": "hc-3", "tone": "pro", "toneLabel": "得體專業", "en": "Could we request a quiet room on a higher floor, if available?", "zh": "請問如果方便的話，可以安排高樓層安靜一點的房間嗎？", "context": "禮貌提出住宿偏好。" }
+      ],
+      "vocab": [
+        { "word": "neighborhood", "pos": "noun", "meaning": "街區、附近一帶", "example": "This neighborhood has great coffee shops." },
+        { "word": "available", "pos": "adj", "meaning": "可用的、有空的", "example": "Early check-in is available upon request." }
+      ],
+      "quiz": {
+        "id": "q-hc",
+        "prompt": "想禮貌詢問能否先寄放行李，哪句最自然？",
+        "options": [
+          { "text": "A. Is it alright if we leave our bags here for a bit?", "correct": true, "feedback": "答對了！口語自然又禮貌。" },
+          { "text": "B. Hold my luggage right now.", "correct": false, "feedback": "語氣過於命令。" }
+        ]
+      }
+    },
+    {
+      "id": "airport-seat-chat",
+      "title": "09 · 機場候機與選位",
+      "sentences": [
+        { "id": "as-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "I always grab a window seat when the weather’s clear.", "zh": "天氣好的時候我都會選靠窗位。", "context": "跟旅伴聊搭機習慣。" },
+        { "id": "as-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Hope you have a smooth flight and a great trip!", "zh": "祝你飛行順利、旅途愉快！", "context": "送行或跟同機乘客道別。" },
+        { "id": "as-3", "tone": "pro", "toneLabel": "得體專業", "en": "Let’s double-check the gate number before heading to the lounge.", "zh": "我們去貴賓室前先再確認一次登機門號碼吧。", "context": "差旅同行的貼心提醒。" }
+      ],
+      "vocab": [
+        { "word": "window seat", "pos": "noun", "meaning": "靠窗座位", "example": "I prefer a window seat on morning flights." },
+        { "word": "smooth", "pos": "adj", "meaning": "平穩的、順利的", "example": "We had a really smooth landing." }
+      ],
+      "quiz": {
+        "id": "q-as",
+        "prompt": "祝對方「飛行順利」，最道地的說法是？",
+        "options": [
+          { "text": "A. Have a smooth flight!", "correct": true, "feedback": "答對了！smooth flight 是母語人士最常用說法。" },
+          { "text": "B. Have a flat airplane!", "correct": false, "feedback": "沒有這種表達喔。" }
+        ]
+      }
+    }
+  ]
+}
