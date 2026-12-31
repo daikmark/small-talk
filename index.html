@@ -45,6 +45,11 @@ background: var(--bg);
 color: var(--ink);
 font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "Noto Sans TC", "Segoe UI", sans-serif;
 -webkit-font-smoothing: antialiased;
+text-align: left;
+letter-spacing: normal;
+word-spacing: normal;
+font-kerning: normal;
+font-variant-east-asian: proportional-width;
 transition: background 0.35s ease;
 }
 .app {
@@ -166,10 +171,22 @@ gap: 6px;
 .sentence-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px 22px; box-shadow: var(--shadow-sm); }
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
 .tone-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
-.en-text { font-size: clamp(17px, 2.2vw, 21px); font-weight: 750; line-height: 1.45; margin: 0 0 8px; color: var(--ink); }
-.zh-text { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
+.en-text {
+font-size: clamp(17px, 2.2vw, 21px);
+font-weight: 750;
+line-height: 1.45;
+margin: 0 0 8px;
+color: var(--ink);
+text-align: left;
+letter-spacing: normal;
+word-spacing: normal;
+font-kerning: normal;
+font-variant-east-asian: proportional-width;
+overflow-wrap: anywhere;
+}
+.zh-text { font-size: 15px; color: var(--muted); margin: 0 0 10px; text-align: left; letter-spacing: normal; word-spacing: normal; }
 .zh-hidden .zh-text { filter: blur(6px); user-select: none; }
-.ctx-text { font-size: 13px; color: var(--muted); background: var(--surface-soft); border-left: 3px solid var(--brand); padding: 10px 12px; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.ctx-text { font-size: 13px; color: var(--muted); background: var(--surface-soft); border-left: 3px solid var(--brand); padding: 10px 12px; border-radius: 0 var(--radius-md) var(--radius-md) 0; text-align: left; letter-spacing: normal; word-spacing: normal; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .mini-btn { border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
 .mini-btn.checked { background: var(--ok-soft); color: var(--ok); border-color: rgba(47, 111, 82, 0.25); }
@@ -180,23 +197,51 @@ gap: 6px;
 .vocab-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 168px; }
 .vocab-face.back { position: absolute; inset: 0; transform: rotateY(180deg); background: linear-gradient(155deg, var(--vocab-back-start) 0%, var(--vocab-back-end) 100%); color: #fffaf5; border-color: rgba(255, 248, 240, 0.24); }
 .vocab-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.vocab-word { font-size: 18px; font-weight: 800; color: var(--brand); }
+.vocab-word { font-size: 18px; font-weight: 800; color: var(--brand); text-align: left; letter-spacing: normal; word-spacing: normal; overflow-wrap: anywhere; }
 .vocab-face.back .vocab-word { color: var(--sidebar-accent); font-size: 14px; }
 .vocab-pos { font-size: 12px; color: var(--muted); font-weight: 600; }
 .vocab-face.back .vocab-pos { color: rgba(245, 236, 227, 0.78); }
-.vocab-meaning { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 8px; }
-.vocab-ex { font-size: 14px; line-height: 1.55; color: #fffaf5; font-style: italic; margin: 8px 0 0; }
+.vocab-meaning { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 8px; text-align: left; letter-spacing: normal; word-spacing: normal; }
+.vocab-ex {
+font-size: 14px;
+line-height: 1.55;
+color: #fffaf5;
+font-style: italic;
+margin: 8px 0 0;
+text-align: left;
+letter-spacing: normal;
+word-spacing: normal;
+font-kerning: normal;
+font-variant-east-asian: proportional-width;
+overflow-wrap: anywhere;
+}
 .vocab-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
 .vocab-face.back .vocab-foot { color: rgba(245, 236, 227, 0.85); }
 .vocab-speak { border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); padding: 5px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
 .vocab-face.back .vocab-speak { border-color: rgba(255, 240, 224, 0.28); background: rgba(255, 248, 240, 0.14); color: #fffaf5; }
 .quiz-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl); padding: 22px; box-shadow: var(--shadow-sm); }
-.quiz-prompt { font-size: 16px; font-weight: 750; margin: 0 0 14px; line-height: 1.5; }
+.quiz-prompt { font-size: 16px; font-weight: 750; margin: 0 0 14px; line-height: 1.5; text-align: left; letter-spacing: normal; word-spacing: normal; }
 .options { display: grid; gap: 10px; }
-.opt-btn { width: 100%; text-align: left; padding: 13px 16px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); font-size: 14px; font-weight: 650; cursor: pointer; }
+.opt-btn {
+width: 100%;
+text-align: left;
+letter-spacing: normal;
+word-spacing: normal;
+font-kerning: normal;
+font-variant-east-asian: proportional-width;
+overflow-wrap: anywhere;
+padding: 13px 16px;
+border-radius: var(--radius-md);
+border: 1px solid var(--line);
+background: var(--surface-soft);
+color: var(--ink);
+font-size: 14px;
+font-weight: 650;
+cursor: pointer;
+}
 .opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: #1e4d38; }
 .opt-btn.wrong { background: var(--err-soft); border-color: var(--err); color: #7f2323; }
-.quiz-feedback { margin-top: 12px; font-size: 14px; font-weight: 700; min-height: 20px; }
+.quiz-feedback { margin-top: 12px; font-size: 14px; font-weight: 700; min-height: 20px; text-align: left; letter-spacing: normal; word-spacing: normal; }
 @media (max-width: 900px) {
 .app { grid-template-columns: 1fr; }
 .sidebar { position: sticky; top: 0; z-index: 30; height: auto; padding: 14px 16px 12px; gap: 10px; border-radius: 0 0 20px 20px; box-shadow: 0 8px 24px rgba(24, 15, 10, 0.18); }
@@ -284,6 +329,11 @@ var DAILY_PALETTES = [
 { name: "橄欖暖棕", bg: "#f6f5ee", surfaceSoft: "#faf9f4", ink: "#2a271c", muted: "#6d6754", line: "rgba(42,39,28,0.11)", brand: "#7c6a2f", brandHover: "#645524", brandSoft: "rgba(124,106,47,0.12)", accent: "#b09b52", sidebarStart: "#262317", sidebarEnd: "#3d3825", sidebarAccent: "#dfd09b", vocabBackStart: "#262317", vocabBackEnd: "#7c6a2f", progressTrack: "#e6e2d3", themeColor: "#262317" },
 { name: "陶土暮色", bg: "#f7f3f0", surfaceSoft: "#fbf9f7", ink: "#2c221f", muted: "#74625d", line: "rgba(44,34,31,0.11)", brand: "#9c563b", brandHover: "#80442d", brandSoft: "rgba(156,86,59,0.12)", accent: "#c8866b", sidebarStart: "#2b1e1b", sidebarEnd: "#44312c", sidebarAccent: "#e7b9a6", vocabBackStart: "#2b1e1b", vocabBackEnd: "#9c563b", progressTrack: "#e8ded9", themeColor: "#2b1e1b" }
 ];
+function normalizeText(text) {
+return String(text || "")
+.replace(/[\u2018\u2019]/g, "'")
+.replace(/[\u2014\u2013]/g, " - ");
+}
 function applyDailyPalette(dateKey) {
 var hash = 0;
 for (var i = 0; i < dateKey.length; i++) hash = (hash * 31 + dateKey.charCodeAt(i)) >>> 0;
@@ -319,20 +369,20 @@ id: "coffee-breaks",
 title: "茶水間與咖啡",
 sentences: [
 { id: "s1", tone: "casual", toneLabel: "輕鬆自然", en: "Running on caffeine today?", zh: "今天是靠咖啡因撐場嗎？", context: "早茶或咖啡機旁很自然的開場。" },
-{ id: "s2", tone: "warm", toneLabel: "溫暖親切", en: "I’m grabbing a quick coffee—want anything?", zh: "我去買杯咖啡，你要順便帶什麼嗎？", context: "展現親切與團隊默契。" },
-{ id: "s3", tone: "pro", toneLabel: "得體專業", en: "Let’s grab a cup after the sync and catch up properly.", zh: "開完同步會我們去喝杯咖啡，再好好聊聊。", context: "會議前後的自然過場。" }
+{ id: "s2", tone: "warm", toneLabel: "溫暖親切", en: "I'm grabbing a quick coffee - want anything?", zh: "我去買杯咖啡，你要順便帶什麼嗎？", context: "展現親切與團隊默契。" },
+{ id: "s3", tone: "pro", toneLabel: "得體專業", en: "Let's grab a cup after the sync and catch up properly.", zh: "開完同步會我們去喝杯咖啡，再好好聊聊。", context: "會議前後的自然過場。" }
 ],
 vocab: [
 { word: "caffeine", pos: "noun", meaning: "咖啡因", example: "I try to avoid caffeine after 3 p.m." },
-{ word: "grab a coffee", pos: "phrase", meaning: "順手去買杯咖啡", example: "I’m grabbing a quick coffee—want anything?" },
-{ word: "sync", pos: "noun", meaning: "同步會議", example: "Let’s do a quick sync after lunch." }
+{ word: "grab a coffee", pos: "phrase", meaning: "順手去買杯咖啡", example: "I'm grabbing a quick coffee - want anything?" },
+{ word: "sync", pos: "noun", meaning: "同步會議", example: "Let's do a quick sync after lunch." }
 ],
 quiz: {
 id: "q1",
 prompt: "想在會前親切地問同事要不要順便幫他買咖啡，哪一句最自然？",
 options: [
 { text: "A. Do you require liquid energy right now?", correct: false, feedback: "過於生硬，母語者不會這樣說。" },
-{ text: "B. I’m grabbing a quick coffee—want anything?", correct: true, feedback: "答對了！口語自然且親切。" },
+{ text: "B. I'm grabbing a quick coffee - want anything?", correct: true, feedback: "答對了！口語自然且親切。" },
 { text: "C. Please submit your beverage request to me.", correct: false, feedback: "太像正式表單指令，不適合茶水間閒聊。" }
 ]
 }
@@ -353,7 +403,7 @@ localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 function speak(text) {
 if (!("speechSynthesis" in window)) return;
 window.speechSynthesis.cancel();
-var u = new SpeechSynthesisUtterance(text);
+var u = new SpeechSynthesisUtterance(normalizeText(text));
 u.lang = "en-US";
 u.rate = 0.96;
 window.speechSynthesis.speak(u);
@@ -518,14 +568,17 @@ cardsEl.innerHTML = "";
 (mod.sentences || []).filter(function (s) { return activeTone === "all" || s.tone === activeTone; }).forEach(function (s, i) {
 var sentKey = modKey + "__" + (s.id || i);
 var isPracticed = practicedSet.has(sentKey);
+var enText = normalizeText(s.en || "");
+var zhText = normalizeText(s.zh || "");
+var ctxText = normalizeText(s.context || "");
 var card = document.createElement("article");
 card.className = "sentence-card";
-var ctxHtml = s.context ? '<div class="ctx-text">' + s.context + '</div>' : "";
+var ctxHtml = ctxText ? '<div class="ctx-text">' + ctxText + '</div>' : "";
 var markText = isPracticed ? "✓ 已練過" : "標記已練";
 var markCls = "mini-btn mark-btn" + (isPracticed ? " checked" : "");
-card.innerHTML = '<div class="card-top"><span class="tone-pill">' + (s.toneLabel || s.tone || "自然") + '</span><span class="chip">#' + (i + 1) + '</span></div><p class="en-text">' + (s.en || "") + '</p><p class="zh-text">' + (s.zh || "") + '</p>' + ctxHtml + '<div class="card-actions"><button class="mini-btn speak-btn" type="button">🔊 朗讀</button><button class="mini-btn copy-btn" type="button">📋 複製</button><button class="' + markCls + '" type="button">' + markText + '</button></div>';
-card.querySelector(".speak-btn").onclick = function () { speak(s.en || ""); };
-card.querySelector(".copy-btn").onclick = async function (e) { try { await navigator.clipboard.writeText(s.en || ""); e.target.textContent = "✓ 已複製"; } catch (err) {} };
+card.innerHTML = '<div class="card-top"><span class="tone-pill">' + (s.toneLabel || s.tone || "自然") + '</span><span class="chip">#' + (i + 1) + '</span></div><p class="en-text">' + enText + '</p><p class="zh-text">' + zhText + '</p>' + ctxHtml + '<div class="card-actions"><button class="mini-btn speak-btn" type="button">🔊 朗讀</button><button class="mini-btn copy-btn" type="button">📋 複製</button><button class="' + markCls + '" type="button">' + markText + '</button></div>';
+card.querySelector(".speak-btn").onclick = function () { speak(enText); };
+card.querySelector(".copy-btn").onclick = async function (e) { try { await navigator.clipboard.writeText(enText); e.target.textContent = "✓ 已複製"; } catch (err) {} };
 card.querySelector(".mark-btn").onclick = function () {
 var next = new Set(dayState.practiced || []);
 if (next.has(sentKey)) next.delete(sentKey);
@@ -541,12 +594,15 @@ var vocabEl = document.getElementById("vocabCards");
 vocabEl.innerHTML = "";
 (mod.vocab || []).forEach(function (v, vIdx) {
 var vocabKey = modKey + "__" + (v.word || vIdx);
+var wordText = normalizeText(v.word || "");
+var meaningText = normalizeText(v.meaning || "");
+var exampleText = normalizeText(v.example || "");
 var scene = document.createElement("div");
 scene.className = "vocab-scene";
 scene.tabIndex = 0;
 scene.setAttribute("role", "button");
 scene.setAttribute("aria-pressed", "false");
-scene.innerHTML = '<div class="vocab-card"><div class="vocab-face front"><div><div class="vocab-head"><span class="vocab-word">' + (v.word || "") + '</span><span class="vocab-pos">' + (v.pos || "") + '</span></div><div class="vocab-meaning">' + (v.meaning || "") + '</div></div><div class="vocab-foot"><button class="vocab-speak speak-word" type="button">🔊 朗讀</button><span>點一下翻面看例句 ↻</span></div></div><div class="vocab-face back"><div><div class="vocab-head"><span class="vocab-word">' + (v.word || "") + ' · EXAMPLE</span><span class="vocab-pos">' + (v.pos || "") + '</span></div><p class="vocab-ex">“' + (v.example || "") + '”</p></div><div class="vocab-foot"><button class="vocab-speak speak-example" type="button">🔊 朗讀例句</button><span>再點一下翻回</span></div></div></div>';
+scene.innerHTML = '<div class="vocab-card"><div class="vocab-face front"><div><div class="vocab-head"><span class="vocab-word">' + wordText + '</span><span class="vocab-pos">' + (v.pos || "") + '</span></div><div class="vocab-meaning">' + meaningText + '</div></div><div class="vocab-foot"><button class="vocab-speak speak-word" type="button">🔊 朗讀</button><span>點一下翻面看例句 ↻</span></div></div><div class="vocab-face back"><div><div class="vocab-head"><span class="vocab-word">' + wordText + ' · EXAMPLE</span><span class="vocab-pos">' + (v.pos || "") + '</span></div><p class="vocab-ex">"' + exampleText + '"</p></div><div class="vocab-foot"><button class="vocab-speak speak-example" type="button">🔊 朗讀例句</button><span>再點一下翻回</span></div></div></div>';
 var toggleFlip = function () {
 var flipped = scene.classList.toggle("is-flipped");
 scene.setAttribute("aria-pressed", String(flipped));
@@ -561,26 +617,26 @@ updateProgressUI(state, dateKey, modules);
 };
 scene.onclick = toggleFlip;
 scene.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFlip(); } };
-scene.querySelector(".speak-word").onclick = function (e) { e.stopPropagation(); speak(v.word || ""); };
-scene.querySelector(".speak-example").onclick = function (e) { e.stopPropagation(); speak(v.example || v.word || ""); };
+scene.querySelector(".speak-word").onclick = function (e) { e.stopPropagation(); speak(wordText); };
+scene.querySelector(".speak-example").onclick = function (e) { e.stopPropagation(); speak(exampleText || wordText); };
 vocabEl.appendChild(scene);
 });
 var quizEl = document.getElementById("quizCard");
 var quiz = mod.quiz;
 if (!quiz) { quizEl.innerHTML = "<p class='hero-sub'>本主題暫無測驗。</p>"; return; }
 var pickedIdx = ((dayState.quiz || {})[modKey] || {}).picked;
-quizEl.innerHTML = '<p class="quiz-prompt">' + (quiz.prompt || "") + '</p><div class="options"></div><div class="quiz-feedback" id="quizFeedback"></div>';
+quizEl.innerHTML = '<p class="quiz-prompt">' + normalizeText(quiz.prompt || "") + '</p><div class="options"></div><div class="quiz-feedback" id="quizFeedback"></div>';
 var optsEl = quizEl.querySelector(".options");
 var fbEl = quizEl.querySelector("#quizFeedback");
 (quiz.options || []).forEach(function (opt, idx) {
 var btn = document.createElement("button");
 btn.type = "button";
 btn.className = "opt-btn";
-btn.textContent = opt.text || "";
+btn.textContent = normalizeText(opt.text || "");
 if (pickedIdx === idx) {
 btn.classList.add(opt.correct ? "correct" : "wrong");
 fbEl.style.color = opt.correct ? "var(--ok)" : "var(--err)";
-fbEl.textContent = opt.feedback || (opt.correct ? "回答正確！" : "再試一次看看。");
+fbEl.textContent = normalizeText(opt.feedback || (opt.correct ? "回答正確！" : "再試一次看看。"));
 }
 btn.onclick = function () {
 dayState.quiz = dayState.quiz || {};
