@@ -1,562 +1,338 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#2c1f18" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>Small Talk Studio · 每日英文練習</title>
-<style>
-:root {
---bg: #f8f4ee;
---surface: #ffffff;
---surface-soft: #fcf9f5;
---ink: #2c211b;
---muted: #78655a;
---line: rgba(67, 47, 36, 0.11);
---brand: #b4532a;
---brand-hover: #9a411d;
---brand-ink: #ffffff;
---brand-soft: rgba(180, 83, 42, 0.11);
---accent: #d97736;
---ok: #2f6f52;
---ok-soft: rgba(47, 111, 82, 0.12);
---err: #b43636;
---err-soft: rgba(180, 54, 54, 0.1);
---sidebar-start: #2c1f18;
---sidebar-end: #432f24;
---sidebar-accent: #f0b88f;
---sidebar-ink: #f5ece3;
---vocab-back-start: #2c1f18;
---vocab-back-end: #6b3b24;
---progress-track: #eadfd4;
---radius-xl: 22px;
---radius-lg: 16px;
---radius-md: 12px;
---shadow-sm: 0 2px 12px rgba(44, 31, 24, 0.05);
---shadow-md: 0 12px 30px rgba(44, 31, 24, 0.09);
+{
+  "date": "2026-12-31",
+  "source": "manual-restore",
+  "title": "每日英文 Small Talk 練習",
+  "subtitle": "固定網址自動讀取 data/latest.json · 每日 5 主題不重複",
+  "modules": [
+    {
+      "id": "coffee-breaks",
+      "title": "茶水間與咖啡",
+      "sentences": [
+        {
+          "id": "s1",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "Running on caffeine today?",
+          "zh": "今天是靠咖啡因撐場嗎？",
+          "context": "早茶或咖啡機旁很自然的開場。"
+        },
+        {
+          "id": "s2",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "I’m grabbing a quick coffee—want anything?",
+          "zh": "我去買杯咖啡，你要順便帶什麼嗎？",
+          "context": "展現親切與團隊默契。"
+        },
+        {
+          "id": "s3",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "Let’s grab a cup after the sync and catch up properly.",
+          "zh": "開完同步會我們去喝杯咖啡，再好好聊聊。",
+          "context": "會議前後的自然過場。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "caffeine",
+          "pos": "noun",
+          "meaning": "咖啡因",
+          "example": "I try to avoid caffeine after 3 p.m."
+        },
+        {
+          "word": "grab a coffee",
+          "pos": "phrase",
+          "meaning": "順便買／喝杯咖啡",
+          "example": "I’m grabbing a quick coffee—want anything?"
+        },
+        {
+          "word": "sync",
+          "pos": "noun",
+          "meaning": "同步會議",
+          "example": "Let’s do a quick sync after lunch."
+        }
+      ],
+      "quiz": {
+        "id": "q1",
+        "prompt": "想在會前問同事要不要一起買咖啡，哪一句最自然？",
+        "options": [
+          {
+            "text": "A. Do you require liquid energy?",
+            "correct": false,
+            "feedback": "過於生硬。"
+          },
+          {
+            "text": "B. I’m grabbing a quick coffee—want anything?",
+            "correct": true,
+            "feedback": "答對了！口語自然且親切。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "commute-traffic",
+      "title": "開車與通勤路況",
+      "sentences": [
+        {
+          "id": "s1",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "Traffic was brutal on the highway this morning.",
+          "zh": "今天早上高速公路塞爆了。",
+          "context": "進辦公室後用來打開話匣子。"
+        },
+        {
+          "id": "s2",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "Glad you made it in safely despite the rain!",
+          "zh": "下雨天還好你平安順利到了！",
+          "context": "對同事表示關心。"
+        },
+        {
+          "id": "s3",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "I’ll leave a bit earlier tomorrow to buffer for the detour.",
+          "zh": "明天我會早點出門，預留繞路的時間。",
+          "context": "說明通勤調整，展現專業。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "brutal",
+          "pos": "adj",
+          "meaning": "非常糟糕、塞爆的",
+          "example": "Traffic was brutal on the highway this morning."
+        },
+        {
+          "word": "make it in",
+          "pos": "phrasal verb",
+          "meaning": "順利抵達（辦公室／目的地）",
+          "example": "Glad you made it in safely despite the rain!"
+        },
+        {
+          "word": "detour",
+          "pos": "noun",
+          "meaning": "繞路、改道",
+          "example": "We had to take a quick detour because of roadwork."
+        }
+      ],
+      "quiz": {
+        "id": "q2",
+        "prompt": "要表達「路上施工所以必須繞路」，用哪個單字最精準？",
+        "options": [
+          {
+            "text": "A. detour",
+            "correct": true,
+            "feedback": "答對了！detour 就是繞路、改道。"
+          },
+          {
+            "text": "B. buffer",
+            "correct": false,
+            "feedback": "buffer 指的是預留的緩衝時間。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "workplace-sync",
+      "title": "職場專案與會議",
+      "sentences": [
+        {
+          "id": "s1",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "We’re pretty much on track for this week’s milestone.",
+          "zh": "我們這週的進度大致都在軌道上。",
+          "context": "日常回報專案狀態。"
+        },
+        {
+          "id": "s2",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "Thanks for flagging that early—it really saved us time.",
+          "zh": "謝謝你提早提醒，真的幫大家省了不少時間。",
+          "context": "肯定同事的即時回報。"
+        },
+        {
+          "id": "s3",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "Let’s align on the action items before we wrap up.",
+          "zh": "結束前我們先對齊一下接下來的待辦事項。",
+          "context": "會議收尾的標準專業句。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "on track",
+          "pos": "phrase",
+          "meaning": "按進度進行、在軌道上",
+          "example": "We’re pretty much on track for this week’s milestone."
+        },
+        {
+          "word": "flag",
+          "pos": "verb",
+          "meaning": "標記、提早提醒（問題）",
+          "example": "Thanks for flagging that early—it really saved us time."
+        },
+        {
+          "word": "align on",
+          "pos": "phrasal verb",
+          "meaning": "對齊、達成共識",
+          "example": "Let’s align on the action items before we wrap up."
+        }
+      ],
+      "quiz": {
+        "id": "q3",
+        "prompt": "開完會前想說「我們先對齊一下待辦事項」，哪個片語最道地？",
+        "options": [
+          {
+            "text": "A. align on",
+            "correct": true,
+            "feedback": "正確！align on 在職場非常常用。"
+          },
+          {
+            "text": "B. run out of",
+            "correct": false,
+            "feedback": "run out of 是「用完、耗盡」。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fitness-workout",
+      "title": "運動與健身日常",
+      "sentences": [
+        {
+          "id": "s1",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "My calves are still sore from yesterday’s run.",
+          "zh": "昨天跑完步，我小腿今天還在痠。",
+          "context": "聊運動後身體狀態。"
+        },
+        {
+          "id": "s2",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "Good for you for squeezing in a workout before dinner!",
+          "zh": "你能在晚餐前硬擠出時間去運動真的很厲害！",
+          "context": "稱讚對方維持運動習慣。"
+        },
+        {
+          "id": "s3",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "Taking a quick stretch really helps me reset my focus.",
+          "zh": "稍微伸展一下真的能幫我重新找回專注力。",
+          "context": "分享工作空檔的放鬆習慣。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "sore",
+          "pos": "adj",
+          "meaning": "痠痛的",
+          "example": "My calves are still sore from yesterday’s run."
+        },
+        {
+          "word": "squeeze in",
+          "pos": "phrasal verb",
+          "meaning": "擠出時間做（某事）",
+          "example": "Good for you for squeezing in a workout before dinner!"
+        },
+        {
+          "word": "reset",
+          "pos": "verb",
+          "meaning": "重整、重新找回（狀態）",
+          "example": "Taking a quick stretch really helps me reset my focus."
+        }
+      ],
+      "quiz": {
+        "id": "q4",
+        "prompt": "想表達「趁行程空檔擠出時間去運動」，應該用哪個片語？",
+        "options": [
+          {
+            "text": "A. squeeze in",
+            "correct": true,
+            "feedback": "答對了！squeeze in a workout 非常自然。"
+          },
+          {
+            "text": "B. call off",
+            "correct": false,
+            "feedback": "call off 是取消的意思。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "night-market-food",
+      "title": "夜市小吃與排隊",
+      "sentences": [
+        {
+          "id": "s1",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "Let’s grab a few skewers while the line is still short.",
+          "zh": "趁排隊的人還不多，我們先去買幾串烤肉串吧。",
+          "context": "逛夜市時的自然提議。"
+        },
+        {
+          "id": "s2",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "This stall is my preferred spot whenever friends visit.",
+          "zh": "只要有朋友來玩，我最喜歡帶他們來這一攤。",
+          "context": "熱情推薦自己的口袋名單。"
+        },
+        {
+          "id": "s3",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "It’s usually worth lining up for ten minutes around dinner time.",
+          "zh": "晚餐時段排個十分鐘通常都很值得。",
+          "context": "客觀介紹排隊時間與體驗。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "skewer",
+          "pos": "noun",
+          "meaning": "烤串、串物",
+          "example": "Let’s grab a few skewers while the line is still short."
+        },
+        {
+          "word": "preferred",
+          "pos": "adj",
+          "meaning": "較偏好的、首選的",
+          "example": "This stall is my preferred spot whenever friends visit."
+        },
+        {
+          "word": "line up",
+          "pos": "phrasal verb",
+          "meaning": "排隊",
+          "example": "People always line up here for the grilled skewers."
+        }
+      ],
+      "quiz": {
+        "id": "q5",
+        "prompt": "看到很多人在攤位前排隊，想說「大家總是在這裡排隊買烤串」，最自然的說法是？",
+        "options": [
+          {
+            "text": "A. People always line up here for the grilled skewers.",
+            "correct": true,
+            "feedback": "答對了！line up 是最自然的口語說法。"
+          },
+          {
+            "text": "B. People stay in a geometry line for meat sticks.",
+            "correct": false,
+            "feedback": "這句話過於生硬不自然。"
+          }
+        ]
+      }
+    }
+  ]
 }
-* { box-sizing: border-box; }
-html, body {
-margin: 0;
-padding: 0;
-background: var(--bg);
-color: var(--ink);
-font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "Noto Sans TC", "Segoe UI", sans-serif;
--webkit-font-smoothing: antialiased;
-transition: background 0.35s ease;
-}
-.app {
-min-height: 100dvh;
-display: grid;
-grid-template-columns: 280px minmax(0, 1fr);
-}
-.sidebar {
-background: linear-gradient(180deg, var(--sidebar-start) 0%, var(--sidebar-end) 100%);
-color: var(--sidebar-ink);
-padding: 24px 18px;
-display: flex;
-flex-direction: column;
-gap: 20px;
-position: sticky;
-top: 0;
-height: 100dvh;
-transition: background 0.35s ease;
-}
-.brand-eyebrow {
-display: inline-flex;
-align-items: center;
-gap: 6px;
-font-size: 11px;
-letter-spacing: 0.09em;
-text-transform: uppercase;
-color: var(--sidebar-accent);
-font-weight: 700;
-}
-.brand h1 { margin: 6px 0 4px; font-size: 20px; font-weight: 800; color: #fffaf5; }
-.brand p { margin: 0; font-size: 13px; color: rgba(245, 236, 227, 0.76); line-height: 1.5; }
-.streak-box {
-background: rgba(255, 248, 240, 0.08);
-border: 1px solid rgba(255, 240, 224, 0.14);
-border-radius: var(--radius-lg);
-padding: 14px;
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 10px;
-}
-.streak-metric strong { display: block; font-size: 20px; color: #fffaf5; }
-.streak-metric span { font-size: 12px; color: rgba(245, 236, 227, 0.72); }
-.nav-label {
-font-size: 11px;
-font-weight: 700;
-letter-spacing: 0.08em;
-color: rgba(245, 236, 227, 0.58);
-padding: 0 8px;
-}
-.module-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
-.module-btn {
-width: 100%;
-border: 1px solid transparent;
-background: transparent;
-color: #f5ece3;
-padding: 11px 12px;
-border-radius: var(--radius-md);
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 8px;
-cursor: pointer;
-text-align: left;
-font-size: 14px;
-font-weight: 600;
-}
-.module-btn:hover { background: rgba(255, 248, 240, 0.1); }
-.module-btn.active { background: #fffaf5; color: var(--sidebar-start); box-shadow: 0 8px 20px rgba(24, 15, 10, 0.28); }
-.module-btn .mod-short { display: none; }
-.module-meta { display: inline-flex; align-items: center; gap: 6px; }
-.badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 248, 240, 0.18); color: inherit; }
-.done-dot { width: 8px; height: 8px; border-radius: 999px; background: #6ee7b7; display: none; }
-.module-btn.done .done-dot { display: inline-block; }
-.mobile-active-topic { display: none; }
-.main { padding: 28px 32px 76px; max-width: 1080px; width: 100%; margin: 0 auto; }
-.hero {
-background: var(--surface);
-border: 1px solid var(--line);
-border-radius: var(--radius-xl);
-padding: 24px 26px;
-box-shadow: var(--shadow-sm);
-display: flex;
-flex-direction: column;
-gap: 18px;
-}
-.hero-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.hero-title { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 850; letter-spacing: -0.02em; color: var(--ink); }
-.hero-sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn {
-border: 1px solid var(--line);
-background: var(--surface);
-color: var(--ink);
-padding: 9px 14px;
-border-radius: 12px;
-font-size: 13px;
-font-weight: 700;
-cursor: pointer;
-display: inline-flex;
-align-items: center;
-gap: 6px;
-}
-.btn-primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
-.btn-primary:hover { background: var(--brand-hover); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.chip { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--surface-soft); border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px; }
-.chip.ok { color: var(--ok); background: var(--ok-soft); border-color: rgba(47, 111, 82, 0.22); }
-.chip.theme { color: var(--brand); background: var(--brand-soft); border-color: var(--line); }
-.progress-wrap { display: grid; gap: 8px; }
-.progress-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--muted); }
-.progress-bar { height: 9px; border-radius: 999px; background: var(--progress-track); overflow: hidden; }
-.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand), var(--accent)); border-radius: 999px; transition: width 0.35s ease; }
-.section-head { margin: 26px 0 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.section-head h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); }
-.tone-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.tone-tab { border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
-.tone-tab.active { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
-.cards { display: grid; gap: 14px; }
-.sentence-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px 22px; box-shadow: var(--shadow-sm); }
-.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-.tone-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
-.en-text { font-size: clamp(17px, 2.2vw, 21px); font-weight: 750; line-height: 1.45; margin: 0 0 8px; color: var(--ink); }
-.zh-text { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
-.zh-hidden .zh-text { filter: blur(6px); user-select: none; }
-.ctx-text { font-size: 13px; color: var(--muted); background: var(--surface-soft); border-left: 3px solid var(--brand); padding: 10px 12px; border-radius: 0 var(--radius-md) var(--radius-md) 0; }
-.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.mini-btn { border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); padding: 6px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
-.mini-btn.checked { background: var(--ok-soft); color: var(--ok); border-color: rgba(47, 111, 82, 0.25); }
-.vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-.vocab-scene { perspective: 1000px; cursor: pointer; }
-.vocab-card { position: relative; width: 100%; transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
-.vocab-scene.is-flipped .vocab-card { transform: rotateY(180deg); }
-.vocab-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 168px; }
-.vocab-face.back { position: absolute; inset: 0; transform: rotateY(180deg); background: linear-gradient(155deg, var(--vocab-back-start) 0%, var(--vocab-back-end) 100%); color: #fffaf5; border-color: rgba(255, 248, 240, 0.24); }
-.vocab-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.vocab-word { font-size: 18px; font-weight: 800; color: var(--brand); }
-.vocab-face.back .vocab-word { color: var(--sidebar-accent); font-size: 14px; }
-.vocab-pos { font-size: 12px; color: var(--muted); font-weight: 600; }
-.vocab-face.back .vocab-pos { color: rgba(245, 236, 227, 0.78); }
-.vocab-meaning { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 8px; }
-.vocab-ex { font-size: 14px; line-height: 1.55; color: #fffaf5; font-style: italic; margin: 8px 0 0; }
-.vocab-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
-.vocab-face.back .vocab-foot { color: rgba(245, 236, 227, 0.85); }
-.vocab-speak { border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); padding: 5px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
-.vocab-face.back .vocab-speak { border-color: rgba(255, 240, 224, 0.28); background: rgba(255, 248, 240, 0.14); color: #fffaf5; }
-.quiz-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-xl); padding: 22px; box-shadow: var(--shadow-sm); }
-.quiz-prompt { font-size: 16px; font-weight: 750; margin: 0 0 14px; line-height: 1.5; }
-.options { display: grid; gap: 10px; }
-.opt-btn { width: 100%; text-align: left; padding: 13px 16px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); font-size: 14px; font-weight: 650; cursor: pointer; }
-.opt-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: #1e4d38; }
-.opt-btn.wrong { background: var(--err-soft); border-color: var(--err); color: #7f2323; }
-.quiz-feedback { margin-top: 12px; font-size: 14px; font-weight: 700; min-height: 20px; }
-@media (max-width: 900px) {
-.app { grid-template-columns: 1fr; }
-.sidebar { position: sticky; top: 0; z-index: 30; height: auto; padding: 14px 16px 12px; gap: 10px; border-radius: 0 0 20px 20px; box-shadow: 0 8px 24px rgba(24, 15, 10, 0.18); }
-.streak-box, .nav-label, .brand p { display: none; }
-.brand h1 { font-size: 16px; margin: 0; }
-.brand-row { display: flex; align-items: center; justify-content: space-between; }
-.module-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.module-btn { width: 100%; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 3px; border-radius: 13px; font-size: 11px; line-height: 1.15; font-weight: 800; background: rgba(255, 248, 240, 0.18); color: #fffaf5; border: 1px solid rgba(255, 240, 224, 0.24); }
-.module-btn.active { background: #fffaf5; color: var(--sidebar-start); border-color: #fffaf5; }
-.module-btn .mod-title-full, .module-btn .badge, .module-btn .done-dot { display: none; }
-.module-btn .mod-short { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; overflow: hidden; }
-.module-btn .mod-icon { font-size: 16px; line-height: 1.1; }
-.module-btn .mod-label { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.mobile-active-topic { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: rgba(245, 236, 227, 0.94); background: rgba(255, 248, 240, 0.1); padding: 6px 10px; border-radius: 10px; }
-.tone-tabs { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.tone-tab { text-align: center; padding: 7px 4px; }
-.main { padding: 14px 14px 88px; }
-.hero { padding: 18px; border-radius: 18px; }
-}
-</style>
-</head>
-<body>
-<div class="app">
-<aside class="sidebar">
-<div class="brand">
-<div class="brand-row">
-<div><div class="brand-eyebrow">Daily Studio</div><h1>Small Talk Hub</h1></div>
-<span class="chip ok" id="mobileDateBadge">Today</span>
-</div>
-<p>每天 5 個精選情境，建立自然開口的英文肌肉記憶。</p>
-</div>
-<div class="streak-box">
-<div class="streak-metric"><strong id="streakDays">1 天</strong><span>連續學習</span></div>
-<div class="streak-metric"><strong id="todayDoneCount">0 / 5</strong><span>今日完成主題</span></div>
-</div>
-<div class="nav-label">TODAY'S MODULES</div>
-<nav class="module-list" id="moduleList" aria-label="今日主題"></nav>
-</aside>
-<main class="main">
-<section class="hero">
-<div class="hero-top">
-<div>
-<h2 class="hero-title" id="pageTitle">每日英文 Small Talk 練習</h2>
-<p class="hero-sub" id="pageSubtitle">固定網址自動讀取 data/latest.json · 每日 5 主題不重複</p>
-</div>
-<div class="actions">
-<button class="btn btn-primary" id="reloadBtn" type="button">🔄 重新載入今日題庫</button>
-<button class="btn" id="toggleZhBtn" type="button">👁️ 隱藏/顯示中文</button>
-<button class="btn" id="resetBtn" type="button">重設進度</button>
-</div>
-</div>
-<div class="chips">
-<span class="chip" id="dateChip">日期：--</span>
-<span class="chip theme" id="themeChip">色系：--</span>
-<span class="chip" id="sourceChip">來源：--</span>
-<span class="chip ok" id="statusChip">狀態：準備中</span>
-</div>
-<div class="progress-wrap">
-<div class="progress-head"><span>今日學習進度</span><span id="progressText">0%</span></div>
-<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-</div>
-</section>
-<div class="section-head">
-<h2 id="currentModuleTitle">情境句型</h2>
-<div class="tone-tabs" id="toneTabs">
-<button class="tone-tab active" data-tone="all" type="button">全部語氣</button>
-<button class="tone-tab" data-tone="casual" type="button">輕鬆自然</button>
-<button class="tone-tab" data-tone="warm" type="button">溫暖親切</button>
-<button class="tone-tab" data-tone="pro" type="button">得體專業</button>
-</div>
-</div>
-<div class="cards" id="sentenceCards"></div>
-<div class="section-head"><h2>核心單字與片語</h2></div>
-<div class="vocab-grid" id="vocabCards"></div>
-<div class="section-head"><h2>隨堂情境測驗</h2></div>
-<div class="quiz-card" id="quizCard"></div>
-</main>
-</div>
-<script>
-const DAILY_PALETTES = [
-{ name: "暖陶咖啡", bg: "#f8f4ee", surfaceSoft: "#fcf9f5", ink: "#2c211b", muted: "#78655a", line: "rgba(67,47,36,0.11)", brand: "#b4532a", brandHover: "#9a411d", brandSoft: "rgba(180,83,42,0.11)", accent: "#d97736", sidebarStart: "#2c1f18", sidebarEnd: "#432f24", sidebarAccent: "#f0b88f", vocabBackStart: "#2c1f18", vocabBackEnd: "#6b3b24", progressTrack: "#eadfd4", themeColor: "#2c1f18" },
-{ name: "鼠尾草綠", bg: "#f3f6f3", surfaceSoft: "#f8faf8", ink: "#1e2b24", muted: "#5b6e64", line: "rgba(30,43,36,0.11)", brand: "#3b6e5c", brandHover: "#2f5a4b", brandSoft: "rgba(59,110,92,0.12)", accent: "#6ea08c", sidebarStart: "#1d3129", sidebarEnd: "#2e4b40", sidebarAccent: "#a7d3c2", vocabBackStart: "#1d3129", vocabBackEnd: "#3b6e5c", progressTrack: "#dce6e0", themeColor: "#1d3129" },
-{ name: "深海靛藍", bg: "#f3f5f8", surfaceSoft: "#f8fafc", ink: "#1d2633", muted: "#5a6778", line: "rgba(29,38,51,0.11)", brand: "#355c7d", brandHover: "#284863", brandSoft: "rgba(53,92,125,0.12)", accent: "#6b8fb0", sidebarStart: "#1b2838", sidebarEnd: "#2c4057", sidebarAccent: "#a6c5e0", vocabBackStart: "#1b2838", vocabBackEnd: "#355c7d", progressTrack: "#dde4ec", themeColor: "#1b2838" },
-{ name: "勃根地酒紅", bg: "#f8f3f4", surfaceSoft: "#fcf8f9", ink: "#2d1e23", muted: "#775e66", line: "rgba(45,30,35,0.11)", brand: "#8c3b4a", brandHover: "#722d3a", brandSoft: "rgba(140,59,74,0.12)", accent: "#c06c7b", sidebarStart: "#2b171e", sidebarEnd: "#462631", sidebarAccent: "#eab3bd", vocabBackStart: "#2b171e", vocabBackEnd: "#8c3b4a", progressTrack: "#eadcdf", themeColor: "#2b171e" },
-{ name: "橄欖暖棕", bg: "#f6f5ee", surfaceSoft: "#faf9f4", ink: "#2a271c", muted: "#6d6754", line: "rgba(42,39,28,0.11)", brand: "#7c6a2f", brandHover: "#645524", brandSoft: "rgba(124,106,47,0.12)", accent: "#b09b52", sidebarStart: "#262317", sidebarEnd: "#3d3825", sidebarAccent: "#dfd09b", vocabBackStart: "#262317", vocabBackEnd: "#7c6a2f", progressTrack: "#e6e2d3", themeColor: "#262317" },
-{ name: "陶土暮色", bg: "#f7f3f0", surfaceSoft: "#fbf9f7", ink: "#2c221f", muted: "#74625d", line: "rgba(44,34,31,0.11)", brand: "#9c563b", brandHover: "#80442d", brandSoft: "rgba(156,86,59,0.12)", accent: "#c8866b", sidebarStart: "#2b1e1b", sidebarEnd: "#44312c", sidebarAccent: "#e7b9a6", vocabBackStart: "#2b1e1b", vocabBackEnd: "#9c563b", progressTrack: "#e8ded9", themeColor: "#2b1e1b" }
-];
-function applyDailyPalette(dateKey) {
-let hash = 0;
-for (let i = 0; i < dateKey.length; i++) hash = (hash * 31 + dateKey.charCodeAt(i)) >>> 0;
-const p = DAILY_PALETTES[hash % DAILY_PALETTES.length];
-const r = document.documentElement;
-r.style.setProperty("--bg", p.bg);
-r.style.setProperty("--surface-soft", p.surfaceSoft);
-r.style.setProperty("--ink", p.ink);
-r.style.setProperty("--muted", p.muted);
-r.style.setProperty("--line", p.line);
-r.style.setProperty("--brand", p.brand);
-r.style.setProperty("--brand-hover", p.brandHover);
-r.style.setProperty("--brand-soft", p.brandSoft);
-r.style.setProperty("--accent", p.accent);
-r.style.setProperty("--sidebar-start", p.sidebarStart);
-r.style.setProperty("--sidebar-end", p.sidebarEnd);
-r.style.setProperty("--sidebar-accent", p.sidebarAccent);
-r.style.setProperty("--vocab-back-start", p.vocabBackStart);
-r.style.setProperty("--vocab-back-end", p.vocabBackEnd);
-r.style.setProperty("--progress-track", p.progressTrack);
-const meta = document.querySelector('meta[name="theme-color"]');
-if (meta) meta.setAttribute("content", p.themeColor);
-const chip = document.getElementById("themeChip");
-if (chip) chip.textContent = "色系：" + p.name;
-}
-const FALLBACK_DATA = {
-date: new Date().toISOString().slice(0, 10),
-source: "fallback",
-title: "每日英文 Small Talk 練習",
-subtitle: "離線備援題庫",
-modules: [{
-id: "coffee-breaks",
-title: "茶水間與咖啡",
-sentences: [
-{ id: "s1", tone: "casual", toneLabel: "輕鬆自然", en: "Running on caffeine today?", zh: "今天是靠咖啡因撐場嗎？", context: "早茶或咖啡機旁很自然的開場。" },
-{ id: "s2", tone: "warm", toneLabel: "溫暖親切", en: "I’m grabbing a quick coffee—want anything?", zh: "我去買杯咖啡，你要順便帶什麼嗎？", context: "展現親切與團隊默契。" },
-{ id: "s3", tone: "pro", toneLabel: "得體專業", en: "Let’s grab a cup after the sync and catch up properly.", zh: "開完同步會我們去喝杯咖啡，再好好聊聊。", context: "會議前後的自然過場。" }
-],
-vocab: [
-{ word: "caffeine", pos: "noun", meaning: "咖啡因", example: "I try to avoid caffeine after 3 p.m." },
-{ word: "grab a coffee", pos: "phrase", meaning: "順手去買杯咖啡", example: "I’m grabbing a quick coffee—want anything?" },
-{ word: "sync", pos: "noun", meaning: "同步會議", example: "Let’s do a quick sync after lunch." }
-],
-quiz: {
-id: "q1",
-prompt: "想在會前問同事要不要一起買咖啡，哪一句最自然？",
-options: [
-{ text: "A. Do you require liquid energy?", correct: false, feedback: "過於生硬。" },
-{ text: "B. I’m grabbing a quick coffee—want anything?", correct: true, feedback: "答對了！口語自然且親切。" }
-]
-}
-}]
-};
-const STORAGE_KEY = "small_talk_studio_v1";
-let currentData = FALLBACK_DATA, activeModIdx = 0, activeTone = "all", hideZh = false;
-function loadState() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { return {}; } }
-function saveState(state) { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-function speak(text) {
-if (!("speechSynthesis" in window)) return;
-window.speechSynthesis.cancel();
-const u = new SpeechSynthesisUtterance(text);
-u.lang = "en-US";
-u.rate = 0.96;
-window.speechSynthesis.speak(u);
-}
-function computeStats(state, dateKey, modules) {
-const dayState = state[dateKey] || { practiced: [], quiz: {} };
-const practicedSet = new Set(dayState.practiced || []);
-const quizMap = dayState.quiz || {};
-let doneModules = 0;
-modules.forEach(function (m, idx) {
-const key = m.id || String(idx);
-if (practicedSet.has(key) || Object.values(quizMap[key] || {}).some(function (v) { return v === true; })) doneModules += 1;
-});
-const pct = modules.length ? Math.round((doneModules / modules.length) * 100) : 0;
-const dates = Object.keys(state).sort();
-let streak = dates.length ? 1 : 0;
-for (let i = dates.length - 1; i > 0; i--) {
-if ((new Date(dates[i]) - new Date(dates[i - 1])) / 86400000 === 1) streak += 1;
-else break;
-}
-return { doneModules: doneModules, total: modules.length, pct: pct, streak: Math.max(streak, 1) };
-}
-function stripLeadingNumber(t) {
-const s = String(t || "").trim();
-const match = s.match(/^\d+\s*[·．.-、:：]?\s*/);
-return match ? s.slice(match[0].length).trim() : s;
-}
-function classifyTopic(text) {
-if (/手沖|咖啡|茶飲|茶/.test(text)) return { icon: "☕", label: "咖啡" };
-if (/賽車|F1/i.test(text)) return { icon: "🏎️", label: "賽車" };
-if (/健身|游泳|跑步|運動|匹克球|球拍|伸展|泳池/.test(text)) return { icon: "🏃", label: "運動" };
-if (/出遊|連假|旅遊|航班|飯店|入住|退房|機場|月台|景點/.test(text)) return { icon: "🧳", label: "旅遊" };
-if (/開車|通勤|路況|叫車|移動/.test(text)) return { icon: "🚗", label: "通勤" };
-if (/會議|稽核|品質|職場|簡報|專案|時程|交接|需求/.test(text)) return { icon: "💼", label: "職場" };
-if (/美食|餐廳|聚餐|分菜|結帳|踩點|麵包|夜市/.test(text)) return { icon: "🍽️", label: "美食" };
-if (/電影|追劇|影/.test(text)) return { icon: "🎬", label: "影劇" };
-if (/作息|睡眠|精神/.test(text)) return { icon: "🌙", label: "作息" };
-if (/天氣|週末|假日|閒聊/.test(text)) return { icon: "🌤️", label: "閒聊" };
-return { icon: "📌", label: "日常" };
-}
-function buildUniqueModuleBadges(modules) {
-const used = new Set();
-const fallbacks = [
-{ icon: "✨", label: "生活" },
-{ icon: "💬", label: "對話" },
-{ icon: "🧭", label: "探索" },
-{ icon: "🪴", label: "步調" },
-{ icon: "🎧", label: "隨聽" }
-];
-return modules.map(function (m) {
-const cleanTitle = stripLeadingNumber(m.title || "");
-const parts = cleanTitle.split("·");
-const rawTopic = (parts.length > 1 ? parts.slice(1).join("·") : cleanTitle).trim();
-const base = classifyTopic(rawTopic);
-if (!used.has(base.label)) { used.add(base.label); return base; }
-const alt = fallbacks.find(function (item) { return !used.has(item.label); });
-if (alt) { used.add(alt.label); return alt; }
-const cleanChars = rawTopic.replace(/\s+/g, "").slice(0, 2) || "日常";
-used.add(cleanChars);
-return { icon: base.icon, label: cleanChars };
-});
-}
-function render() {
-const state = loadState();
-const dateKey = currentData.date || new Date().toISOString().slice(0, 10);
-applyDailyPalette(dateKey);
-if (!state[dateKey]) { state[dateKey] = { practiced: [], quiz: {} }; saveState(state); }
-const dayState = state[dateKey];
-const practicedSet = new Set(dayState.practiced || []);
-const modules = currentData.modules || [];
-if (activeModIdx >= modules.length) activeModIdx = 0;
-const mod = modules[activeModIdx] || FALLBACK_DATA.modules[0];
-const modKey = mod.id || String(activeModIdx);
-document.getElementById("pageTitle").textContent = currentData.title || "每日英文 Small Talk 練習";
-document.getElementById("pageSubtitle").textContent = currentData.subtitle || "固定網址自動讀取 data/latest.json";
-document.getElementById("dateChip").textContent = "日期：" + dateKey;
-document.getElementById("mobileDateBadge").textContent = dateKey.slice(5);
-document.getElementById("sourceChip").textContent = "來源：" + (currentData.source || "local");
-const stats = computeStats(state, dateKey, modules);
-document.getElementById("streakDays").textContent = stats.streak + " 天";
-document.getElementById("todayDoneCount").textContent = stats.doneModules + " / " + stats.total;
-document.getElementById("progressText").textContent = stats.pct + "%";
-document.getElementById("progressFill").style.width = stats.pct + "%";
-const uniqueBadges = buildUniqueModuleBadges(modules);
-const activeBadge = uniqueBadges[activeModIdx] || { icon: "📌", label: "日常" };
-const activeCleanTitle = stripLeadingNumber((modules[activeModIdx] && modules[activeModIdx].title) || "情境主題");
-const activeDisplayTitle = activeBadge.icon + " " + activeCleanTitle;
-const listEl = document.getElementById("moduleList");
-listEl.innerHTML = "";
-let activeTopicBar = document.getElementById("mobileActiveTopic");
-if (!activeTopicBar) {
-activeTopicBar = document.createElement("div");
-activeTopicBar.id = "mobileActiveTopic";
-activeTopicBar.className = "mobile-active-topic";
-listEl.insertAdjacentElement("afterend", activeTopicBar);
-}
-activeTopicBar.innerHTML = "<span>目前主題：<strong>" + activeDisplayTitle + "</strong></span><span>" + (activeModIdx + 1) + " / " + modules.length + "</span>";
-modules.forEach(function (m, idx) {
-const k = m.id || String(idx);
-const isDone = practicedSet.has(k) || Object.values((dayState.quiz || {})[k] || {}).some(Boolean);
-const cleanTitle = stripLeadingNumber(m.title || ("主題 " + (idx + 1)));
-const badgeInfo = uniqueBadges[idx] || { icon: "📌", label: "日常" };
-const btn = document.createElement("button");
-btn.type = "button";
-btn.className = "module-btn" + (idx === activeModIdx ? " active" : "") + (isDone ? " done" : "");
-btn.innerHTML = '<span class="mod-title-full">' + badgeInfo.icon + " " + cleanTitle + '</span><span class="mod-short"><span class="mod-icon" aria-hidden="true">' + badgeInfo.icon + '</span><span class="mod-label">' + badgeInfo.label + '</span></span><span class="module-meta"><span class="done-dot"></span><span class="badge">' + (m.sentences || []).length + '</span></span>';
-btn.onclick = function () { activeModIdx = idx; render(); };
-listEl.appendChild(btn);
-});
-document.getElementById("currentModuleTitle").textContent = activeDisplayTitle;
-const cardsEl = document.getElementById("sentenceCards");
-cardsEl.className = "cards" + (hideZh ? " zh-hidden" : "");
-cardsEl.innerHTML = "";
-(mod.sentences || []).filter(function (s) { return activeTone === "all" || s.tone === activeTone; }).forEach(function (s, i) {
-const card = document.createElement("article");
-card.className = "sentence-card";
-const ctxHtml = s.context ? '<div class="ctx-text">' + s.context + '</div>' : "";
-const markText = practicedSet.has(modKey) ? "✓ 已練過" : "標記已練";
-const markCls = "mini-btn mark-btn" + (practicedSet.has(modKey) ? " checked" : "");
-card.innerHTML = '<div class="card-top"><span class="tone-pill">' + (s.toneLabel || s.tone || "自然") + '</span><span class="chip">#' + (i + 1) + '</span></div><p class="en-text">' + (s.en || "") + '</p><p class="zh-text">' + (s.zh || "") + '</p>' + ctxHtml + '<div class="card-actions"><button class="mini-btn speak-btn" type="button">🔊 朗讀</button><button class="mini-btn copy-btn" type="button">📋 複製</button><button class="' + markCls + '" type="button">' + markText + '</button></div>';
-card.querySelector(".speak-btn").onclick = function () { speak(s.en || ""); };
-card.querySelector(".copy-btn").onclick = async function (e) { try { await navigator.clipboard.writeText(s.en || ""); e.target.textContent = "✓ 已複製"; } catch (err) {} };
-card.querySelector(".mark-btn").onclick = function () {
-const next = new Set(dayState.practiced || []);
-next.add(modKey);
-dayState.practiced = Array.from(next);
-state[dateKey] = dayState;
-saveState(state);
-render();
-};
-cardsEl.appendChild(card);
-});
-const vocabEl = document.getElementById("vocabCards");
-vocabEl.innerHTML = "";
-(mod.vocab || []).forEach(function (v) {
-const scene = document.createElement("div");
-scene.className = "vocab-scene";
-scene.tabIndex = 0;
-scene.setAttribute("role", "button");
-scene.setAttribute("aria-pressed", "false");
-scene.innerHTML = '<div class="vocab-card"><div class="vocab-face front"><div><div class="vocab-head"><span class="vocab-word">' + (v.word || "") + '</span><span class="vocab-pos">' + (v.pos || "") + '</span></div><div class="vocab-meaning">' + (v.meaning || "") + '</div></div><div class="vocab-foot"><button class="vocab-speak speak-word" type="button">🔊 朗讀</button><span>點一下翻面看例句 ↻</span></div></div><div class="vocab-face back"><div><div class="vocab-head"><span class="vocab-word">' + (v.word || "") + ' · EXAMPLE</span><span class="vocab-pos">' + (v.pos || "") + '</span></div><p class="vocab-ex">“' + (v.example || "") + '”</p></div><div class="vocab-foot"><button class="vocab-speak speak-example" type="button">🔊 朗讀例句</button><span>再點一下翻回</span></div></div></div>';
-const toggleFlip = function () { scene.setAttribute("aria-pressed", String(scene.classList.toggle("is-flipped"))); };
-scene.onclick = toggleFlip;
-scene.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFlip(); } };
-scene.querySelector(".speak-word").onclick = function (e) { e.stopPropagation(); speak(v.word || ""); };
-scene.querySelector(".speak-example").onclick = function (e) { e.stopPropagation(); speak(v.example || v.word || ""); };
-vocabEl.appendChild(scene);
-});
-const quizEl = document.getElementById("quizCard");
-const quiz = mod.quiz;
-if (!quiz) { quizEl.innerHTML = "<p class='hero-sub'>本主題暫無測驗。</p>"; return; }
-const pickedIdx = ((dayState.quiz || {})[modKey] || {}).picked;
-quizEl.innerHTML = '<p class="quiz-prompt">' + (quiz.prompt || "") + '</p><div class="options"></div><div class="quiz-feedback" id="quizFeedback"></div>';
-const optsEl = quizEl.querySelector(".options");
-const fbEl = quizEl.querySelector("#quizFeedback");
-(quiz.options || []).forEach(function (opt, idx) {
-const btn = document.createElement("button");
-btn.type = "button";
-btn.className = "opt-btn";
-btn.textContent = opt.text || "";
-if (pickedIdx === idx) {
-btn.classList.add(opt.correct ? "correct" : "wrong");
-fbEl.style.color = opt.correct ? "var(--ok)" : "var(--err)";
-fbEl.textContent = opt.feedback || (opt.correct ? "回答正確！" : "再試一次看看。");
-}
-btn.onclick = function () {
-dayState.quiz = dayState.quiz || {};
-dayState.quiz[modKey] = { picked: idx, correct: Boolean(opt.correct) };
-if (opt.correct) { const next = new Set(dayState.practiced || []); next.add(modKey); dayState.practiced = Array.from(next); }
-state[dateKey] = dayState;
-saveState(state);
-render();
-};
-optsEl.appendChild(btn);
-});
-}
-async function loadDailyData(showToast) {
-const statusEl = document.getElementById("statusChip");
-statusEl.textContent = "狀態：同步中…";
-try {
-const res = await fetch("./data/latest.json?t=" + Date.now(), { cache: "no-store" });
-if (!res.ok) throw new Error("HTTP " + res.status);
-const json = await res.json();
-if (!Array.isArray(json.modules) || json.modules.length === 0) throw new Error("Empty modules");
-currentData = json;
-statusEl.className = "chip ok";
-statusEl.textContent = "狀態：已同步 latest.json";
-} catch (err) {
-currentData = FALLBACK_DATA;
-statusEl.className = "chip";
-statusEl.textContent = "狀態：使用內建備援";
-}
-render();
-if (showToast) {
-const btn = document.getElementById("reloadBtn");
-const prev = btn.textContent;
-btn.textContent = "✅ 已更新";
-setTimeout(function () { btn.textContent = prev; }, 1200);
-}
-}
-document.querySelectorAll(".tone-tab").forEach(function (tab) {
-tab.onclick = function () {
-document.querySelectorAll(".tone-tab").forEach(function (t) { t.classList.remove("active"); });
-tab.classList.add("active");
-activeTone = tab.dataset.tone;
-render();
-};
-});
-document.getElementById("reloadBtn").onclick = function () { loadDailyData(true); };
-document.getElementById("toggleZhBtn").onclick = function () { hideZh = !hideZh; render(); };
-document.getElementById("resetBtn").onclick = function () { localStorage.removeItem(STORAGE_KEY); render(); };
-window.addEventListener("DOMContentLoaded", function () { loadDailyData(false); });
-</script>
-</body>
-</html>
