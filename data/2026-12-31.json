@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-31",
+  "source": "fallback",
+  "title": "每日英文 Small Talk 練習（每日自動更新版）",
+  "subtitle": "固定網址自動讀取 data/latest.json · 支援 Web Speech API、雲端 TTS 備援。",
+  "modules": []
+}
