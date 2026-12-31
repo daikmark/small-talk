@@ -1,1 +1,46 @@
-11
+{
+  "modules": [
+    {
+      "id": "async-handoff-notes",
+      "title": "26 · 跨時區交接與留註",
+      "sentences": [
+        { "id": "ah-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Leaving a quick note before I sign off for the day.", "zh": "下線前先留個簡短備註給你。", "context": "跨時區協作時很自然的交接開場。" },
+        { "id": "ah-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "No rush on this—pick it up whenever your morning gets going.", "zh": "這件事不急，等你早上開工再接手就好。", "context": "避免給對方不必要的時間壓力。" },
+        { "id": "ah-3", "tone": "pro", "toneLabel": "得體專業", "en": "I’ve highlighted the open questions in bold so it’s easy to scan.", "zh": "我把待確認的問題標成粗體了，方便你快速掃過。", "context": "提升非同步溝通效率。" }
+      ],
+      "vocab": [
+        { "word": "sign off", "pos": "phrase", "meaning": "結束工作、下線", "example": "I’m signing off around 6 p.m. local time." },
+        { "word": "async", "pos": "adj", "meaning": "非同步的", "example": "Async updates keep global teams moving." }
+      ],
+      "quiz": {
+        "id": "q-ah",
+        "prompt": "想表示「這件事不急，你開工再看就好」，哪句最自然？",
+        "options": [
+          { "text": "A. No rush on this—pick it up whenever your morning gets going.", "correct": true, "feedback": "答對了！既體貼又清楚。" },
+          { "text": "B. Ignore it until your soul wakes up.", "correct": false, "feedback": "不是自然表達。" }
+        ]
+      }
+    },
+    {
+      "id": "scope-check-chat",
+      "title": "27 · 需求範圍確認",
+      "sentences": [
+        { "id": "sc-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Just making sure we’re solving the right problem first.", "zh": "先確認我們解決的是對的問題。", "context": "討論初期拉回焦點。" },
+        { "id": "sc-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Great idea—let’s park that for phase two so we don’t slip.", "zh": "好點子！我們先放進第二階段，免得時程往後拖。", "context": "肯定想法同時守住交付節奏。" },
+        { "id": "sc-3", "tone": "pro", "toneLabel": "得體專業", "en": "Could we clarify the acceptance criteria before committing to the sprint?", "zh": "在承諾這個迭代前，我們可以先釐清驗收標準嗎？", "context": "專業確認交付邊界。" }
+      ],
+      "vocab": [
+        { "word": "park", "pos": "verb", "meaning": "暫緩、先擱置", "example": "Let’s park the UI tweaks until next week." },
+        { "word": "acceptance criteria", "pos": "noun", "meaning": "驗收標準", "example": "Everyone agreed on the acceptance criteria." }
+      ],
+      "quiz": {
+        "id": "q-sc",
+        "prompt": "開會時想說「這個點子先暫緩、放進下一階段」，哪個動詞最道地？",
+        "options": [
+          { "text": "A. park", "correct": true, "feedback": "答對了！park an idea 是很常見的職場口語。" },
+          { "text": "B. reverse", "correct": false, "feedback": "reverse 是倒退或反轉。" }
+        ]
+      }
+    }
+  ]
+}
