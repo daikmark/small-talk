@@ -1,1 +1,46 @@
-8
+{
+  "modules": [
+    {
+      "id": "tea-shop-order",
+      "title": "20 · 無糖茶飲與點單",
+      "sentences": [
+        { "id": "ts-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "I usually go unsweetened with light ice.", "zh": "我通常都點無糖微冰。", "context": "在手搖飲或咖啡店點餐。" },
+        { "id": "ts-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "This barley tea hits the spot after a long walk.", "zh": "走完一大段路喝這杯麥茶超解渴。", "context": "稱讚飲料喝起來剛剛好。" },
+        { "id": "ts-3", "tone": "pro", "toneLabel": "得體專業", "en": "Do you have any caffeine-free herbal teas available?", "zh": "請問你們有無咖啡因的花草茶嗎？", "context": "下午或晚上點飲品時很常用。" }
+      ],
+      "vocab": [
+        { "word": "unsweetened", "pos": "adj", "meaning": "無糖的", "example": "I prefer unsweetened green tea." },
+        { "word": "hit the spot", "pos": "phrase", "meaning": "恰到好處、超對味", "example": "A cold iced tea really hit the spot." }
+      ],
+      "quiz": {
+        "id": "q-ts",
+        "prompt": "想表達「這杯飲料喝下去剛剛好、超舒服」，哪句最道地？",
+        "options": [
+          { "text": "A. It really hit the spot!", "correct": true, "feedback": "答對了！母語人士最愛用的讚美句。" },
+          { "text": "B. It punched the circle!", "correct": false, "feedback": "沒有這種說法。" }
+        ]
+      }
+    },
+    {
+      "id": "group-dining-split",
+      "title": "21 · 聚餐分菜與結帳",
+      "sentences": [
+        { "id": "gd-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Want to split a couple of dishes family-style?", "zh": "要不要點幾道菜大家一起分著吃？", "context": "與同事或朋友聚餐。" },
+        { "id": "gd-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Don’t worry about it—I’ve got the coffee round next time.", "zh": "別客氣啦，下次換我請喝咖啡。", "context": "自然化解搶買單的尷尬。" },
+        { "id": "gd-3", "tone": "pro", "toneLabel": "得體專業", "en": "We’re happy to split the bill evenly whenever you’re ready.", "zh": "方便的話我們想平均分攤這筆帳單。", "context": "跟服務生確認結帳方式。" }
+      ],
+      "vocab": [
+        { "word": "family-style", "pos": "adv", "meaning": "合菜式、大家一起分食", "example": "Let’s order family-style so we can try more things." },
+        { "word": "split the bill", "pos": "phrase", "meaning": "分攤帳單、AA制", "example": "Shall we split the bill evenly?" }
+      ],
+      "quiz": {
+        "id": "q-gd",
+        "prompt": "想提議「我們平均分攤帳單」，英文怎麼說？",
+        "options": [
+          { "text": "A. Let’s split the bill evenly.", "correct": true, "feedback": "答對了！evenly 表示平均。" },
+          { "text": "B. Let’s cut the paper same.", "correct": false, "feedback": "中式直譯。" }
+        ]
+      }
+    }
+  ]
+}
