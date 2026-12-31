@@ -1,1 +1,46 @@
-12
+{
+  "modules": [
+    {
+      "id": "photo-spot-etiquette",
+      "title": "28 · 景點拍照與禮貌借過",
+      "sentences": [
+        { "id": "ps-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Mind if we snap a quick photo before it gets crowded?", "zh": "趁還沒變擠之前，我們可以快拍一張嗎？", "context": "熱門景點很實用的問法。" },
+        { "id": "ps-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Would you like me to take one of you two as well?", "zh": "要不要我也幫你們兩位拍一張？", "context": "互相幫忙拍照的友善互動。" },
+        { "id": "ps-3", "tone": "pro", "toneLabel": "得體專業", "en": "Excuse me, could we step aside for just a moment to let people pass?", "zh": "不好意思，我們先往旁邊站一下，讓大家通過。", "context": "維持動線的禮貌提醒。" }
+      ],
+      "vocab": [
+        { "word": "snap", "pos": "verb", "meaning": "隨手拍、快拍", "example": "Let’s snap a picture by the entrance." },
+        { "word": "step aside", "pos": "phrase", "meaning": "往旁邊讓開一下", "example": "Please step aside from the doorway." }
+      ],
+      "quiz": {
+        "id": "q-ps",
+        "prompt": "想問路人要不要幫他們拍合照，哪句最自然？",
+        "options": [
+          { "text": "A. Would you like me to take one of you two as well?", "correct": true, "feedback": "答對了！親切又自然。" },
+          { "text": "B. Do you want my lens service?", "correct": false, "feedback": "不自然。" }
+        ]
+      }
+    },
+    {
+      "id": "train-platform-chat",
+      "title": "29 · 月台轉乘與找車廂",
+      "sentences": [
+        { "id": "tp-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Looks like this car is way less crowded.", "zh": "這節車廂看起來空很多耶。", "context": "挑車廂上車時的對話。" },
+        { "id": "tp-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Hop in—we’ve got plenty of overhead space up here.", "zh": "快上來吧，這邊置物架空間還很夠。", "context": "招呼旅伴一起上車。" },
+        { "id": "tp-3", "tone": "pro", "toneLabel": "得體專業", "en": "Let’s check the transfer board so we catch the express connection.", "zh": "我們看一下轉乘看板，趕上直達或快車接駁。", "context": "跨城移動時確認路線。" }
+      ],
+      "vocab": [
+        { "word": "overhead space", "pos": "noun", "meaning": "上方行李架空間", "example": "There’s still overhead space above row 12." },
+        { "word": "connection", "pos": "noun", "meaning": "轉乘班次、接駁", "example": "We have a tight connection in Tokyo." }
+      ],
+      "quiz": {
+        "id": "q-tp",
+        "prompt": "指「轉乘接駁班次」時，常用哪個字？",
+        "options": [
+          { "text": "A. connection", "correct": true, "feedback": "答對了！missed connection 就是沒趕上轉乘。" },
+          { "text": "B. cable", "correct": false, "feedback": "cable 是電纜或有線電視。" }
+        ]
+      }
+    }
+  ]
+}
