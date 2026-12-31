@@ -21,10 +21,8 @@
       --accent: #0ea5e9;
       --ok: #059669;
       --ok-soft: rgba(5, 150, 105, 0.12);
-      --warn: #d97706;
       --err: #dc2626;
       --err-soft: rgba(220, 38, 38, 0.1);
-      --sidebar-bg: #0f172a;
       --sidebar-ink: #e2e8f0;
       --radius-xl: 22px;
       --radius-lg: 16px;
@@ -100,7 +98,7 @@
       width: 100%;
       border: 1px solid transparent;
       background: transparent;
-      color: rgba(241, 245, 249, 0.85);
+      color: #f1f5f9;
       padding: 11px 12px;
       border-radius: var(--radius-md);
       display: flex;
@@ -116,7 +114,7 @@
     .module-btn:hover { background: rgba(255, 255, 255, 0.08); }
     .module-btn.active {
       background: #ffffff;
-      color: var(--ink);
+      color: #0f172a;
       box-shadow: 0 8px 20px rgba(2, 6, 23, 0.25);
     }
     .module-meta { display: inline-flex; align-items: center; gap: 6px; }
@@ -132,7 +130,7 @@
 
     /* Main */
     .main {
-      padding: 28px 32px 64px;
+      padding: 28px 32px 76px;
       max-width: 1080px;
       width: 100%;
       margin: 0 auto;
@@ -277,7 +275,6 @@
     .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
     .vocab-scene {
       perspective: 1000px;
-      min-height: 164px;
       cursor: pointer;
     }
     .vocab-scene:focus-visible {
@@ -288,15 +285,11 @@
     .vocab-card {
       position: relative;
       width: 100%;
-      height: 100%;
-      min-height: 164px;
       transform-style: preserve-3d;
       transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .vocab-scene.is-flipped .vocab-card { transform: rotateY(180deg); }
     .vocab-face {
-      position: absolute;
-      inset: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       background: var(--surface);
@@ -307,9 +300,12 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
+      min-height: 168px;
     }
     .vocab-face.back {
+      position: absolute;
+      inset: 0;
       transform: rotateY(180deg);
       background: linear-gradient(160deg, #0f172a 0%, #1e3a8a 100%);
       color: #f8fafc;
@@ -320,8 +316,8 @@
     .vocab-face.back .vocab-word { color: #93c5fd; font-size: 14px; }
     .vocab-pos { font-size: 12px; color: var(--muted); font-weight: 600; }
     .vocab-face.back .vocab-pos { color: rgba(226, 232, 240, 0.75); }
-    .vocab-meaning { font-size: 15px; font-weight: 700; color: var(--ink); }
-    .vocab-ex { font-size: 14px; line-height: 1.55; color: #f1f5f9; font-style: italic; margin: 0; }
+    .vocab-meaning { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+    .vocab-ex { font-size: 14px; line-height: 1.55; color: #f1f5f9; font-style: italic; margin: 8px 0 0; }
     .vocab-foot {
       display: flex;
       align-items: center;
@@ -333,16 +329,22 @@
     }
     .vocab-face.back .vocab-foot { color: rgba(226, 232, 240, 0.8); }
     .vocab-speak {
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--ink);
       padding: 5px 10px;
       border-radius: 9px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-    .vocab-speak:hover { background: rgba(255, 255, 255, 0.24); }
+    .vocab-speak:hover { background: var(--brand-soft); color: var(--brand); }
+    .vocab-face.back .vocab-speak {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+    .vocab-face.back .vocab-speak:hover { background: rgba(255, 255, 255, 0.24); }
 
     /* Quiz */
     .quiz-card {
@@ -390,38 +392,42 @@
       .brand-row { display: flex; align-items: center; justify-content: space-between; }
 
       .module-list {
-        display: grid !important;
-        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-        gap: 6px !important;
-        overflow-x: visible !important;
-        padding-bottom: 0 !important;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+        overflow-x: visible;
+        padding-bottom: 0;
       }
       .module-btn {
-        width: 100% !important;
-        min-width: 0 !important;
-        justify-content: center !important;
-        padding: 8px 4px !important;
-        border-radius: 12px !important;
-        font-size: 13px !important;
-        font-weight: 800 !important;
-        background: rgba(255, 255, 255, 0.12) !important;
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        padding: 9px 4px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.16);
       }
       .module-btn.active {
-        background: #ffffff !important;
-        color: var(--ink) !important;
+        background: #ffffff;
+        color: #0f172a;
+        border-color: #ffffff;
       }
-      .module-btn .mod-title-full { display: none; }
+      .module-btn .mod-title-full,
+      .module-btn .badge,
+      .module-btn .done-dot { display: none; }
       .module-btn .mod-num-only { display: inline; }
-      .module-btn .badge, .module-btn .done-dot { display: none !important; }
 
       .tone-tabs {
         width: 100%;
-        display: grid !important;
+        display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .tone-tab { text-align: center; padding: 7px 4px; }
 
-      .main { padding: 14px 14px 48px; }
+      .main { padding: 14px 14px 88px; }
       .hero { padding: 18px; border-radius: 18px; }
     }
   </style>
@@ -677,7 +683,7 @@
         cardsEl.appendChild(card);
       });
 
-      // Vocab (3D Flip Cards)
+      // Vocab (front has word speak + flip; back has example speak + flip back)
       const vocabEl = document.getElementById("vocabCards");
       vocabEl.innerHTML = "";
       (mod.vocab || []).forEach(v => {
@@ -694,11 +700,11 @@
                   <span class="vocab-word">${v.word || ""}</span>
                   <span class="vocab-pos">${v.pos || ""}</span>
                 </div>
-                <div class="vocab-meaning" style="margin-top:8px;">${v.meaning || ""}</div>
+                <div class="vocab-meaning">${v.meaning || ""}</div>
               </div>
               <div class="vocab-foot">
-                <span>點一下翻面看例句</span>
-                <span>↻</span>
+                <button class="vocab-speak speak-word" type="button">🔊 朗讀</button>
+                <span>點一下翻面看例句 ↻</span>
               </div>
             </div>
             <div class="vocab-face back">
@@ -707,10 +713,10 @@
                   <span class="vocab-word">${v.word || ""} · EXAMPLE</span>
                   <span class="vocab-pos">${v.pos || ""}</span>
                 </div>
-                <p class="vocab-ex" style="margin-top:8px;">“${v.example || ""}”</p>
+                <p class="vocab-ex">“${v.example || ""}”</p>
               </div>
               <div class="vocab-foot">
-                <button class="vocab-speak" type="button">🔊 朗讀例句</button>
+                <button class="vocab-speak speak-example" type="button">🔊 朗讀例句</button>
                 <span>再點一下翻回</span>
               </div>
             </div>
@@ -727,9 +733,16 @@
             toggleFlip();
           }
         };
-        const speakBtn = scene.querySelector(".vocab-speak");
-        if (speakBtn) {
-          speakBtn.onclick = (e) => {
+        const speakWordBtn = scene.querySelector(".speak-word");
+        if (speakWordBtn) {
+          speakWordBtn.onclick = (e) => {
+            e.stopPropagation();
+            speak(v.word || "");
+          };
+        }
+        const speakExBtn = scene.querySelector(".speak-example");
+        if (speakExBtn) {
+          speakExBtn.onclick = (e) => {
             e.stopPropagation();
             speak(v.example || v.word || "");
           };
