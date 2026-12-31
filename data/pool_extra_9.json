@@ -1,1 +1,46 @@
-9
+{
+  "modules": [
+    {
+      "id": "post-workout-chat",
+      "title": "22 · 運動後與狀態閒聊",
+      "sentences": [
+        { "id": "pw-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "My calves are definitely going to feel that tomorrow.", "zh": "我的小腿明天一定會痠。", "context": "跑完步或重訓完的幽默自嘲。" },
+        { "id": "pw-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Consistency beats intensity every single time.", "zh": "持之以恆永遠比一次拚太猛更重要。", "context": "鼓勵朋友養成運動習慣。" },
+        { "id": "pw-3", "tone": "pro", "toneLabel": "得體專業", "en": "A short morning workout really helps clear my head before meetings.", "zh": "早上短暫運動一下真的能讓我在開會前思緒更清楚。", "context": "職場上聊生活習慣很加分。" }
+      ],
+      "vocab": [
+        { "word": "consistency", "pos": "noun", "meaning": "持續性、規律", "example": "Consistency is the key to building habits." },
+        { "word": "clear one's head", "pos": "phrase", "meaning": "釐清思緒、讓腦袋清醒", "example": "A quick swim always clears my head." }
+      ],
+      "quiz": {
+        "id": "q-pw",
+        "prompt": "想說運動能「讓腦袋清醒、釐清思緒」，哪個片語最自然？",
+        "options": [
+          { "text": "A. clear my head", "correct": true, "feedback": "答對了！clear my head 非常道地。" },
+          { "text": "B. wash my brain", "correct": false, "feedback": "brainwash 是洗腦喔。" }
+        ]
+      }
+    },
+    {
+      "id": "sleep-energy-chat",
+      "title": "23 · 作息與精神狀態",
+      "sentences": [
+        { "id": "se-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "I slept like a rock last night.", "zh": "我昨晚睡超沉，一覺到天亮。", "context": "形容睡得非常好。" },
+        { "id": "se-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Hope you get a chance to catch up on sleep tonight.", "zh": "希望你今晚有機會把睡眠補回來。", "context": "關心熬夜或剛出差回來的同事。" },
+        { "id": "se-3", "tone": "pro", "toneLabel": "得體專業", "en": "I’m still shaking off a bit of jet lag, but coffee helps.", "zh": "我還在調一點時差，不過喝杯咖啡有好多了。", "context": "跨國出差後很實用的開場。" }
+      ],
+      "vocab": [
+        { "word": "sleep like a rock", "pos": "phrase", "meaning": "睡得像石頭一樣沉", "example": "After the hike, I slept like a rock." },
+        { "word": "jet lag", "pos": "noun", "meaning": "時差反應", "example": "It usually takes two days to get over jet lag." }
+      ],
+      "quiz": {
+        "id": "q-se",
+        "prompt": "形容「昨晚睡得非常沉」，英文慣用語是？",
+        "options": [
+          { "text": "A. I slept like a rock.", "correct": true, "feedback": "答對了！也可以說 sleep like a log。" },
+          { "text": "B. I slept like a cloud.", "correct": false, "feedback": "不是常見慣用語。" }
+        ]
+      }
+    }
+  ]
+}
