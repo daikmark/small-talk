@@ -1,1 +1,46 @@
-14
+{
+  "modules": [
+    {
+      "id": "pool-lane-etiquette",
+      "title": "32 · 泳池水道與暖身",
+      "sentences": [
+        { "id": "pl-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Mind if we split this lane for a bit?", "zh": "介意我們先共用這條水道一下嗎？", "context": "泳池人多時的禮貌溝通。" },
+        { "id": "pl-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Take your time at the wall—I’m just doing easy laps.", "zh": "在池壁休息沒關係，我只是輕鬆游幾趟。", "context": "降低同道泳客的壓力。" },
+        { "id": "pl-3", "tone": "pro", "toneLabel": "得體專業", "en": "A few shoulder mobility drills before getting in makes a big difference.", "zh": "下水前先做幾組肩膀活動度暖身，差很多。", "context": "分享運動習慣。" }
+      ],
+      "vocab": [
+        { "word": "lap", "pos": "noun", "meaning": "一趟、一圈", "example": "I swam twenty laps before breakfast." },
+        { "word": "mobility", "pos": "noun", "meaning": "關節活動度", "example": "Hip mobility helps prevent lower-back tightness." }
+      ],
+      "quiz": {
+        "id": "q-pl",
+        "prompt": "想說「我游了二十趟」，英文常用哪個字？",
+        "options": [
+          { "text": "A. laps", "correct": true, "feedback": "答對了！游泳或跑步繞圈都常用 laps。" },
+          { "text": "B. floors", "correct": false, "feedback": "floors 是樓層。" }
+        ]
+      }
+    },
+    {
+      "id": "recovery-stretch-chat",
+      "title": "33 · 收操伸展與痠痛",
+      "sentences": [
+        { "id": "rs-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Five minutes of stretching saves me from walking like a robot.", "zh": "伸展五分鐘能讓我明天不會走得像機器人。", "context": "運動後收操的輕鬆玩笑。" },
+        { "id": "rs-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Don’t push through sharp pain—ease back a notch.", "zh": "遇到尖銳的痛不要硬撐，強度稍微降一格。", "context": "提醒夥伴注意安全。" },
+        { "id": "rs-3", "tone": "pro", "toneLabel": "得體專業", "en": "Hydration and light recovery matter just as much as the session itself.", "zh": "補水與輕度恢復跟訓練本身一樣重要。", "context": "聊體能管理。" }
+      ],
+      "vocab": [
+        { "word": "ease back", "pos": "phrase", "meaning": "放緩、減輕強度", "example": "I’m easing back on intervals this week." },
+        { "word": "hydration", "pos": "noun", "meaning": "補水、水分補充", "example": "Good hydration helps during long rallies." }
+      ],
+      "quiz": {
+        "id": "q-rs",
+        "prompt": "建議對方「強度稍微降一點、別硬撐」，哪個片語最合適？",
+        "options": [
+          { "text": "A. ease back", "correct": true, "feedback": "答對了！ease back 是放緩或減量的自然說法。" },
+          { "text": "B. speed up", "correct": false, "feedback": "speed up 是加快。" }
+        ]
+      }
+    }
+  ]
+}
