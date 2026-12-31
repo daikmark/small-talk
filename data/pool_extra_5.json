@@ -1,1 +1,46 @@
-5
+{
+  "modules": [
+    {
+      "id": "weather-mood-chat",
+      "title": "14 · 天氣轉涼與生活感",
+      "sentences": [
+        { "id": "wm-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "It finally feels like jacket weather.", "zh": "終於有點像要穿外套的天氣了。", "context": "換季時最自然的開場白。" },
+        { "id": "wm-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Make sure to stay warm—it gets chilly after sunset.", "zh": "記得保暖喔，太陽下山後會變冷。", "context": "關心同事或親友。" },
+        { "id": "wm-3", "tone": "pro", "toneLabel": "得體專業", "en": "The cooler weather makes the morning commute much more pleasant.", "zh": "天氣轉涼讓早上的通勤舒服多了。", "context": "適合在會議開場破冰。" }
+      ],
+      "vocab": [
+        { "word": "chilly", "pos": "adj", "meaning": "微冷的、涼颼颼的", "example": "It’s a bit chilly by the river tonight." },
+        { "word": "commute", "pos": "noun", "meaning": "通勤", "example": "My daily commute takes about twenty minutes." }
+      ],
+      "quiz": {
+        "id": "q-wm",
+        "prompt": "形容入夜後「有點微冷」，哪個字最自然？",
+        "options": [
+          { "text": "A. chilly", "correct": true, "feedback": "答對了！chilly 是很生活化的「涼颼颼」。" },
+          { "text": "B. boiling", "correct": false, "feedback": "boiling 是酷熱。" }
+        ]
+      }
+    },
+    {
+      "id": "movie-night-chat",
+      "title": "15 · 週末電影與追劇",
+      "sentences": [
+        { "id": "mn-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Have you watched anything good lately?", "zh": "你最近有看到什麼好看的嗎？", "context": "茶水間最萬用的話題。" },
+        { "id": "mn-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "No spoilers—I’m saving the finale for tonight!", "zh": "先別爆雷，我要留到今晚看大結局！", "context": "有趣又親切的互動。" },
+        { "id": "mn-3", "tone": "pro", "toneLabel": "得體專業", "en": "It’s a great unwind at the end of a busy week.", "zh": "在忙碌一週結束時看這個很放鬆。", "context": "簡短分享休閒話題。" }
+      ],
+      "vocab": [
+        { "word": "spoiler", "pos": "noun", "meaning": "劇透、爆雷", "example": "Thanks for keeping it spoiler-free!" },
+        { "word": "unwind", "pos": "verb", "meaning": "放鬆、卸下壓力", "example": "Music helps me unwind after work." }
+      ],
+      "quiz": {
+        "id": "q-mn",
+        "prompt": "想提醒朋友「不要爆雷」，最道地的說法是？",
+        "options": [
+          { "text": "A. No spoilers!", "correct": true, "feedback": "答對了！簡單又道地。" },
+          { "text": "B. Don’t break the movie!", "correct": false, "feedback": "不是道地說法。" }
+        ]
+      }
+    }
+  ]
+}
