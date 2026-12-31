@@ -1,1 +1,46 @@
-6
+{
+  "modules": [
+    {
+      "id": "giving-quick-feedback",
+      "title": "16 · 簡報與回饋交流",
+      "sentences": [
+        { "id": "gf-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "That slide really made the timeline click for me.", "zh": "那張投影片真的讓我秒懂整個時程。", "context": "稱讚同事簡報做得清楚。" },
+        { "id": "gf-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "You handled that tough question really calmly.", "zh": "你剛剛那個棘手的問題處理得很穩。", "context": "會後給予對方正向回饋。" },
+        { "id": "gf-3", "tone": "pro", "toneLabel": "得體專業", "en": "Would you be open to trimming one slide to keep the flow tighter?", "zh": "方便把其中一張投影片精簡一下，讓節奏更緊湊嗎？", "context": "禮貌提出修改建議。" }
+      ],
+      "vocab": [
+        { "word": "click", "pos": "verb", "meaning": "突然聽懂、恍然大悟", "example": "Once I saw the chart, everything clicked." },
+        { "word": "trim", "pos": "verb", "meaning": "精簡、修剪", "example": "Let’s trim the intro so we have more time for Q&A." }
+      ],
+      "quiz": {
+        "id": "q-gf",
+        "prompt": "想委婉建議同事「把投影片內容精簡一點」，哪個動詞最自然？",
+        "options": [
+          { "text": "A. trim", "correct": true, "feedback": "答對了！trim 在職場常用來指精簡篇幅或時間。" },
+          { "text": "B. destroy", "correct": false, "feedback": "語氣太強烈了。" }
+        ]
+      }
+    },
+    {
+      "id": "audit-prep-chat",
+      "title": "17 · 稽核與品質協作",
+      "sentences": [
+        { "id": "ap-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "We’re in good shape for tomorrow’s walkthrough.", "zh": "明天要走訪檢查的準備滿到位的。", "context": "團隊內輕鬆打氣。" },
+        { "id": "ap-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Thanks for pulling all those records together so quickly.", "zh": "謝謝你這麼快就把那些紀錄全部整理好。", "context": "肯定同事的支援。" },
+        { "id": "ap-3", "tone": "pro", "toneLabel": "得體專業", "en": "Let’s run a quick pre-check to make sure the documentation is fully aligned.", "zh": "我們先快速預檢一次，確認所有文件都完全對齊。", "context": "正式稽核前的標準確認。" }
+      ],
+      "vocab": [
+        { "word": "walkthrough", "pos": "noun", "meaning": "現場走訪確認、預演", "example": "We have a client walkthrough at 10 a.m." },
+        { "word": "aligned", "pos": "adj", "meaning": "對齊的、一致的", "example": "Both teams are aligned on the release plan." }
+      ],
+      "quiz": {
+        "id": "q-ap",
+        "prompt": "表達「我們目前的準備狀態很不錯」，最道地的口語是？",
+        "options": [
+          { "text": "A. We’re in good shape.", "correct": true, "feedback": "答對了！in good shape 非常好用。" },
+          { "text": "B. We have a good circle.", "correct": false, "feedback": "沒有這種說法。" }
+        ]
+      }
+    }
+  ]
+}
