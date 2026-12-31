@@ -307,7 +307,7 @@ r.style.setProperty("--progress-track", p.progressTrack);
 const meta = document.querySelector('meta[name="theme-color"]');
 if (meta) meta.setAttribute("content", p.themeColor);
 const chip = document.getElementById("themeChip");
-if (chip) chip.textContent = ⁠色系：${p.name}⁠;
+if (chip) chip.textContent = "色系：" + p.name;
 }
 const FALLBACK_DATA = {
 date: new Date().toISOString().slice(0, 10),
@@ -338,7 +338,7 @@ options: [
 };
 const STORAGE_KEY = "small_talk_studio_v1";
 let currentData = FALLBACK_DATA, activeModIdx = 0, activeTone = "all", hideZh = false;
-function loadState() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; } }
+function loadState() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { return {}; } }
 function saveState(state) { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 function speak(text) {
 if (!("speechSynthesis" in window)) return;
@@ -353,9 +353,9 @@ const dayState = state[dateKey] || { practiced: [], quiz: {} };
 const practicedSet = new Set(dayState.practiced || []);
 const quizMap = dayState.quiz || {};
 let doneModules = 0;
-modules.forEach((m, idx) => {
+modules.forEach(function (m, idx) {
 const key = m.id || String(idx);
-if (practicedSet.has(key) || Object.values(quizMap[key] || {}).some(v => v === true)) doneModules += 1;
+if (practicedSet.has(key) || Object.values(quizMap[key] || {}).some(function (v) { return v === true; })) doneModules += 1;
 });
 const pct = modules.length ? Math.round((doneModules / modules.length) * 100) : 0;
 const dates = Object.keys(state).sort();
@@ -364,7 +364,7 @@ for (let i = dates.length - 1; i > 0; i--) {
 if ((new Date(dates[i]) - new Date(dates[i - 1])) / 86400000 === 1) streak += 1;
 else break;
 }
-return { doneModules, total: modules.length, pct, streak: Math.max(streak, 1) };
+return { doneModules: doneModules, total: modules.length, pct: pct, streak: Math.max(streak, 1) };
 }
 function stripLeadingNumber(t) {
 const s = String(t || "").trim();
@@ -393,13 +393,13 @@ const fallbacks = [
 { icon: "🪴", label: "步調" },
 { icon: "🎧", label: "隨聽" }
 ];
-return modules.map((m) => {
+return modules.map(function (m) {
 const cleanTitle = stripLeadingNumber(m.title || "");
 const parts = cleanTitle.split("·");
 const rawTopic = (parts.length > 1 ? parts.slice(1).join("·") : cleanTitle).trim();
 const base = classifyTopic(rawTopic);
 if (!used.has(base.label)) { used.add(base.label); return base; }
-const alt = fallbacks.find((item) => !used.has(item.label));
+const alt = fallbacks.find(function (item) { return !used.has(item.label); });
 if (alt) { used.add(alt.label); return alt; }
 const cleanChars = rawTopic.replace(/\s+/g, "").slice(0, 2) || "日常";
 used.add(cleanChars);
@@ -419,18 +419,18 @@ const mod = modules[activeModIdx] || FALLBACK_DATA.modules[0];
 const modKey = mod.id || String(activeModIdx);
 document.getElementById("pageTitle").textContent = currentData.title || "每日英文 Small Talk 練習";
 document.getElementById("pageSubtitle").textContent = currentData.subtitle || "固定網址自動讀取 data/latest.json";
-document.getElementById("dateChip").textContent = ⁠日期：${dateKey}⁠;
+document.getElementById("dateChip").textContent = "日期：" + dateKey;
 document.getElementById("mobileDateBadge").textContent = dateKey.slice(5);
-document.getElementById("sourceChip").textContent = ⁠來源：${currentData.source || "local"}⁠;
+document.getElementById("sourceChip").textContent = "來源：" + (currentData.source || "local");
 const stats = computeStats(state, dateKey, modules);
-document.getElementById("streakDays").textContent = ⁠${stats.streak} 天⁠;
-document.getElementById("todayDoneCount").textContent = ⁠${stats.doneModules} / ${stats.total}⁠;
-document.getElementById("progressText").textContent = ⁠${stats.pct}%⁠;
-document.getElementById("progressFill").style.width = ⁠${stats.pct}%⁠;
+document.getElementById("streakDays").textContent = stats.streak + " 天";
+document.getElementById("todayDoneCount").textContent = stats.doneModules + " / " + stats.total;
+document.getElementById("progressText").textContent = stats.pct + "%";
+document.getElementById("progressFill").style.width = stats.pct + "%";
 const uniqueBadges = buildUniqueModuleBadges(modules);
 const activeBadge = uniqueBadges[activeModIdx] || { icon: "📌", label: "日常" };
 const activeCleanTitle = stripLeadingNumber((modules[activeModIdx] && modules[activeModIdx].title) || "情境主題");
-const activeDisplayTitle = ⁠${activeBadge.icon} ${activeCleanTitle}⁠;
+const activeDisplayTitle = activeBadge.icon + " " + activeCleanTitle;
 const listEl = document.getElementById("moduleList");
 listEl.innerHTML = "";
 let activeTopicBar = document.getElementById("mobileActiveTopic");
@@ -440,57 +440,76 @@ activeTopicBar.id = "mobileActiveTopic";
 activeTopicBar.className = "mobile-active-topic";
 listEl.insertAdjacentElement("afterend", activeTopicBar);
 }
-activeTopicBar.innerHTML = ⁠<span>目前主題：<strong>${activeDisplayTitle}</strong></span><span>${activeModIdx + 1} / ${modules.length}</span>⁠;
-modules.forEach((m, idx) => {
+activeTopicBar.innerHTML = "<span>目前主題：<strong>" + activeDisplayTitle + "</strong></span><span>" + (activeModIdx + 1) + " / " + modules.length + "</span>";
+modules.forEach(function (m, idx) {
 const k = m.id || String(idx);
 const isDone = practicedSet.has(k) || Object.values((dayState.quiz || {})[k] || {}).some(Boolean);
-const cleanTitle = stripLeadingNumber(m.title || ⁠主題 ${idx + 1}⁠);
+const cleanTitle = stripLeadingNumber(m.title || ("主題 " + (idx + 1)));
 const badgeInfo = uniqueBadges[idx] || { icon: "📌", label: "日常" };
 const btn = document.createElement("button");
 btn.type = "button";
-btn.className = ⁠module-btn ${idx === activeModIdx ? "active" : ""} ${isDone ? "done" : ""}⁠;
-btn.innerHTML = ⁠<span class="mod-title-full">${badgeInfo.icon} ${cleanTitle}</span><span class="mod-short"><span class="mod-icon" aria-hidden="true">${badgeInfo.icon}</span><span class="mod-label">${badgeInfo.label}</span></span><span class="module-meta"><span class="done-dot"></span><span class="badge">${(m.sentences || []).length}</span></span>⁠;
-btn.onclick = () => { activeModIdx = idx; render(); };
+btn.className = "module-btn" + (idx === activeModIdx ? " active" : "") + (isDone ? " done" : "");
+btn.innerHTML = '<span class="mod-title-full">' + badgeInfo.icon + " " + cleanTitle + '</span><span class="mod-short"><span class="mod-icon" aria-hidden="true">' + badgeInfo.icon + '</span><span class="mod-label">' + badgeInfo.label + '</span></span><span class="module-meta"><span class="done-dot"></span><span class="badge">' + (m.sentences || []).length + '</span></span>';
+btn.onclick = function () { activeModIdx = idx; render(); };
 listEl.appendChild(btn);
 });
 document.getElementById("currentModuleTitle").textContent = activeDisplayTitle;
 const cardsEl = document.getElementById("sentenceCards");
-cardsEl.className = ⁠cards ${hideZh ? "zh-hidden" : ""}⁠;
+cardsEl.className = "cards" + (hideZh ? " zh-hidden" : "");
 cardsEl.innerHTML = "";
-(mod.sentences || []).filter(s => activeTone === "all" || s.tone === activeTone).forEach((s, i) => {
-const card = document.createElement("article"); card.className = "sentence-card";
-card.innerHTML = ⁠<div class="card-top"><span class="tone-pill">${s.toneLabel || s.tone || "自然"}</span><span class="chip">#${i + 1}</span></div><p class="en-text">${s.en || ""}</p><p class="zh-text">${s.zh || ""}</p>${s.context ? ⁠<div class="ctx-text">${s.context}</div>⁠ : ""}<div class="card-actions"><button class="mini-btn speak-btn" type="button">🔊 朗讀</button><button class="mini-btn copy-btn" type="button">📋 複製</button><button class="mini-btn mark-btn ${practicedSet.has(modKey) ? "checked" : ""}" type="button">${practicedSet.has(modKey) ? "✓ 已練過" : "標記已練"}</button></div>⁠;
-card.querySelector(".speak-btn").onclick = () => speak(s.en || "");
-card.querySelector(".copy-btn").onclick = async (e) => { try { await navigator.clipboard.writeText(s.en || ""); e.target.textContent = "✓ 已複製"; } catch {} };
-card.querySelector(".mark-btn").onclick = () => { const next = new Set(dayState.practiced || []); next.add(modKey); dayState.practiced = Array.from(next); state[dateKey] = dayState; saveState(state); render(); };
+(mod.sentences || []).filter(function (s) { return activeTone === "all" || s.tone === activeTone; }).forEach(function (s, i) {
+const card = document.createElement("article");
+card.className = "sentence-card";
+const ctxHtml = s.context ? '<div class="ctx-text">' + s.context + '</div>' : "";
+const markText = practicedSet.has(modKey) ? "✓ 已練過" : "標記已練";
+const markCls = "mini-btn mark-btn" + (practicedSet.has(modKey) ? " checked" : "");
+card.innerHTML = '<div class="card-top"><span class="tone-pill">' + (s.toneLabel || s.tone || "自然") + '</span><span class="chip">#' + (i + 1) + '</span></div><p class="en-text">' + (s.en || "") + '</p><p class="zh-text">' + (s.zh || "") + '</p>' + ctxHtml + '<div class="card-actions"><button class="mini-btn speak-btn" type="button">🔊 朗讀</button><button class="mini-btn copy-btn" type="button">📋 複製</button><button class="' + markCls + '" type="button">' + markText + '</button></div>';
+card.querySelector(".speak-btn").onclick = function () { speak(s.en || ""); };
+card.querySelector(".copy-btn").onclick = async function (e) { try { await navigator.clipboard.writeText(s.en || ""); e.target.textContent = "✓ 已複製"; } catch (err) {} };
+card.querySelector(".mark-btn").onclick = function () {
+const next = new Set(dayState.practiced || []);
+next.add(modKey);
+dayState.practiced = Array.from(next);
+state[dateKey] = dayState;
+saveState(state);
+render();
+};
 cardsEl.appendChild(card);
 });
 const vocabEl = document.getElementById("vocabCards");
 vocabEl.innerHTML = "";
-(mod.vocab || []).forEach(v => {
-const scene = document.createElement("div"); scene.className = "vocab-scene"; scene.tabIndex = 0; scene.setAttribute("role", "button"); scene.setAttribute("aria-pressed", "false");
-scene.innerHTML = ⁠<div class="vocab-card"><div class="vocab-face front"><div><div class="vocab-head"><span class="vocab-word">${v.word || ""}</span><span class="vocab-pos">${v.pos || ""}</span></div><div class="vocab-meaning">${v.meaning || ""}</div></div><div class="vocab-foot"><button class="vocab-speak speak-word" type="button">🔊 朗讀</button><span>點一下翻面看例句 ↻</span></div></div><div class="vocab-face back"><div><div class="vocab-head"><span class="vocab-word">${v.word || ""} · EXAMPLE</span><span class="vocab-pos">${v.pos || ""}</span></div><p class="vocab-ex">“${v.example || ""}”</p></div><div class="vocab-foot"><button class="vocab-speak speak-example" type="button">🔊 朗讀例句</button><span>再點一下翻回</span></div></div></div>⁠;
-const toggleFlip = () => { scene.setAttribute("aria-pressed", String(scene.classList.toggle("is-flipped"))); };
+(mod.vocab || []).forEach(function (v) {
+const scene = document.createElement("div");
+scene.className = "vocab-scene";
+scene.tabIndex = 0;
+scene.setAttribute("role", "button");
+scene.setAttribute("aria-pressed", "false");
+scene.innerHTML = '<div class="vocab-card"><div class="vocab-face front"><div><div class="vocab-head"><span class="vocab-word">' + (v.word || "") + '</span><span class="vocab-pos">' + (v.pos || "") + '</span></div><div class="vocab-meaning">' + (v.meaning || "") + '</div></div><div class="vocab-foot"><button class="vocab-speak speak-word" type="button">🔊 朗讀</button><span>點一下翻面看例句 ↻</span></div></div><div class="vocab-face back"><div><div class="vocab-head"><span class="vocab-word">' + (v.word || "") + ' · EXAMPLE</span><span class="vocab-pos">' + (v.pos || "") + '</span></div><p class="vocab-ex">“' + (v.example || "") + '”</p></div><div class="vocab-foot"><button class="vocab-speak speak-example" type="button">🔊 朗讀例句</button><span>再點一下翻回</span></div></div></div>';
+const toggleFlip = function () { scene.setAttribute("aria-pressed", String(scene.classList.toggle("is-flipped"))); };
 scene.onclick = toggleFlip;
-scene.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFlip(); } };
-scene.querySelector(".speak-word").onclick = (e) => { e.stopPropagation(); speak(v.word || ""); };
-scene.querySelector(".speak-example").onclick = (e) => { e.stopPropagation(); speak(v.example || v.word || ""); };
+scene.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFlip(); } };
+scene.querySelector(".speak-word").onclick = function (e) { e.stopPropagation(); speak(v.word || ""); };
+scene.querySelector(".speak-example").onclick = function (e) { e.stopPropagation(); speak(v.example || v.word || ""); };
 vocabEl.appendChild(scene);
 });
 const quizEl = document.getElementById("quizCard");
 const quiz = mod.quiz;
 if (!quiz) { quizEl.innerHTML = "<p class='hero-sub'>本主題暫無測驗。</p>"; return; }
 const pickedIdx = ((dayState.quiz || {})[modKey] || {}).picked;
-quizEl.innerHTML = ⁠<p class="quiz-prompt">${quiz.prompt || ""}</p><div class="options"></div><div class="quiz-feedback" id="quizFeedback"></div>⁠;
-const optsEl = quizEl.querySelector(".options"); const fbEl = quizEl.querySelector("#quizFeedback");
-(quiz.options || []).forEach((opt, idx) => {
-const btn = document.createElement("button"); btn.type = "button"; btn.className = "opt-btn"; btn.textContent = opt.text || "";
+quizEl.innerHTML = '<p class="quiz-prompt">' + (quiz.prompt || "") + '</p><div class="options"></div><div class="quiz-feedback" id="quizFeedback"></div>';
+const optsEl = quizEl.querySelector(".options");
+const fbEl = quizEl.querySelector("#quizFeedback");
+(quiz.options || []).forEach(function (opt, idx) {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = "opt-btn";
+btn.textContent = opt.text || "";
 if (pickedIdx === idx) {
 btn.classList.add(opt.correct ? "correct" : "wrong");
 fbEl.style.color = opt.correct ? "var(--ok)" : "var(--err)";
 fbEl.textContent = opt.feedback || (opt.correct ? "回答正確！" : "再試一次看看。");
 }
-btn.onclick = () => {
+btn.onclick = function () {
 dayState.quiz = dayState.quiz || {};
 dayState.quiz[modKey] = { picked: idx, correct: Boolean(opt.correct) };
 if (opt.correct) { const next = new Set(dayState.practiced || []); next.add(modKey); dayState.practiced = Array.from(next); }
@@ -501,18 +520,18 @@ render();
 optsEl.appendChild(btn);
 });
 }
-async function loadDailyData(showToast = false) {
+async function loadDailyData(showToast) {
 const statusEl = document.getElementById("statusChip");
 statusEl.textContent = "狀態：同步中…";
 try {
-const res = await fetch(⁠./data/latest.json?t=${Date.now()}⁠, { cache: "no-store" });
-if (!res.ok) throw new Error(⁠HTTP ${res.status}⁠);
+const res = await fetch("./data/latest.json?t=" + Date.now(), { cache: "no-store" });
+if (!res.ok) throw new Error("HTTP " + res.status);
 const json = await res.json();
 if (!Array.isArray(json.modules) || json.modules.length === 0) throw new Error("Empty modules");
 currentData = json;
 statusEl.className = "chip ok";
 statusEl.textContent = "狀態：已同步 latest.json";
-} catch {
+} catch (err) {
 currentData = FALLBACK_DATA;
 statusEl.className = "chip";
 statusEl.textContent = "狀態：使用內建備援";
@@ -522,21 +541,21 @@ if (showToast) {
 const btn = document.getElementById("reloadBtn");
 const prev = btn.textContent;
 btn.textContent = "✅ 已更新";
-setTimeout(() => { btn.textContent = prev; }, 1200);
+setTimeout(function () { btn.textContent = prev; }, 1200);
 }
 }
-document.querySelectorAll(".tone-tab").forEach(tab => {
-tab.onclick = () => {
-document.querySelectorAll(".tone-tab").forEach(t => t.classList.remove("active"));
+document.querySelectorAll(".tone-tab").forEach(function (tab) {
+tab.onclick = function () {
+document.querySelectorAll(".tone-tab").forEach(function (t) { t.classList.remove("active"); });
 tab.classList.add("active");
 activeTone = tab.dataset.tone;
 render();
 };
 });
-document.getElementById("reloadBtn").onclick = () => loadDailyData(true);
-document.getElementById("toggleZhBtn").onclick = () => { hideZh = !hideZh; render(); };
-document.getElementById("resetBtn").onclick = () => { localStorage.removeItem(STORAGE_KEY); render(); };
-window.addEventListener("DOMContentLoaded", () => loadDailyData(false));
+document.getElementById("reloadBtn").onclick = function () { loadDailyData(true); };
+document.getElementById("toggleZhBtn").onclick = function () { hideZh = !hideZh; render(); };
+document.getElementById("resetBtn").onclick = function () { localStorage.removeItem(STORAGE_KEY); render(); };
+window.addEventListener("DOMContentLoaded", function () { loadDailyData(false); });
 </script>
 </body>
 </html>
