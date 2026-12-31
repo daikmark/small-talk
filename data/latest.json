@@ -55,17 +55,22 @@
       ],
       "quiz": {
         "id": "q1",
-        "prompt": "想在會前問同事要不要一起買咖啡，哪一句最自然？",
+        "prompt": "想在會前親切地問同事要不要順便幫他買咖啡，哪一句最自然？",
         "options": [
           {
-            "text": "A. Do you require liquid energy?",
+            "text": "A. Do you require liquid energy right now?",
             "correct": false,
-            "feedback": "過於生硬。"
+            "feedback": "過於生硬，母語者不會這樣說。"
           },
           {
             "text": "B. I’m grabbing a quick coffee—want anything?",
             "correct": true,
-            "feedback": "答對了！口語自然且親切。"
+            "feedback": "答對了！口語自然且非常親切。"
+          },
+          {
+            "text": "C. Please submit your beverage request to me.",
+            "correct": false,
+            "feedback": "太像正式表單指令，不適合茶水間閒聊。"
           }
         ]
       }
@@ -121,17 +126,22 @@
       ],
       "quiz": {
         "id": "q2",
-        "prompt": "要表達「路上施工所以必須繞路」，用哪個單字最精準？",
+        "prompt": "路上施工必須改道，想告訴主管明天會早點出門預留時間，哪一句最得體？",
         "options": [
           {
-            "text": "A. detour",
-            "correct": true,
-            "feedback": "答對了！detour 就是繞路、改道。"
+            "text": "A. The road is broken so I will maybe be late again.",
+            "correct": false,
+            "feedback": "表達不夠精準，也顯得比較消極。"
           },
           {
-            "text": "B. buffer",
+            "text": "B. I’ll leave a bit earlier tomorrow to buffer for the detour.",
+            "correct": true,
+            "feedback": "答對了！用 buffer 和 detour 既清楚又專業。"
+          },
+          {
+            "text": "C. Highway cars are very many, so tomorrow I drive fast.",
             "correct": false,
-            "feedback": "buffer 指的是預留的緩衝時間。"
+            "feedback": "文法不自然，且語意不夠專業。"
           }
         ]
       }
@@ -187,17 +197,22 @@
       ],
       "quiz": {
         "id": "q3",
-        "prompt": "開完會前想說「我們先對齊一下待辦事項」，哪個片語最道地？",
+        "prompt": "開完會準備收尾，想請大家先對齊接下來的待辦事項，哪一句最道地？",
         "options": [
           {
-            "text": "A. align on",
-            "correct": true,
-            "feedback": "正確！align on 在職場非常常用。"
+            "text": "A. Let’s run out of the meeting jobs right now.",
+            "correct": false,
+            "feedback": "run out of 是「用完、耗盡」，語意錯誤。"
           },
           {
-            "text": "B. run out of",
+            "text": "B. Everyone please remember all things you must do.",
             "correct": false,
-            "feedback": "run out of 是「用完、耗盡」。"
+            "feedback": "中式英文直譯，不夠道地。"
+          },
+          {
+            "text": "C. Let’s align on the action items before we wrap up.",
+            "correct": true,
+            "feedback": "正確！align on 和 wrap up 在職場非常常用。"
           }
         ]
       }
@@ -253,17 +268,22 @@
       ],
       "quiz": {
         "id": "q4",
-        "prompt": "想表達「趁行程空檔擠出時間去運動」，應該用哪個片語？",
+        "prompt": "同事下班前抽空去健身房，想稱讚他「很會擠出時間運動」，哪一句最自然？",
         "options": [
           {
-            "text": "A. squeeze in",
+            "text": "A. Good for you for squeezing in a workout before dinner!",
             "correct": true,
-            "feedback": "答對了！squeeze in a workout 非常自然。"
+            "feedback": "答對了！squeeze in a workout 非常自然又親切。"
           },
           {
-            "text": "B. call off",
+            "text": "B. You are good at calling off your dinner exercise.",
             "correct": false,
-            "feedback": "call off 是取消的意思。"
+            "feedback": "call off 是「取消」的意思，跟原意相反。"
+          },
+          {
+            "text": "C. Your muscle training schedule is strongly approved.",
+            "correct": false,
+            "feedback": "語氣像官方公文，不適合日常稱讚。"
           }
         ]
       }
@@ -319,17 +339,22 @@
       ],
       "quiz": {
         "id": "q5",
-        "prompt": "看到很多人在攤位前排隊，想說「大家總是在這裡排隊買烤串」，最自然的說法是？",
+        "prompt": "看到攤位前排了很多人，想說「大家總是在這裡排隊買烤串」，最自然的說法是？",
         "options": [
           {
-            "text": "A. People always line up here for the grilled skewers.",
-            "correct": true,
-            "feedback": "答對了！line up 是最自然的口語說法。"
+            "text": "A. People stay in a geometry line for meat sticks.",
+            "correct": false,
+            "feedback": "用詞過於生硬不自然。"
           },
           {
-            "text": "B. People stay in a geometry line for meat sticks.",
+            "text": "B. People always line up here for the grilled skewers.",
+            "correct": true,
+            "feedback": "答對了！line up 和 grilled skewers 都是最道地的說法。"
+          },
+          {
+            "text": "C. Humans collect in front of the fire stick shop daily.",
             "correct": false,
-            "feedback": "這句話過於生硬不自然。"
+            "feedback": "表達過於奇怪，母語者不會這樣說。"
           }
         ]
       }
