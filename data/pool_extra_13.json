@@ -1,1 +1,46 @@
-13
+{
+  "modules": [
+    {
+      "id": "bakery-morning-pick",
+      "title": "30 · 麵包店挑點心",
+      "sentences": [
+        { "id": "bm-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "That crust looks seriously flaky.", "zh": "那個餅皮看起來超級酥脆。", "context": "在烘焙店或咖啡廳挑甜點。" },
+        { "id": "bm-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Let’s grab one to share so we don’t overdo it.", "zh": "我們買一份分著吃就好，免得吃太撐。", "context": "兼顧嘴饞與份量控制。" },
+        { "id": "bm-3", "tone": "pro", "toneLabel": "得體專業", "en": "Could you pack these separately in case we bring one to the office?", "zh": "請問可以分開包裝嗎？我們可能會帶一個去辦公室。", "context": "外帶分裝的實用句型。" }
+      ],
+      "vocab": [
+        { "word": "flaky", "pos": "adj", "meaning": "酥脆起層的", "example": "Fresh croissants should be light and flaky." },
+        { "word": "overdo it", "pos": "phrase", "meaning": "吃太多、做過頭", "example": "I love brownies, so I try not to overdo it." }
+      ],
+      "quiz": {
+        "id": "q-bm",
+        "prompt": "形容可頌「層次分明、酥脆掉屑」，哪個字最精準？",
+        "options": [
+          { "text": "A. flaky", "correct": true, "feedback": "答對了！flaky 很常用來形容酥皮點心。" },
+          { "text": "B. soggy", "correct": false, "feedback": "soggy 是軟爛、吸飽水的。" }
+        ]
+      }
+    },
+    {
+      "id": "night-market-stroll",
+      "title": "31 · 夜市小吃與排隊",
+      "sentences": [
+        { "id": "nm-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "The line moves pretty fast once you know what you want.", "zh": "只要先想好要點什麼，隊伍其實動滿快的。", "context": "排隊買小吃時聊幾句。" },
+        { "id": "nm-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Grab a skewer first—it’ll keep us going till dinner.", "zh": "先拿串烤墊墊胃，撐到晚餐剛好。", "context": "旅途中貼心補給。" },
+        { "id": "nm-3", "tone": "pro", "toneLabel": "得體專業", "en": "Do you take cards here, or is cash preferred?", "zh": "請問這裡可以刷卡嗎？還是付現比較方便？", "context": "攤位結帳前的確認。" }
+      ],
+      "vocab": [
+        { "word": "skewer", "pos": "noun", "meaning": "烤串、串物", "example": "We ordered two mushroom skewers." },
+        { "word": "preferred", "pos": "adj", "meaning": "較偏好的、較方便的", "example": "Cash is preferred at smaller stalls." }
+      ],
+      "quiz": {
+        "id": "q-nm",
+        "prompt": "想問攤販「付現比較方便嗎？」，哪句最自然？",
+        "options": [
+          { "text": "A. Is cash preferred?", "correct": true, "feedback": "答對了！簡潔且禮貌。" },
+          { "text": "B. Is paper money loved?", "correct": false, "feedback": "不是自然問法。" }
+        ]
+      }
+    }
+  ]
+}
