@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Small Talk Hub · 每日自動更新儀表板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f1f5f9; --sidebar-bg: #0f172a; --card-bg: #ffffff; --ink: #0f172a;
+      --ink-soft: #475569; --ink-muted: #94a3b8; --border: #e2e8f0;
+      --primary: #2563eb; --primary-soft: #dbeafe; --teal: #0d9488; --teal-soft: #ccfbf1;
+      --amber: #d97706; --amber-soft: #fef3c7; --green: #16a34a; --green-soft: #dcfce7;
+      --red: #dc2626; --red-soft: #fee2e2; --radius: 14px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg); color: var(--ink); line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 260px; background: var(--sidebar-bg); color: #f8fafc; padding: 24px 18px;
+      display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; padding: 4px 10px 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 20px;
+    }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff;
+    }
+    .brand-text h1 { font-size: 1rem; font-weight: 700; }
+    .brand-text span { font-size: 0.72rem; color: #94a3b8; }
+    .nav-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; padding: 0 12px; margin-bottom: 10px; }
+    .nav-list { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .tab-btn {
+      width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+      border-radius: 10px; border: none; background: transparent; color: #cbd5e1;
+      font-family: inherit; font-size: 0.9rem; font-weight: 500; text-align: left; cursor: pointer;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .tab-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
+    .nav-badge { margin-left: auto; font-size: 0.7rem; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.14); }
+    .sidebar-footer { padding: 14px 12px 4px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.76rem; color: #94a3b8; }
+    .main-area { flex: 1; padding: 28px 32px 60px; max-width: 1140px; margin: 0 auto; width: 100%; }
+    .topbar { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 18px; }
+    .topbar h2 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
+    .topbar p { font-size: 0.9rem; color: var(--ink-soft); margin-top: 2px; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .date-chip, .action-pill {
+      font-family: inherit; font-size: 0.8rem; font-weight: 600; color: var(--ink);
+      background: var(--card-bg); border: 1px solid var(--border); padding: 8px 13px;
+      border-radius: 999px; box-shadow: var(--shadow); cursor: pointer;
+    }
+    .audio-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 16px; margin-bottom: 20px; box-shadow: var(--shadow);
+    }
+    .audio-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .audio-select { font-family: inherit; font-size: 0.8rem; font-weight: 600; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+    .audio-status { font-size: 0.82rem; font-weight: 600; color: var(--primary); }
+    .audio-status.warn { color: var(--amber); }
+    .audio-status.err { color: var(--red); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .kpi-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; }
+    .kpi-value { font-size: 1.6rem; font-weight: 800; margin-top: 4px; }
+    .progress-track { width: 100%; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--teal)); width: 0%; transition: width 0.35s ease; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 16px; margin-bottom: 22px; box-shadow: var(--shadow);
+    }
+    .search-box { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 7px 12px; }
+    .search-box input { border: none; background: transparent; outline: none; width: 100%; font-family: inherit; font-size: 0.88rem; }
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-pill { border: 1px solid var(--border); background: #f8fafc; color: var(--ink-soft); font-family: inherit; font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .filter-pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .topic-panel { display: none; }
+    .topic-panel.active { display: block; }
+    .section-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin: 24px 0 12px; }
+    .sentence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .sentence-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; }
+    .sentence-card.hidden-by-filter { display: none; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .tone-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; }
+    .tone-casual { background: var(--teal-soft); color: var(--teal); }
+    .tone-warm { background: var(--amber-soft); color: var(--amber); }
+    .tone-pro { background: var(--primary-soft); color: var(--primary); }
+    .card-actions { display: flex; gap: 6px; }
+    .icon-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; cursor: pointer; font-size: 0.92rem; }
+    .icon-btn.active { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+    .en-text { font-size: 1.08rem; font-weight: 700; margin-bottom: 6px; }
+    .zh-text { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 14px; }
+    .context-box { font-size: 0.82rem; color: var(--ink-soft); background: #f8fafc; border-radius: 8px; padding: 9px 12px; border-left: 3px solid var(--primary); }
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .flip-card { background: transparent; border: none; width: 100%; height: 148px; perspective: 1000px; cursor: pointer; font-family: inherit; }
+    .flip-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back { position: absolute; inset: 0; border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: var(--shadow); }
+    .flip-front { background: var(--card-bg); border: 1px solid var(--border); }
+    .flip-front .word { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .flip-front .pos { font-size: 0.76rem; font-weight: 600; color: var(--primary); background: var(--primary-soft); padding: 2px 9px; border-radius: 999px; }
+    .flip-front .hint { font-size: 0.72rem; color: var(--ink-muted); margin-top: 10px; }
+    .flip-back { background: var(--sidebar-bg); color: #f8fafc; transform: rotateY(180deg); }
+    .flip-back .meaning { font-size: 0.98rem; font-weight: 700; color: #38bdf8; margin-bottom: 6px; }
+    .flip-back .example { font-size: 0.8rem; color: #cbd5e1; }
+    .quiz-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; margin-top: 26px; box-shadow: var(--shadow); }
+    .quiz-prompt { font-size: 0.98rem; font-weight: 700; margin-bottom: 14px; }
+    .quiz-options { display: grid; gap: 10px; }
+    .quiz-opt { width: 100%; text-align: left; font-family: inherit; font-size: 0.92rem; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; cursor: pointer; }
+    .quiz-opt.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 600; }
+    .quiz-opt.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+    .quiz-feedback { display: none; margin-top: 12px; padding: 11px 14px; border-radius: 8px; background: #f8fafc; font-size: 0.88rem; color: var(--ink-soft); border-left: 3px solid var(--primary); }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--sidebar-bg); color: #f8fafc; padding: 12px 18px; border-radius: 12px; font-size: 0.86rem; font-weight: 600; opacity: 0; transform: translateY(12px); transition: all 0.25s ease; z-index: 100; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 820px) {
+      .app-shell { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; padding: 16px; }
+      .nav-list { flex-direction: row; overflow-x: auto; }
+      .tab-btn { white-space: nowrap; width: auto; }
+      .main-area { padding: 20px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">ST</div>
+        <div class="brand-text">
+          <h1>Small Talk Hub</h1>
+          <span id="dataSourceLabel">Auto Daily · Loading</span>
+        </div>
+      </div>
+      <div class="nav-label">Today’s Modules</div>
+      <nav class="nav-list" id="navList" role="tablist"></nav>
+      <div class="sidebar-footer">每日 07:00 (TST) 自動更新 data/latest.json</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">每日英文 Small Talk 練習（每日自動更新版）</h2>
+          <p id="pageSubtitle">固定網址自動讀取 data/latest.json · 支援 Web Speech API、雲端 TTS 備援。</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="date-chip" id="dateChip">📅 載入中…</div>
+          <button type="button" class="action-pill" onclick="loadDailyData(true)">🔄 重新載入</button>
+          <button type="button" class="action-pill" onclick="resetProgress()">↺ 重設進度</button>
+        </div>
+      </header>
+
+      <section class="audio-bar">
+        <div class="audio-controls">
+          <select id="audioMode" class="audio-select" aria-label="語音模式">
+            <option value="auto">自動（本機優先 + 雲端備援）</option>
+            <option value="webspeech">僅本機 Web Speech</option>
+            <option value="cloud">僅雲端 TTS 音訊</option>
+          </select>
+          <button type="button" class="action-pill" onclick="testAudio()">🎧 測試語音</button>
+          <button type="button" class="action-pill" onclick="stopSpeaking()">⏹ 停止</button>
+        </div>
+        <div class="audio-status" id="audioStatus">● 語音就緒</div>
+      </section>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Today’s Progress</div>
+          <div class="kpi-value" id="kpi-percent">0%</div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Key Sentences</div>
+          <div class="kpi-value" id="kpi-listened">0 / 9</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Vocab Cards</div>
+          <div class="kpi-value" id="kpi-flipped">0 / 9</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Favorites &amp; Quiz</div>
+          <div class="kpi-value" id="kpi-fav-quiz">0⭐ · 0/3</div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="searchInput" type="search" placeholder="搜尋英文句型、中文翻譯或情境..." oninput="applyFilters()" />
+        </div>
+        <div class="filter-pills">
+          <button type="button" class="filter-pill active" onclick="setToneFilter('all', this)">全部語氣</button>
+          <button type="button" class="filter-pill" onclick="setToneFilter('casual', this)">輕鬆自然</button>
+          <button type="button" class="filter-pill" onclick="setToneFilter('warm', this)">溫暖親切</button>
+          <button type="button" class="filter-pill" onclick="setToneFilter('pro', this)">得體專業</button>
+          <button type="button" class="filter-pill" onclick="setToneFilter('fav', this)">⭐ 已收藏</button>
+        </div>
+      </section>
+
+      <div id="panelsContainer"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    var FALLBACK_DATA = {
+    "date": "2026-12-31",
+    "source": "seed",
+    "title": "每日英文 Small Talk 練習（每日自動更新版）",
+    "subtitle": "固定網址自動讀取 data/latest.json · 支援 Web Speech API、雲端 TTS 備援與快取破壞。",
+    "modules": [
+        {
+            "id": "shows-media",
+            "title": "01 · 影集與休閒",
+            "badge": 3,
+            "sentences": [
+                {
+                    "id": "s1",
+                    "tone": "casual",
+                    "toneLabel": "輕鬆自然",
+                    "en": "Have you been binge-watching anything good lately?",
+                    "zh": "你最近有在狂追什麼好看的劇嗎？",
+                    "context": "binge-watch 指一口氣連看好幾集，聊串流影集必備。"
+                },
+                {
+                    "id": "s2",
+                    "tone": "warm",
+                    "toneLabel": "溫暖親切",
+                    "en": "I got totally hooked after the first episode.",
+                    "zh": "我看完第一集就整個入迷停不下來了。",
+                    "context": "get hooked 形容被影集、遊戲或書深深吸引、上癮的感覺。"
+                },
+                {
+                    "id": "s3",
+                    "tone": "pro",
+                    "toneLabel": "得體專業",
+                    "en": "No spoilers, please—I’m still catching up!",
+                    "zh": "拜託不要爆雷，我還在補進度中！",
+                    "context": "當同事開始聊最新一集結局時，笑著提醒別劇透。"
+                }
+            ],
+            "vocab": [
+                {
+                    "word": "binge-watch",
+                    "pos": "verb",
+                    "meaning": "追劇（一口氣連看多集）",
+                    "example": "We binge-watched the whole season over the weekend."
+                },
+                {
+                    "word": "hooked",
+                    "pos": "adjective",
+                    "meaning": "著迷的、上癮的",
+                    "example": "I’m completely hooked on this new sci-fi series."
+                },
+                {
+                    "word": "spoiler",
+                    "pos": "noun",
+                    "meaning": "劇透、爆雷",
+                    "example": "Don’t worry, I won’t drop any spoilers."
+                }
+            ],
+            "quiz": {
+                "id": "q1",
+                "prompt": "同事聊到你還沒看完的熱門影集，你想笑著說「先別爆雷，我還在追進度！」，哪一句最自然？",
+                "options": [
+                    {
+                        "text": "A. Please do not tell me the end because I did not finish.",
+                        "correct": false,
+                        "feedback": "語氣太生硬且 tell me the end 不夠道地。"
+                    },
+                    {
+                        "text": "B. No spoilers, please—I’m still catching up!",
+                        "correct": true,
+                        "feedback": "答對了！No spoilers 加上 catching up 是母語者最常使用的幽默說法。"
+                    },
+                    {
+                        "text": "C. Keep the story secret from my ears.",
+                        "correct": false,
+                        "feedback": "secret 無法用來表達劇透的意思。"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "fitness-sport",
+            "title": "02 · 運動與紓壓",
+            "badge": 3,
+            "sentences": [
+                {
+                    "id": "s4",
+                    "tone": "warm",
+                    "toneLabel": "溫暖親切",
+                    "en": "It’s a great way to blow off some steam after work.",
+                    "zh": "那是下班後紓壓、釋放壓力的好方法。",
+                    "context": "blow off steam 形容透過運動或休閒把壓力宣洩掉。"
+                },
+                {
+                    "id": "s5",
+                    "tone": "casual",
+                    "toneLabel": "輕鬆自然",
+                    "en": "I’m trying to stay active without burning out.",
+                    "zh": "我試著保持運動習慣，但不讓自己操到倦怠。",
+                    "context": "burn out 指過度勞累或耗盡熱情，適合分享健康心態。"
+                },
+                {
+                    "id": "s6",
+                    "tone": "pro",
+                    "toneLabel": "得體專業",
+                    "en": "My legs are definitely going to feel that tomorrow!",
+                    "zh": "我的腿明天絕對會超痠！",
+                    "context": "打完球或重訓完的幽默收尾句，比直說 be sore 更生動。"
+                }
+            ],
+            "vocab": [
+                {
+                    "word": "blow off steam",
+                    "pos": "idiom",
+                    "meaning": "釋放壓力、發洩情緒",
+                    "example": "A quick run helps me blow off steam."
+                },
+                {
+                    "word": "burn out",
+                    "pos": "phrasal verb",
+                    "meaning": "過度操勞、耗盡精力",
+                    "example": "Take a rest day so you don’t burn out."
+                },
+                {
+                    "word": "stay active",
+                    "pos": "phrase",
+                    "meaning": "保持運動習慣、維持活力",
+                    "example": "Swimming is my favorite way to stay active."
+                }
+            ],
+            "quiz": {
+                "id": "q2",
+                "prompt": "同事問你怎麼在忙碌的工作中維持好心情，你想回答「下班去運動是很棒的紓壓方式」，哪一句最道地？",
+                "options": [
+                    {
+                        "text": "A. It’s a great way to blow off some steam after work.",
+                        "correct": true,
+                        "feedback": "完全正確！blow off some steam 是母語者形容下班紓壓最自然的慣用語。"
+                    },
+                    {
+                        "text": "B. Exercise helps me delete my stress after work.",
+                        "correct": false,
+                        "feedback": "文法沒錯，但 delete my stress 不是英語的道地搭配。"
+                    },
+                    {
+                        "text": "C. Doing sports reduces my pressure levels efficiently.",
+                        "correct": false,
+                        "feedback": "語意較生硬，像教科書翻譯。"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "weather-vibe",
+            "title": "03 · 天氣與日常",
+            "badge": 3,
+            "sentences": [
+                {
+                    "id": "s7",
+                    "tone": "casual",
+                    "toneLabel": "輕鬆自然",
+                    "en": "It definitely feels like sweater weather now.",
+                    "zh": "現在真的很有該穿毛衣的涼意了。",
+                    "context": "sweater weather 形容秋冬季微涼、適合穿針織衫的氣溫。"
+                },
+                {
+                    "id": "s8",
+                    "tone": "warm",
+                    "toneLabel": "溫暖親切",
+                    "en": "Make sure you bundle up—it gets chilly tonight!",
+                    "zh": "記得多穿一點，今晚會變得很冷喔！",
+                    "context": "bundle up 代表「包暖和、多穿幾層」，關心親友超貼心。"
+                },
+                {
+                    "id": "s9",
+                    "tone": "pro",
+                    "toneLabel": "得體專業",
+                    "en": "I’ll take this crisp air over summer humidity any day.",
+                    "zh": "比起夏天的悶熱潮濕，我寧願選這種涼爽乾脆的空氣。",
+                    "context": "I’ll take A over B any day 表達「絕對更偏好 A」的高階句型。"
+                }
+            ],
+            "vocab": [
+                {
+                    "word": "bundle up",
+                    "pos": "phrasal verb",
+                    "meaning": "穿暖和、包裹嚴實",
+                    "example": "You should bundle up before heading out."
+                },
+                {
+                    "word": "crisp",
+                    "pos": "adjective",
+                    "meaning": "（空氣）涼爽清新的",
+                    "example": "It’s a crisp, sunny winter morning."
+                },
+                {
+                    "word": "chilly",
+                    "pos": "adjective",
+                    "meaning": "微冷的、涼颼颼的",
+                    "example": "It gets a little chilly after sunset."
+                }
+            ],
+            "quiz": {
+                "id": "q3",
+                "prompt": "天氣突然變冷，下班道別時你想貼心提醒同事「記得穿暖一點！」，哪一句最道地？",
+                "options": [
+                    {
+                        "text": "A. Please wear more clothes because it is cold.",
+                        "correct": false,
+                        "feedback": "文法正確但稍微直接平淡，少了口語的溫暖感。"
+                    },
+                    {
+                        "text": "B. Close your body with a jacket tonight.",
+                        "correct": false,
+                        "feedback": "close your body 不是正確的英文用法。"
+                    },
+                    {
+                        "text": "C. Make sure you bundle up—it gets chilly tonight!",
+                        "correct": true,
+                        "feedback": "答對了！bundle up 是英語母語者在冷天互相關心時最常說的片語。"
+                    }
+                ]
+            }
+        }
+    ]
+};
+
+    var activeData = FALLBACK_DATA;
+    var activeTabId = FALLBACK_DATA.modules[0].id;
+    var currentToneFilter = 'all';
+    var listenedSet = new Set();
+    var flippedSet = new Set();
+    var favSet = new Set();
+    var quizCorrectSet = new Set();
+    var currentAudio = null;
+    var guardTimer = null;
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(function () { t.classList.remove('show'); }, 2600);
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function renderDashboard(data) {
+      activeData = data;
+      var modules = Array.isArray(data.modules) && data.modules.length ? data.modules : FALLBACK_DATA.modules;
+      activeTabId = modules[0].id;
+
+      document.getElementById('pageTitle').textContent = data.title || FALLBACK_DATA.title;
+      document.getElementById('pageSubtitle').textContent = data.subtitle || FALLBACK_DATA.subtitle;
+      document.getElementById('dateChip').textContent = '📅 ' + (data.date || '2026-12-31');
+      document.getElementById('dataSourceLabel').textContent = 'Auto Daily · ' + (data.source || 'local');
+
+      var navHtml = '';
+      var panelsHtml = '';
+      var totalSentences = 0;
+      var totalVocab = 0;
+
+      modules.forEach(function (mod, idx) {
+        var sList = mod.sentences || [];
+        var vList = mod.vocab || [];
+        totalSentences += sList.length;
+        totalVocab += vList.length;
+
+        navHtml += '<button type="button" class="tab-btn ' + (idx === 0 ? 'active' : '') + '" data-tab="' + escapeAttr(mod.id) + '" onclick="switchTab('' + escapeAttr(mod.id) + '', this)">' +
+          '<span>' + escapeAttr(mod.title) + '</span><span class="nav-badge">' + sList.length + '</span></button>';
+
+        var cardsHtml = sList.map(function (s) {
+          var isFav = favSet.has(s.id);
+          return '<article class="sentence-card" data-tone="' + escapeAttr(s.tone) + '" data-id="' + escapeAttr(s.id) + '">' +
+            '<div><div class="card-top"><span class="tone-badge tone-' + escapeAttr(s.tone) + '">' + escapeAttr(s.toneLabel) + '</span>' +
+            '<div class="card-actions">' +
+            '<button type="button" class="icon-btn fav-btn ' + (isFav ? 'active' : '') + '" onclick="toggleFav('' + escapeAttr(s.id) + '')">' + (isFav ? '★' : '☆') + '</button>' +
+            '<button type="button" class="icon-btn" onclick="speakById('' + escapeAttr(s.id) + '')">🔊</button>' +
+            '</div></div>' +
+            '<div class="en-text">“' + escapeAttr(s.en) + '”</div>' +
+            '<div class="zh-text">' + escapeAttr(s.zh) + '</div></div>' +
+            '<div class="context-box"><strong>情境：</strong>' + escapeAttr(s.context) + '</div></article>';
+        }).join('');
+
+        var vocabHtml = vList.map(function (v) {
+          return '<button type="button" class="flip-card" onclick="toggleFlip(this)">' +
+            '<div class="flip-inner"><div class="flip-front"><div class="word">' + escapeAttr(v.word) + '</div>' +
+            '<div class="pos">' + escapeAttr(v.pos) + '</div><div class="hint">點擊翻面 →</div></div>' +
+            '<div class="flip-back"><div class="meaning">' + escapeAttr(v.meaning) + '</div>' +
+            '<div class="example">' + escapeAttr(v.example) + '</div></div></div></button>';
+        }).join('');
+
+        var q = mod.quiz;
+        var quizHtml = '';
+        if (q) {
+          var optsHtml = (q.options || []).map(function (opt, oIdx) {
+            return '<button type="button" class="quiz-opt" onclick="checkQuizOption('' + escapeAttr(q.id) + '',' + oIdx + ',this)">' + escapeAttr(opt.text) + '</button>';
+          }).join('');
+          quizHtml = '<div class="quiz-card" data-quiz="' + escapeAttr(q.id) + '">' +
+            '<div class="section-title" style="margin-top:0;"><span>Quick Check · 互動小測驗</span></div>' +
+            '<div class="quiz-prompt">' + escapeAttr(q.prompt) + '</div>' +
+            '<div class="quiz-options">' + optsHtml + '</div>' +
+            '<div class="quiz-feedback"></div></div>';
+        }
+
+        panelsHtml += '<section id="' + escapeAttr(mod.id) + '" class="topic-panel ' + (idx === 0 ? 'active' : '') + '">' +
+          '<div class="section-title"><span>Key Sentences · ' + escapeAttr(mod.title) + '</span></div>' +
+          '<div class="sentence-grid">' + cardsHtml + '</div>' +
+          '<div class="section-title"><span>Vocabulary Flashcards · 點擊翻面</span></div>' +
+          '<div class="vocab-grid">' + vocabHtml + '</div>' + quizHtml + '</section>';
+      });
+
+      document.getElementById('navList').innerHTML = navHtml;
+      document.getElementById('panelsContainer').innerHTML = panelsHtml;
+      window.__totalSentences = totalSentences || 9;
+      window.__totalVocab = totalVocab || 9;
+      window.__totalQuizzes = modules.length || 3;
+      updateKPIs();
+      applyFilters();
+    }
+
+    function loadDailyData(showMsg) {
+      var url = './data/latest.json?v=' + Date.now();
+      fetch(url, { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (jsonData) {
+          renderDashboard(jsonData);
+          if (showMsg) showToast('已載入最新每日題庫 (' + (jsonData.date || '') + ')');
+        })
+        .catch(function () {
+          renderDashboard(FALLBACK_DATA);
+          if (showMsg) showToast('目前使用內建備援題庫');
+        });
+    }
+
+    function findSentenceById(id) {
+      var modules = activeData.modules || [];
+      for (var i = 0; i < modules.length; i++) {
+        var list = modules[i].sentences || [];
+        for (var j = 0; j < list.length; j++) {
+          if (list[j].id === id) return list[j];
+        }
+      }
+      return null;
+    }
+
+    function speakById(id) {
+      var s = findSentenceById(id);
+      if (s) speak(s.en);
+    }
+
+    function stopSpeaking() {
+      if (guardTimer) { clearTimeout(guardTimer); guardTimer = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (currentAudio) {
+        try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (e) {}
+        currentAudio = null;
+      }
+      setAudioStatus('● 已停止播放', '');
+    }
+
+    function setAudioStatus(msg, level) {
+      var el = document.getElementById('audioStatus');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'audio-status' + (level ? ' ' + level : '');
+    }
+
+    function playCloudTts(text) {
+      var url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(text);
+      var audio = new Audio(url);
+      currentAudio = audio;
+      setAudioStatus('● 雲端 TTS 播放中…', 'warn');
+      audio.onended = function () { setAudioStatus('● 語音就緒', ''); };
+      audio.onerror = function () { setAudioStatus('● 環境封鎖音訊，請用外部瀏覽器開啟', 'err'); };
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { setAudioStatus('● 請檢查靜音或改用外部瀏覽器', 'err'); });
+    }
+
+    function speak(text) {
+      stopSpeaking();
+      listenedSet.add(text);
+      updateKPIs();
+      var mode = document.getElementById('audioMode').value;
+      if (mode === 'cloud') { playCloudTts(text); return; }
+      if (!('speechSynthesis' in window)) {
+        if (mode === 'auto') playCloudTts(text);
+        else setAudioStatus('● 瀏覽器不支援 Web Speech', 'err');
+        return;
+      }
+      var utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.94;
+      var started = false;
+      guardTimer = setTimeout(function () {
+        if (!started && mode === 'auto') { window.speechSynthesis.cancel(); playCloudTts(text); }
+      }, 900);
+      utter.onstart = function () { started = true; if (guardTimer) clearTimeout(guardTimer); setAudioStatus('● 本機語音朗讀中…', ''); };
+      utter.onend = function () { if (guardTimer) clearTimeout(guardTimer); setAudioStatus('● 語音就緒', ''); };
+      utter.onerror = function () { if (guardTimer) clearTimeout(guardTimer); if (mode === 'auto') playCloudTts(text); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function testAudio() { speak('Audio test succeeded. Daily small talk is ready.'); }
+
+    function switchTab(id, btn) {
+      activeTabId = id;
+      document.querySelectorAll('.topic-panel').forEach(function (p) { p.classList.remove('active'); });
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+      var target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+      applyFilters();
+    }
+
+    function setToneFilter(tone, btn) {
+      currentToneFilter = tone;
+      document.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      document.querySelectorAll('.sentence-card').forEach(function (card) {
+        var id = card.getAttribute('data-id') || '';
+        var tone = card.getAttribute('data-tone') || '';
+        var text = card.textContent.toLowerCase();
+        var toneOk = (currentToneFilter === 'all') || (currentToneFilter === 'fav' && favSet.has(id)) || (tone === currentToneFilter);
+        var searchOk = !q || text.indexOf(q) !== -1;
+        card.classList.toggle('hidden-by-filter', !(toneOk && searchOk));
+      });
+    }
+
+    function toggleFav(id) {
+      if (favSet.has(id)) favSet.delete(id); else favSet.add(id);
+      renderDashboard(activeData);
+    }
+
+    function toggleFlip(card) {
+      card.classList.toggle('flipped');
+      var w = card.querySelector('.word');
+      if (w && card.classList.contains('flipped')) { flippedSet.add(w.textContent.trim()); updateKPIs(); }
+    }
+
+    function checkQuizOption(quizId, optIdx, btn) {
+      var modules = activeData.modules || [];
+      var quiz = null;
+      for (var i = 0; i < modules.length; i++) {
+        if (modules[i].quiz && modules[i].quiz.id === quizId) { quiz = modules[i].quiz; break; }
+      }
+      if (!quiz) return;
+      var opt = quiz.options[optIdx];
+      var card = btn.closest('.quiz-card');
+      card.querySelectorAll('.quiz-opt').forEach(function (o) { o.classList.remove('correct', 'wrong'); });
+      btn.classList.add(opt.correct ? 'correct' : 'wrong');
+      if (opt.correct) quizCorrectSet.add(quizId); else quizCorrectSet.delete(quizId);
+      var fb = card.querySelector('.quiz-feedback');
+      fb.textContent = opt.feedback;
+      fb.style.display = 'block';
+      updateKPIs();
+    }
+
+    function updateKPIs() {
+      var l = listenedSet.size, f = flippedSet.size, q = quizCorrectSet.size;
+      var ts = window.__totalSentences || 9, tv = window.__totalVocab || 9, tq = window.__totalQuizzes || 3;
+      var pct = Math.round(((l + f + q) / Math.max(1, ts + tv + tq)) * 100);
+      document.getElementById('kpi-percent').textContent = pct + '%';
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('kpi-listened').textContent = l + ' / ' + ts;
+      document.getElementById('kpi-flipped').textContent = f + ' / ' + tv;
+      document.getElementById('kpi-fav-quiz').textContent = favSet.size + '⭐ · ' + q + '/' + tq;
+    }
+
+    function resetProgress() {
+      stopSpeaking();
+      listenedSet.clear(); flippedSet.clear(); favSet.clear(); quizCorrectSet.clear();
+      renderDashboard(activeData);
+      showToast('已重設學習進度');
+    }
+
+    loadDailyData(false);
+  </script>
+</body>
+</html>
