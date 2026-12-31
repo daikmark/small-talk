@@ -9,6 +9,16 @@
         "bakery-morning-pick",
         "night-market-stroll"
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "ids": [
+        "post-meeting-wrap",
+        "schedule-alignment",
+        "async-handoff-notes",
+        "scope-check-chat",
+        "photo-spot-etiquette"
+      ]
     }
   ]
 }
