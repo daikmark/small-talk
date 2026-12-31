@@ -279,21 +279,9 @@
 
     /* Vocab 3D Flip Cards */
     .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-    .vocab-scene {
-      perspective: 1000px;
-      cursor: pointer;
-    }
-    .vocab-scene:focus-visible {
-      outline: 3px solid rgba(180, 83, 42, 0.45);
-      outline-offset: 3px;
-      border-radius: var(--radius-lg);
-    }
-    .vocab-card {
-      position: relative;
-      width: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .vocab-scene { perspective: 1000px; cursor: pointer; }
+    .vocab-scene:focus-visible { outline: 3px solid rgba(180, 83, 42, 0.45); outline-offset: 3px; border-radius: var(--radius-lg); }
+    .vocab-card { position: relative; width: 100%; transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
     .vocab-scene.is-flipped .vocab-card { transform: rotateY(180deg); }
     .vocab-face {
       backface-visibility: hidden;
@@ -324,15 +312,7 @@
     .vocab-face.back .vocab-pos { color: rgba(245, 236, 227, 0.78); }
     .vocab-meaning { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 8px; }
     .vocab-ex { font-size: 14px; line-height: 1.55; color: #fffaf5; font-style: italic; margin: 8px 0 0; }
-    .vocab-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .vocab-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
     .vocab-face.back .vocab-foot { color: rgba(245, 236, 227, 0.85); }
     .vocab-speak {
       border: 1px solid var(--line);
@@ -410,9 +390,9 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 1px;
-        padding: 7px 3px;
-        border-radius: 12px;
+        gap: 2px;
+        padding: 8px 3px;
+        border-radius: 13px;
         font-size: 11px;
         line-height: 1.15;
         font-weight: 800;
@@ -433,11 +413,11 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 1px;
+        gap: 2px;
         width: 100%;
         overflow: hidden;
       }
-      .module-btn .mod-num { font-size: 11px; opacity: 0.85; }
+      .module-btn .mod-icon { font-size: 16px; line-height: 1.1; }
       .module-btn .mod-label {
         font-size: 11px;
         white-space: nowrap;
@@ -632,15 +612,51 @@
       return { doneModules, total: modules.length, pct, streak: Math.max(streak, 1) };
     }
 
-    function getShortTopic(text) {
-      if (/手沖|咖啡|茶/.test(text)) return "咖啡";
-      if (/賽車|F1/i.test(text)) return "賽車";
-      if (/健身|游泳|跑步|運動|匹克球/.test(text)) return "運動";
-      if (/機場|搭機|旅遊|航班|飯店/.test(text)) return "旅遊";
-      if (/品質|稽核|會議|職場|簡報|專案/.test(text)) return "職場";
-      if (/美食|餐廳|午餐|晚餐|吃/.test(text)) return "美食";
-      if (/週末|天氣|假日|電影/.test(text)) return "閒聊";
-      return "日常";
+    function classifyTopic(text) {
+      if (/手沖|咖啡|茶飲|茶/.test(text)) return { icon: "☕", label: "咖啡" };
+      if (/賽車|F1/i.test(text)) return { icon: "🏎️", label: "賽車" };
+      if (/健身|游泳|跑步|運動|匹克球|球拍/.test(text)) return { icon: "🏃", label: "運動" };
+      if (/出遊|連假|旅遊|航班|飯店|入住|退房|機場/.test(text)) return { icon: "🧳", label: "旅遊" };
+      if (/開車|通勤|路況|叫車|移動/.test(text)) return { icon: "🚗", label: "通勤" };
+      if (/會議|稽核|品質|職場|簡報|專案|時程/.test(text)) return { icon: "💼", label: "職場" };
+      if (/美食|餐廳|聚餐|分菜|結帳|踩點/.test(text)) return { icon: "🍽️", label: "美食" };
+      if (/電影|追劇|影/.test(text)) return { icon: "🎬", label: "影劇" };
+      if (/作息|睡眠|精神/.test(text)) return { icon: "🌙", label: "作息" };
+      if (/天氣|週末|假日|閒聊/.test(text)) return { icon: "🌤️", label: "閒聊" };
+      return { icon: "📌", label: "日常" };
+    }
+
+    function buildUniqueModuleBadges(modules) {
+      const usedLabels = new Set();
+      const fallbacks = [
+        { icon: "✨", label: "生活" },
+        { icon: "💬", label: "對話" },
+        { icon: "🧭", label: "探索" },
+        { icon: "🪴", label: "步調" },
+        { icon: "🎧", label: "隨聽" }
+      ];
+
+      return modules.map((m) => {
+        const titleText = m.title || "";
+        const parts = titleText.split("·");
+        const rawTopic = (parts.length > 1 ? parts.slice(1).join("·") : titleText).trim();
+        const base = classifyTopic(rawTopic);
+
+        if (!usedLabels.has(base.label)) {
+          usedLabels.add(base.label);
+          return base;
+        }
+
+        const alt = fallbacks.find((item) => !usedLabels.has(item.label));
+        if (alt) {
+          usedLabels.add(alt.label);
+          return alt;
+        }
+
+        const cleanChars = rawTopic.replace(/\s+/g, "").slice(0, 2) || "日常";
+        usedLabels.add(cleanChars);
+        return { icon: base.icon, label: cleanChars };
+      });
     }
 
     function render() {
@@ -682,15 +698,13 @@
       const activeTitleText = (modules[activeModIdx] && modules[activeModIdx].title) || "情境主題";
       activeTopicBar.innerHTML = `<span>目前主題：<strong>${activeTitleText}</strong></span><span>${activeModIdx + 1} / ${modules.length}</span>`;
 
+      const uniqueBadges = buildUniqueModuleBadges(modules);
+
       modules.forEach((m, idx) => {
         const k = m.id || String(idx);
         const isDone = practicedSet.has(k) || Object.values((dayState.quiz || {})[k] || {}).some(Boolean);
         const titleText = m.title || `主題 ${idx + 1}`;
-        const parts = titleText.split("·");
-        const numMatch = titleText.match(/^\d+/);
-        const shortNum = numMatch ? numMatch[0] : String(idx + 1).padStart(2, "0");
-        const rawTopic = (parts.length > 1 ? parts.slice(1).join("·") : titleText).trim();
-        const shortTopic = getShortTopic(rawTopic);
+        const badgeInfo = uniqueBadges[idx] || { icon: "📌", label: "日常" };
 
         const btn = document.createElement("button");
         btn.type = "button";
@@ -698,8 +712,8 @@
         btn.innerHTML = `
           <span class="mod-title-full">${titleText}</span>
           <span class="mod-short">
-            <span class="mod-num">${shortNum}</span>
-            <span class="mod-label">${shortTopic}</span>
+            <span class="mod-icon" aria-hidden="true">${badgeInfo.icon}</span>
+            <span class="mod-label">${badgeInfo.label}</span>
           </span>
           <span class="module-meta">
             <span class="done-dot"></span>
