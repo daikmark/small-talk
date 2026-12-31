@@ -1,1 +1,46 @@
-4
+{
+  "modules": [
+    {
+      "id": "pickleball-rally",
+      "title": "12 · 運動與球拍閒聊",
+      "sentences": [
+        { "id": "pr-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Nice rally! That shot caught me off guard.", "zh": "好精彩的對抽！剛剛那球嚇我一跳。", "context": "打完一球跟球友互動。" },
+        { "id": "pr-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "It’s always more fun when everyone’s just playing to sweat.", "zh": "大家純粹為了流汗開心打球真的比較好玩。", "context": "緩和勝負欲、氣氛更好。" },
+        { "id": "pr-3", "tone": "pro", "toneLabel": "得體專業", "en": "A midweight paddle feels much easier on the wrist during long games.", "zh": "中等重量的球拍在長時間對打時對手腕友善很多。", "context": "交流裝備挑選心得。" }
+      ],
+      "vocab": [
+        { "word": "rally", "pos": "noun", "meaning": "連續對抽、來回球", "example": "That was the longest rally of the match." },
+        { "word": "off guard", "pos": "phrase", "meaning": "措手不及", "example": "The fast drop shot caught me off guard." }
+      ],
+      "quiz": {
+        "id": "q-pr",
+        "prompt": "對方打出一記讓你「措手不及」的球，怎麼說？",
+        "options": [
+          { "text": "A. That shot caught me off guard.", "correct": true, "feedback": "答對了！catch someone off guard 非常實用。" },
+          { "text": "B. That shot took my guard away.", "correct": false, "feedback": "不是慣用片語。" }
+        ]
+      }
+    },
+    {
+      "id": "weekend-recharge",
+      "title": "13 · 週末充電與慢活",
+      "sentences": [
+        { "id": "wr-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Any plans to unplug this weekend?", "zh": "這週末有打算放空、不上網嗎？", "context": "週五聊天很自然的開場。" },
+        { "id": "wr-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Sometimes doing nothing at all is the best reset.", "zh": "有時候什麼都不做，反而是最好的重開機。", "context": "附和同事想休息的心情。" },
+        { "id": "wr-3", "tone": "pro", "toneLabel": "得體專業", "en": "Hope you get some real downtime before Monday kicks off.", "zh": "希望週一開工前你能好好喘口氣。", "context": "對主管或客戶也很合適的祝福。" }
+      ],
+      "vocab": [
+        { "word": "unplug", "pos": "verb", "meaning": "斷開螢幕、放空休息", "example": "I try to unplug on Sunday afternoons." },
+        { "word": "downtime", "pos": "noun", "meaning": "休息時間、停機空檔", "example": "Travel days still need a bit of downtime." }
+      ],
+      "quiz": {
+        "id": "q-wr",
+        "prompt": "想祝夥伴週末有真正的休息時間，最適合用哪個詞？",
+        "options": [
+          { "text": "A. downtime", "correct": true, "feedback": "答對了！downtime 在口語裡很常指喘息時間。" },
+          { "text": "B. overtime", "correct": false, "feedback": "overtime 是加班。" }
+        ]
+      }
+    }
+  ]
+}
