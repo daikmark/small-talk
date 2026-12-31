@@ -1,222 +1,46 @@
-[
-  {
-    "id": "f1-motorsport",
-    "title": "賽車與 F1 賽事",
-    "sentences": [
-      { "tone": "casual", "toneLabel": "輕鬆自然", "en": "Did you catch the qualifying session yesterday?", "zh": "你昨天有看排位賽嗎？", "context": "qualifying session 指賽車的排位賽。" },
-      { "tone": "warm", "toneLabel": "溫暖親切", "en": "That pit stop strategy totally paid off.", "zh": "那個進站換胎策略完全奏效了。", "context": "pay off 表示「得到回報、奏效」。" },
-      { "tone": "pro", "toneLabel": "得體專業", "en": "The weather really threw a wrench in everyone’s race plan.", "zh": "這天氣真的把大家的比賽計畫都打亂了。", "context": "throw a wrench in... 指打亂原本的計畫。" }
-    ],
-    "vocab": [
-      { "word": "pit stop", "pos": "noun", "meaning": "進站換胎／維修", "example": "They pulled off a two-second pit stop." },
-      { "word": "pay off", "pos": "phrasal verb", "meaning": "奏效、得到回報", "example": "All that preparation really paid off." },
-      { "word": "throw a wrench in", "pos": "idiom", "meaning": "打亂計畫、製造障礙", "example": "The sudden rain threw a wrench in our schedule." }
-    ],
-    "quiz": {
-      "prompt": "想表達「剛才那個策略真的完全奏效了！」，用哪個片語最道地？",
-      "options": [
-        { "text": "A. The strategy paid off.", "correct": true, "feedback": "答對了！pay off 是形容策略或努力奏效的高頻片語。" },
-        { "text": "B. The strategy bought out.", "correct": false, "feedback": "buy out 是收購，意思不對。" },
-        { "text": "C. The strategy gave money back.", "correct": false, "feedback": "這是退款的直譯。" }
-      ]
+{
+  "modules": [
+    {
+      "id": "post-meeting-wrap",
+      "title": "06 · 跨部門會議收尾",
+      "sentences": [
+        { "id": "pmw-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Alright, let’s not keep everyone much longer.", "zh": "好啦，就不耽誤大家太久了。", "context": "會議接近尾聲時的自然收尾。" },
+        { "id": "pmw-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Thanks for flagging that early—it saves us a lot of rework.", "zh": "謝謝你提早提醒，幫我們省了好多重工。", "context": "跨團隊協作時很有溫度的肯定。" },
+        { "id": "pmw-3", "tone": "pro", "toneLabel": "得體專業", "en": "I’ll circulate the action items and owners right after this call.", "zh": "會後我會立刻把待辦事項與負責人發給大家。", "context": "收斂共識與責任歸屬。" }
+      ],
+      "vocab": [
+        { "word": "rework", "pos": "noun", "meaning": "重工、返工", "example": "Clear specs reduce rework during validation." },
+        { "word": "circulate", "pos": "verb", "meaning": "傳閱、分發", "example": "Please circulate the deck before noon." }
+      ],
+      "quiz": {
+        "id": "q-pmw",
+        "prompt": "會議結束要同步後續行動清單，哪句最得體？",
+        "options": [
+          { "text": "A. I’ll circulate the action items and owners right after this call.", "correct": true, "feedback": "答對了！清楚交代行動項與負責人。" },
+          { "text": "B. Everybody knows what to do, probably.", "correct": false, "feedback": "缺乏明確對齊。" }
+        ]
+      }
+    },
+    {
+      "id": "schedule-alignment",
+      "title": "07 · 職場時程對齊",
+      "sentences": [
+        { "id": "sa-1", "tone": "casual", "toneLabel": "輕鬆自然", "en": "Are we still on track for Friday?", "zh": "我們週五的進度還照常嗎？", "context": "快速確認專案是否如期。" },
+        { "id": "sa-2", "tone": "warm", "toneLabel": "溫暖親切", "en": "Let me know if you need a hand clearing any blockers.", "zh": "如果有卡關的地方需要幫忙，隨時跟我說。", "context": "展現支持與合作意願。" },
+        { "id": "sa-3", "tone": "pro", "toneLabel": "得體專業", "en": "We may need a two-day buffer to finalize the verification report.", "zh": "我們可能需要兩天的緩衝時間來定稿驗證報告。", "context": "專業且提前預警風險。" }
+      ],
+      "vocab": [
+        { "word": "blocker", "pos": "noun", "meaning": "阻礙、卡點", "example": "Let’s escalate this blocker to the manager today." },
+        { "word": "buffer", "pos": "noun", "meaning": "緩衝時間", "example": "Always build a small buffer into your timeline." }
+      ],
+      "quiz": {
+        "id": "q-sa",
+        "prompt": "想表達「進度需要預留一點緩衝時間」，最適合用哪個詞？",
+        "options": [
+          { "text": "A. buffer", "correct": true, "feedback": "答對了！buffer 就是緩衝期。" },
+          { "text": "B. deadline", "correct": false, "feedback": "deadline 是截止日。" }
+        ]
+      }
     }
-  },
-  {
-    "id": "swimming-fitness",
-    "title": "游泳與日常健身",
-    "sentences": [
-      { "tone": "casual", "toneLabel": "輕鬆自然", "en": "I’m trying to squeeze in a quick swim before dinner.", "zh": "我想趁晚餐前擠出時間去游個泳。", "context": "squeeze in 指在忙碌行程中「擠出時間做某事」。" },
-      { "tone": "warm", "toneLabel": "溫暖親切", "en": "I’m definitely feeling yesterday’s workout in my legs today.", "zh": "我今天腿超酸，昨天運動真的有操到。", "context": "口語常用來形容隔天肌肉痠痛。" },
-      { "tone": "pro", "toneLabel": "得體專業", "en": "Consistency matters way more than intensity when you’re starting out.", "zh": "剛開始運動時，持之以恆比強度更重要。", "context": "consistency 指規律與一致性。" }
-    ],
-    "vocab": [
-      { "word": "squeeze in", "pos": "phrasal verb", "meaning": "擠出時間（做某事）", "example": "Can we squeeze in a 15-minute chat before 3?" },
-      { "word": "consistency", "pos": "noun", "meaning": "持之以恆、規律性", "example": "Consistency is the key to building a habit." },
-      { "word": "sore", "pos": "adjective", "meaning": "痠痛的", "example": "My shoulders are a bit sore after swimming." }
-    ],
-    "quiz": {
-      "prompt": "行程很滿但想「硬擠出時間去運動」，要用哪個動詞片語？",
-      "options": [
-        { "text": "A. push out", "correct": false, "feedback": "push out 通常是推出或延後。" },
-        { "text": "B. squeeze in", "correct": true, "feedback": "答對了！squeeze in 是「擠出時間」最道地的用法。" },
-        { "text": "C. drop off", "correct": false, "feedback": "drop off 是順路放下或下降。" }
-      ]
-    }
-  },
-  {
-    "id": "quality-audit",
-    "title": "品質與稽核溝通",
-    "sentences": [
-      { "tone": "casual", "toneLabel": "輕鬆自然", "en": "Let’s walk through the checklist before the audit kicks off.", "zh": "在稽核開始前，我們先順一遍檢核表吧。", "context": "walk through 指「逐步檢視、帶過一遍」。" },
-      { "tone": "warm", "toneLabel": "溫暖親切", "en": "Thanks for flagging that issue early—it saved us a lot of headaches.", "zh": "謝謝你提早把那個問題點出來，幫我們省了很多麻煩。", "context": "flag an issue 指「標記／提醒有問題」。" },
-      { "tone": "pro", "toneLabel": "得體專業", "en": "We’re putting a few guardrails in place to prevent this from recurring.", "zh": "我們正在建立一些防護機制，避免這問題再次發生。", "context": "guardrails 指防呆／控管機制。" }
-    ],
-    "vocab": [
-      { "word": "walk through", "pos": "phrasal verb", "meaning": "逐步走一遍、導覽說明", "example": "Let me walk you through the updated process." },
-      { "word": "flag", "pos": "verb", "meaning": "標記、提出警示", "example": "Feel free to flag any risks before Friday." },
-      { "word": "guardrail", "pos": "noun", "meaning": "護欄、防呆／風險控管機制", "example": "We added clear guardrails to the workflow." }
-    ],
-    "quiz": {
-      "prompt": "同事在稽核前先提醒你一個潛在風險，你想表達「謝謝你提早點出來」，哪句最道地？",
-      "options": [
-        { "text": "A. Thanks for flagging that early.", "correct": true, "feedback": "答對了！flag 在職場上超常用來表示「提醒／標記問題」。" },
-        { "text": "B. Thanks for firing that early.", "correct": false, "feedback": "fire 是開除或開火，意思完全不同。" },
-        { "text": "C. Thanks for painting that early.", "correct": false, "feedback": "不符合職場慣用法。" }
-      ]
-    }
-  },
-  {
-    "id": "airport-flights",
-    "title": "機場與搭機體驗",
-    "sentences": [
-      { "tone": "casual", "toneLabel": "輕鬆自然", "en": "I always grab a window seat when I fly into Tokyo.", "zh": "我飛東京的時候一定會選靠窗位。", "context": "fly into 常用於表示「飛往某城市」。" },
-      { "tone": "warm", "toneLabel": "溫暖親切", "en": "Security was surprisingly smooth today—we breezed right through.", "zh": "今天安檢出奇地順，我們一下子就過了。", "context": "breeze through 指「非常順利地通過」。" },
-      { "tone": "pro", "toneLabel": "得體專業", "en": "Let’s head to the lounge for a quick bite before boarding.", "zh": "我們登機前先去貴賓室隨便吃點東西吧。", "context": "a quick bite 指簡單吃點東西。" }
-    ],
-    "vocab": [
-      { "word": "breeze through", "pos": "phrasal verb", "meaning": "輕鬆迅速地通過", "example": "We breezed through customs in five minutes." },
-      { "word": "a quick bite", "pos": "phrase", "meaning": "簡單吃點東西", "example": "Want to grab a quick bite before the flight?" },
-      { "word": "boarding", "pos": "noun", "meaning": "登機", "example": "Boarding starts thirty minutes before departure." }
-    ],
-    "quiz": {
-      "prompt": "想跟同行友人說「登機前我們先簡單吃點東西吧」，哪個說法最自然？",
-      "options": [
-        { "text": "A. Let’s do a fast chew.", "correct": false, "feedback": "沒有這個說法。" },
-        { "text": "B. Let’s grab a quick bite.", "correct": true, "feedback": "答對了！grab a quick bite 是母語人士高頻口語。" },
-        { "text": "C. Let’s catch a speedy meal box.", "correct": false, "feedback": "聽起來很像直譯。" }
-      ]
-    }
-  },
-  {
-    "id": "specialty-coffee",
-    "title": "手沖咖啡與茶飲",
-    "sentences": [
-      { "tone": "casual", "toneLabel": "輕鬆自然", "en": "I prefer something smooth and not too bitter.", "zh": "我比較喜歡喝順口、不要太苦的。", "context": "smooth 形容口感滑順不澀。" },
-      { "tone": "warm", "toneLabel": "溫暖親切", "en": "Have you tried their pour-over? It’s super fragrant.", "zh": "你有試過他們家的手沖嗎？超香的。", "context": "pour-over 指手沖咖啡。" },
-      { "tone": "pro", "toneLabel": "得體專業", "en": "I’m switching to unsweetened tea in the afternoon.", "zh": "我下午通常會改喝無糖茶。", "context": "unsweetened 指無糖的。" }
-    ],
-    "vocab": [
-      { "word": "pour-over", "pos": "noun", "meaning": "手沖咖啡", "example": "I ordered a light-roast pour-over." },
-      { "word": "unsweetened", "pos": "adjective", "meaning": "無糖的", "example": "I’ll have an unsweetened iced green tea, please." },
-      { "word": "smooth", "pos": "adjective", "meaning": "（口感）滑順的", "example": "This cold brew is really smooth." }
-    ],
-    "quiz": {
-      "prompt": "點飲料想表達「我要無糖的」，最道地的英文是？",
-      "options": [
-        { "text": "A. unsweetened", "correct": true, "feedback": "答對了！點茶或咖啡最常用的就是 unsweetened。" },
-        { "text": "B. zero-candy", "correct": false, "feedback": "candy 是糖果，不是飲料的糖。" },
-        { "text": "C. un-honey", "correct": false, "feedback": "沒有這個字。" }
-      ]
-    }
-  },
-  {
-    "id": "project-deadlines",
-    "title": "專案時程與排程",
-    "sentences": [
-      { "tone": "casual", "toneLabel": "輕鬆自然", "en": "It’s going to be tight, but I think we can make it.", "zh": "時間會很趕，但我覺得我們應該來得及。", "context": "tight 在時程上指「緊湊、很趕」。" },
-      { "tone": "warm", "toneLabel": "溫暖親切", "en": "Let me know if you need an extra pair of hands on this.", "zh": "這件事如果需要多一個人幫忙，隨時跟我說。", "context": "an extra pair of hands 指額外的人手／幫手。" },
-      { "tone": "pro", "toneLabel": "得體專業", "en": "Let’s build in a little buffer just in case anything slips.", "zh": "我們先預留一點緩衝時間，以防有東西延誤。", "context": "buffer 指緩衝（時間或資源）。" }
-    ],
-    "vocab": [
-      { "word": "buffer", "pos": "noun", "meaning": "緩衝時間／空間", "example": "Always add a two-day buffer to key milestones." },
-      { "word": "an extra pair of hands", "pos": "phrase", "meaning": "多一個幫手、支援人力", "example": "We could use an extra pair of hands before launch." },
-      { "word": "tight", "pos": "adjective", "meaning": "（時程）緊湊的、很趕的", "example": "We’re on a pretty tight deadline this week." }
-    ],
-    "quiz": {
-      "prompt": "排專案時程時，你想說「我們先多留一點緩衝時間」，哪個字最正確？",
-      "options": [
-        { "text": "A. blocker", "correct": false, "feedback": "blocker 是阻礙，不是緩衝。" },
-        { "text": "B. buffer", "correct": true, "feedback": "答對了！buffer 就是緩衝時間。" },
-        { "text": "C. bumper", "correct": false, "feedback": "bumper 通常是車子的保險桿。" }
-      ]
-    }
-  },
-  {
-    "id": "city-transit",
-    "title": "城市大眾運輸",
-    "sentences": [
-      { "tone": "casual", "toneLabel": "輕鬆自然", "en": "The subway is hands down the easiest way to get around.", "zh": "搭地鐵絕對是在這座城市移動最輕鬆的方式。", "context": "hands down 形容「毫無疑問、絕對」。" },
-      { "tone": "warm", "toneLabel": "溫暖親切", "en": "I just missed the train by literally thirty seconds.", "zh": "我剛剛真的就差三十秒沒趕上電車。", "context": "miss the train 指沒趕上車。" },
-      { "tone": "pro", "toneLabel": "得體專業", "en": "Is it within walking distance from the station?", "zh": "從車站走路過去會很遠嗎？（在步行距離內嗎？）", "context": "within walking distance 是問路超實用句。" }
-    ],
-    "vocab": [
-      { "word": "hands down", "pos": "idiom", "meaning": "毫無疑問、絕對", "example": "That’s hands down the best ramen nearby." },
-      { "word": "within walking distance", "pos": "phrase", "meaning": "在步行可達距離內", "example": "The hotel is within walking distance of the mall." },
-      { "word": "get around", "pos": "phrasal verb", "meaning": "四處移動、交通往來", "example": "It’s super easy to get around without a car." }
-    ],
-    "quiz": {
-      "prompt": "想問飯店「是不是從車站走路就能到」，用哪個片語最精準？",
-      "options": [
-        { "text": "A. within walking distance", "correct": true, "feedback": "答對了！旅遊與商務出差必備句。" },
-        { "text": "B. inside foot range", "correct": false, "feedback": "英文沒有這個說法。" },
-        { "text": "C. near shoe line", "correct": false, "feedback": "不符合母語習慣。" }
-      ]
-    }
-  },
-  {
-    "id": "grocery-cooking",
-    "title": "採買與簡單料理",
-    "sentences": [
-      { "tone": "casual", "toneLabel": "輕鬆自然", "en": "I’m just going to throw something quick together for dinner.", "zh": "我晚餐就隨便快速弄點東西吃。", "context": "throw something together 指快速隨手做一頓飯。" },
-      { "tone": "warm", "toneLabel": "溫暖親切", "en": "I always get distracted by the snacks aisle.", "zh": "我每次去超市都會被零食區吸走。", "context": "aisle 指賣場的走道／貨架區。" },
-      { "tone": "pro", "toneLabel": "得體專業", "en": "Meal prepping on Sunday saves me so much time during the week.", "zh": "週日先備好餐，平日真的省超多時間。", "context": "meal prep 指事先備餐。" }
-    ],
-    "vocab": [
-      { "word": "throw together", "pos": "phrasal verb", "meaning": "快速拼湊／隨手做（料理）", "example": "I threw together a quick pasta in ten minutes." },
-      { "word": "aisle", "pos": "noun", "meaning": "（賣場、飛機）走道", "example": "You’ll find olive oil in aisle four." },
-      { "word": "meal prep", "pos": "noun/verb", "meaning": "事前備餐", "example": "I usually do a quick meal prep on Sunday nights." }
-    ],
-    "quiz": {
-      "prompt": "超市裡的「走道／貨架通道」英文怎麼說？（注意發音不念 s）",
-      "options": [
-        { "text": "A. alley", "correct": false, "feedback": "alley 是戶外的巷弄。" },
-        { "text": "B. aisle", "correct": true, "feedback": "答對了！aisle 念作 /aɪl/，指賣場或飛機走道。" },
-        { "text": "C. lane", "correct": false, "feedback": "lane 通常是車道。" }
-      ]
-    }
-  },
-  {
-    "id": "work-life-balance",
-    "title": "下班與生活平衡",
-    "sentences": [
-      { "tone": "casual", "toneLabel": "輕鬆自然", "en": "I’m going to call it a day around six.", "zh": "我大概六點左右就要收工下班了。", "context": "call it a day 指今天工作到此為止。" },
-      { "tone": "warm", "toneLabel": "溫暖親切", "en": "Try to unplug a bit tonight—you’ve earned it.", "zh": "今晚試著放空遠離工作一下，你值得的。", "context": "unplug 指暫時抽離電子裝置與工作。" },
-      { "tone": "pro", "toneLabel": "得體專業", "en": "I’m trying to set clearer boundaries between work and personal time.", "zh": "我正在試著把工作與私人時間切得更清楚。", "context": "set boundaries 指建立界線。" }
-    ],
-    "vocab": [
-      { "word": "call it a day", "pos": "idiom", "meaning": "今天就到這裡、收工", "example": "Let’s wrap this up and call it a day." },
-      { "word": "unplug", "pos": "verb", "meaning": "抽離（工作／螢幕）、放鬆放空", "example": "It feels great to unplug over the weekend." },
-      { "word": "boundary", "pos": "noun", "meaning": "界線", "example": "Healthy boundaries prevent burnout." }
-    ],
-    "quiz": {
-      "prompt": "忙完一件事，你想跟同事笑著說「今天先這樣，收工啦！」，哪句最道地？",
-      "options": [
-        { "text": "A. Let’s drop the clock.", "correct": false, "feedback": "不符合英文慣用法。" },
-        { "text": "B. Let’s call it a day.", "correct": true, "feedback": "答對了！call it a day 是收工最常用的片語。" },
-        { "text": "C. Let’s name it a night.", "correct": false, "feedback": "英文說 call it a night，不是 name it。" }
-      ]
-    }
-  },
-  {
-    "id": "gift-giving",
-    "title": "挑禮物與節慶祝賀",
-    "sentences": [
-      { "tone": "casual", "toneLabel": "輕鬆自然", "en": "I’m terrible at picking out gifts—I always overthink it.", "zh": "我超不擅長挑禮物，每次都會想太多。", "context": "pick out 指「挑選出來」。" },
-      { "tone": "warm", "toneLabel": "溫暖親切", "en": "It’s really the thought that counts.", "zh": "心意才是最重要的。", "context": "送禮或感謝對方時超溫暖的經典句。" },
-      { "tone": "pro", "toneLabel": "得體專業", "en": "Happy anniversary! Wishing you both many more wonderful years ahead.", "zh": "週年快樂！祝你們未來有更多美好的歲月。", "context": "祝賀朋友或同事週年紀念很得體。" }
-    ],
-    "vocab": [
-      { "word": "pick out", "pos": "phrasal verb", "meaning": "挑選", "example": "She helped me pick out a birthday gift." },
-      { "word": "overthink", "pos": "verb", "meaning": "想太多、過度思考", "example": "Don’t overthink it—just go with your gut." },
-      { "word": "thought", "pos": "noun", "meaning": "心意、想法", "example": "It’s the thought that counts." }
-    ],
-    "quiz": {
-      "prompt": "安慰朋友不用挑太貴的禮物，想說「心意最重要」，英文怎麼說？",
-      "options": [
-        { "text": "A. The mind makes numbers.", "correct": false, "feedback": "不符合英文表達。" },
-        { "text": "B. It’s the thought that counts.", "correct": true, "feedback": "答對了！這是最經典道地的說法。" },
-        { "text": "C. Heart is heavier than price.", "correct": false, "feedback": "直譯不自然。" }
-      ]
-    }
-  }
-]
+  ]
+}
