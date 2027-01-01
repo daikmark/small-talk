@@ -19,6 +19,16 @@
         "scope-check-chat",
         "photo-spot-etiquette"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "ids": [
+        "pool-lane-etiquette",
+        "recovery-stretch-chat",
+        "housewarming-gift-chat",
+        "declutter-weekend-chat",
+        "hotel-checkin-chat"
+      ]
     }
   ]
 }

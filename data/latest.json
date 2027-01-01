@@ -1,305 +1,305 @@
 {
-  "date": "2027-01-01",
-  "source": "pool-180d-cooldown (10/30 in 180d)",
+  "date": "2027-01-02",
+  "source": "pool-180d-cooldown (15/30 in 180d)",
   "title": "每日英文 Small Talk 練習（每日自動更新版）",
   "subtitle": "固定網址自動讀取 data/latest.json · 目標 180 天不重複",
   "modules": [
     {
-      "id": "post-meeting-wrap",
-      "title": "06 · 跨部門會議收尾",
+      "id": "pool-lane-etiquette",
+      "title": "32 · 泳池水道與暖身",
       "sentences": [
         {
-          "id": "pmw-1",
+          "id": "pl-1",
           "tone": "casual",
           "toneLabel": "輕鬆自然",
-          "en": "Alright, let’s not keep everyone much longer.",
-          "zh": "好啦，就不耽誤大家太久了。",
-          "context": "會議接近尾聲時的自然收尾。"
+          "en": "Mind if we split this lane for a bit?",
+          "zh": "介意我們先共用這條水道一下嗎？",
+          "context": "泳池人多時的禮貌溝通。"
         },
         {
-          "id": "pmw-2",
+          "id": "pl-2",
           "tone": "warm",
           "toneLabel": "溫暖親切",
-          "en": "Thanks for flagging that early—it saves us a lot of rework.",
-          "zh": "謝謝你提早提醒，幫我們省了好多重工。",
-          "context": "跨團隊協作時很有溫度的肯定。"
+          "en": "Take your time at the wall—I’m just doing easy laps.",
+          "zh": "在池壁休息沒關係，我只是輕鬆游幾趟。",
+          "context": "降低同道泳客的壓力。"
         },
         {
-          "id": "pmw-3",
+          "id": "pl-3",
           "tone": "pro",
           "toneLabel": "得體專業",
-          "en": "I’ll circulate the action items and owners right after this call.",
-          "zh": "會後我會立刻把待辦事項與負責人發給大家。",
-          "context": "收斂共識與責任歸屬。"
+          "en": "A few shoulder mobility drills before getting in makes a big difference.",
+          "zh": "下水前先做幾組肩膀活動度暖身，差很多。",
+          "context": "分享運動習慣。"
         }
       ],
       "vocab": [
         {
-          "word": "rework",
+          "word": "lap",
           "pos": "noun",
-          "meaning": "重工、返工",
-          "example": "Clear specs reduce rework during validation."
+          "meaning": "一趟、一圈",
+          "example": "I swam twenty laps before breakfast."
         },
         {
-          "word": "circulate",
-          "pos": "verb",
-          "meaning": "傳閱、分發",
-          "example": "Please circulate the deck before noon."
+          "word": "mobility",
+          "pos": "noun",
+          "meaning": "關節活動度",
+          "example": "Hip mobility helps prevent lower-back tightness."
         }
       ],
       "quiz": {
-        "id": "q-pmw",
-        "prompt": "會議結束要同步後續行動清單，哪句最得體？",
+        "id": "q-pl",
+        "prompt": "想說「我游了二十趟」，英文常用哪個字？",
         "options": [
           {
-            "text": "A. I’ll circulate the action items and owners right after this call.",
+            "text": "A. laps",
             "correct": true,
-            "feedback": "答對了！清楚交代行動項與負責人。"
+            "feedback": "答對了！游泳或跑步繞圈都常用 laps。"
           },
           {
-            "text": "B. Everybody knows what to do, probably.",
+            "text": "B. floors",
             "correct": false,
-            "feedback": "缺乏明確對齊。"
+            "feedback": "floors 是樓層。"
           }
         ]
       }
     },
     {
-      "id": "schedule-alignment",
-      "title": "07 · 職場時程對齊",
+      "id": "recovery-stretch-chat",
+      "title": "33 · 收操伸展與痠痛",
       "sentences": [
         {
-          "id": "sa-1",
+          "id": "rs-1",
           "tone": "casual",
           "toneLabel": "輕鬆自然",
-          "en": "Are we still on track for Friday?",
-          "zh": "我們週五的進度還照常嗎？",
-          "context": "快速確認專案是否如期。"
+          "en": "Five minutes of stretching saves me from walking like a robot.",
+          "zh": "伸展五分鐘能讓我明天不會走得像機器人。",
+          "context": "運動後收操的輕鬆玩笑。"
         },
         {
-          "id": "sa-2",
+          "id": "rs-2",
           "tone": "warm",
           "toneLabel": "溫暖親切",
-          "en": "Let me know if you need a hand clearing any blockers.",
-          "zh": "如果有卡關的地方需要幫忙，隨時跟我說。",
-          "context": "展現支持與合作意願。"
+          "en": "Don’t push through sharp pain—ease back a notch.",
+          "zh": "遇到尖銳的痛不要硬撐，強度稍微降一格。",
+          "context": "提醒夥伴注意安全。"
         },
         {
-          "id": "sa-3",
+          "id": "rs-3",
           "tone": "pro",
           "toneLabel": "得體專業",
-          "en": "We may need a two-day buffer to finalize the verification report.",
-          "zh": "我們可能需要兩天的緩衝時間來定稿驗證報告。",
-          "context": "專業且提前預警風險。"
+          "en": "Hydration and light recovery matter just as much as the session itself.",
+          "zh": "補水與輕度恢復跟訓練本身一樣重要。",
+          "context": "聊體能管理。"
         }
       ],
       "vocab": [
         {
-          "word": "blocker",
-          "pos": "noun",
-          "meaning": "阻礙、卡點",
-          "example": "Let’s escalate this blocker to the manager today."
-        },
-        {
-          "word": "buffer",
-          "pos": "noun",
-          "meaning": "緩衝時間",
-          "example": "Always build a small buffer into your timeline."
-        }
-      ],
-      "quiz": {
-        "id": "q-sa",
-        "prompt": "想表達「進度需要預留一點緩衝時間」，最適合用哪個詞？",
-        "options": [
-          {
-            "text": "A. buffer",
-            "correct": true,
-            "feedback": "答對了！buffer 就是緩衝期。"
-          },
-          {
-            "text": "B. deadline",
-            "correct": false,
-            "feedback": "deadline 是截止日。"
-          }
-        ]
-      }
-    },
-    {
-      "id": "async-handoff-notes",
-      "title": "26 · 跨時區交接與留註",
-      "sentences": [
-        {
-          "id": "ah-1",
-          "tone": "casual",
-          "toneLabel": "輕鬆自然",
-          "en": "Leaving a quick note before I sign off for the day.",
-          "zh": "下線前先留個簡短備註給你。",
-          "context": "跨時區協作時很自然的交接開場。"
-        },
-        {
-          "id": "ah-2",
-          "tone": "warm",
-          "toneLabel": "溫暖親切",
-          "en": "No rush on this—pick it up whenever your morning gets going.",
-          "zh": "這件事不急，等你早上開工再接手就好。",
-          "context": "避免給對方不必要的時間壓力。"
-        },
-        {
-          "id": "ah-3",
-          "tone": "pro",
-          "toneLabel": "得體專業",
-          "en": "I’ve highlighted the open questions in bold so it’s easy to scan.",
-          "zh": "我把待確認的問題標成粗體了，方便你快速掃過。",
-          "context": "提升非同步溝通效率。"
-        }
-      ],
-      "vocab": [
-        {
-          "word": "sign off",
+          "word": "ease back",
           "pos": "phrase",
-          "meaning": "結束工作、下線",
-          "example": "I’m signing off around 6 p.m. local time."
+          "meaning": "放緩、減輕強度",
+          "example": "I’m easing back on intervals this week."
         },
         {
-          "word": "async",
+          "word": "hydration",
+          "pos": "noun",
+          "meaning": "補水、水分補充",
+          "example": "Good hydration helps during long rallies."
+        }
+      ],
+      "quiz": {
+        "id": "q-rs",
+        "prompt": "建議對方「強度稍微降一點、別硬撐」，哪個片語最合適？",
+        "options": [
+          {
+            "text": "A. ease back",
+            "correct": true,
+            "feedback": "答對了！ease back 是放緩或減量的自然說法。"
+          },
+          {
+            "text": "B. speed up",
+            "correct": false,
+            "feedback": "speed up 是加快。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "housewarming-gift-chat",
+      "title": "34 · 挑禮物與送禮心意",
+      "sentences": [
+        {
+          "id": "hg-1",
+          "tone": "casual",
+          "toneLabel": "輕鬆自然",
+          "en": "I figured something practical beats another knickknack.",
+          "zh": "我覺得實用的東西比小擺設耐看多了。",
+          "context": "聊挑禮物的想法。"
+        },
+        {
+          "id": "hg-2",
+          "tone": "warm",
+          "toneLabel": "溫暖親切",
+          "en": "It’s the thought that counts—and you really nailed their taste.",
+          "zh": "心意最重要，而且你超精準抓到他們的品味。",
+          "context": "稱讚別人挑禮物很用心。"
+        },
+        {
+          "id": "hg-3",
+          "tone": "pro",
+          "toneLabel": "得體專業",
+          "en": "A classic, understated piece usually fits any style best.",
+          "zh": "經典低調的款式通常最能融入各種風格。",
+          "context": "給送禮建議時很得體。"
+        }
+      ],
+      "vocab": [
+        {
+          "word": "understated",
           "pos": "adj",
-          "meaning": "非同步的",
-          "example": "Async updates keep global teams moving."
+          "meaning": "低調內斂的",
+          "example": "I prefer understated packaging."
+        },
+        {
+          "word": "nail",
+          "pos": "verb",
+          "meaning": "精準掌握、做得超到位",
+          "example": "You totally nailed the color choice."
         }
       ],
       "quiz": {
-        "id": "q-ah",
-        "prompt": "想表示「這件事不急，你開工再看就好」，哪句最自然？",
+        "id": "q-hg",
+        "prompt": "想誇獎對方「挑得超準、完全對味」，口語可以用哪個動詞？",
         "options": [
           {
-            "text": "A. No rush on this—pick it up whenever your morning gets going.",
+            "text": "A. nailed",
             "correct": true,
-            "feedback": "答對了！既體貼又清楚。"
+            "feedback": "答對了！nail it 在口語裡就是精準命中。"
           },
           {
-            "text": "B. Ignore it until your soul wakes up.",
+            "text": "B. hammered",
             "correct": false,
-            "feedback": "不是自然表達。"
+            "feedback": "不是這個意思。"
           }
         ]
       }
     },
     {
-      "id": "scope-check-chat",
-      "title": "27 · 需求範圍確認",
+      "id": "declutter-weekend-chat",
+      "title": "35 · 斷捨離與桌面整理",
       "sentences": [
         {
-          "id": "sc-1",
+          "id": "dw-1",
           "tone": "casual",
           "toneLabel": "輕鬆自然",
-          "en": "Just making sure we’re solving the right problem first.",
-          "zh": "先確認我們解決的是對的問題。",
-          "context": "討論初期拉回焦點。"
+          "en": "Clearing off my desk always tricks my brain into focusing.",
+          "zh": "把桌面清乾淨總能騙大腦進入專心模式。",
+          "context": "聊整理習慣。"
         },
         {
-          "id": "sc-2",
+          "id": "dw-2",
           "tone": "warm",
           "toneLabel": "溫暖親切",
-          "en": "Great idea—let’s park that for phase two so we don’t slip.",
-          "zh": "好點子！我們先放進第二階段，免得時程往後拖。",
-          "context": "肯定想法同時守住交付節奏。"
+          "en": "One drawer at a time—no need to overhaul the whole place.",
+          "zh": "一次清一個抽屜就好，不用一次大翻修。",
+          "context": "給正在整理的人一點鼓勵。"
         },
         {
-          "id": "sc-3",
+          "id": "dw-3",
           "tone": "pro",
           "toneLabel": "得體專業",
-          "en": "Could we clarify the acceptance criteria before committing to the sprint?",
-          "zh": "在承諾這個迭代前，我們可以先釐清驗收標準嗎？",
-          "context": "專業確認交付邊界。"
+          "en": "Keeping only active cables and notes cuts down daily friction.",
+          "zh": "只留目前在用的線材與筆記，能減少每天的摩擦成本。",
+          "context": "聊工作區效率。"
         }
       ],
       "vocab": [
         {
-          "word": "park",
+          "word": "overhaul",
           "pos": "verb",
-          "meaning": "暫緩、先擱置",
-          "example": "Let’s park the UI tweaks until next week."
+          "meaning": "徹底改造、大翻修",
+          "example": "We don’t need to overhaul the whole workflow today."
         },
         {
-          "word": "acceptance criteria",
+          "word": "friction",
           "pos": "noun",
-          "meaning": "驗收標準",
-          "example": "Everyone agreed on the acceptance criteria."
+          "meaning": "阻力、摩擦成本",
+          "example": "Shorter checklists reduce friction."
         }
       ],
       "quiz": {
-        "id": "q-sc",
-        "prompt": "開會時想說「這個點子先暫緩、放進下一階段」，哪個動詞最道地？",
+        "id": "q-dw",
+        "prompt": "想說「不用一次大翻修」，哪個字最貼切？",
         "options": [
           {
-            "text": "A. park",
+            "text": "A. overhaul",
             "correct": true,
-            "feedback": "答對了！park an idea 是很常見的職場口語。"
+            "feedback": "答對了！overhaul 指全面檢修或大改造。"
           },
           {
-            "text": "B. reverse",
+            "text": "B. repaint",
             "correct": false,
-            "feedback": "reverse 是倒退或反轉。"
+            "feedback": "repaint 單指重新油漆。"
           }
         ]
       }
     },
     {
-      "id": "photo-spot-etiquette",
-      "title": "28 · 景點拍照與禮貌借過",
+      "id": "hotel-checkin-chat",
+      "title": "08 · 飯店入住與寄放",
       "sentences": [
         {
-          "id": "ps-1",
+          "id": "hc-1",
           "tone": "casual",
           "toneLabel": "輕鬆自然",
-          "en": "Mind if we snap a quick photo before it gets crowded?",
-          "zh": "趁還沒變擠之前，我們可以快拍一張嗎？",
-          "context": "熱門景點很實用的問法。"
+          "en": "Is it alright if we leave our bags here for a bit?",
+          "zh": "我們可以先把行李寄放在這裡一下嗎？",
+          "context": "提早抵達飯店時最常用的口語。"
         },
         {
-          "id": "ps-2",
+          "id": "hc-2",
           "tone": "warm",
           "toneLabel": "溫暖親切",
-          "en": "Would you like me to take one of you two as well?",
-          "zh": "要不要我也幫你們兩位拍一張？",
-          "context": "互相幫忙拍照的友善互動。"
+          "en": "Thanks so much—we’re really excited to explore the neighborhood.",
+          "zh": "太感謝了，我們很期待逛逛這附近。",
+          "context": "拉近與櫃檯人員的互動。"
         },
         {
-          "id": "ps-3",
+          "id": "hc-3",
           "tone": "pro",
           "toneLabel": "得體專業",
-          "en": "Excuse me, could we step aside for just a moment to let people pass?",
-          "zh": "不好意思，我們先往旁邊站一下，讓大家通過。",
-          "context": "維持動線的禮貌提醒。"
+          "en": "Could we request a quiet room on a higher floor, if available?",
+          "zh": "請問如果方便的話，可以安排高樓層安靜一點的房間嗎？",
+          "context": "禮貌提出住宿偏好。"
         }
       ],
       "vocab": [
         {
-          "word": "snap",
-          "pos": "verb",
-          "meaning": "隨手拍、快拍",
-          "example": "Let’s snap a picture by the entrance."
+          "word": "neighborhood",
+          "pos": "noun",
+          "meaning": "街區、附近一帶",
+          "example": "This neighborhood has great coffee shops."
         },
         {
-          "word": "step aside",
-          "pos": "phrase",
-          "meaning": "往旁邊讓開一下",
-          "example": "Please step aside from the doorway."
+          "word": "available",
+          "pos": "adj",
+          "meaning": "可用的、有空的",
+          "example": "Early check-in is available upon request."
         }
       ],
       "quiz": {
-        "id": "q-ps",
-        "prompt": "想問路人要不要幫他們拍合照，哪句最自然？",
+        "id": "q-hc",
+        "prompt": "想禮貌詢問能否先寄放行李，哪句最自然？",
         "options": [
           {
-            "text": "A. Would you like me to take one of you two as well?",
+            "text": "A. Is it alright if we leave our bags here for a bit?",
             "correct": true,
-            "feedback": "答對了！親切又自然。"
+            "feedback": "答對了！口語自然又禮貌。"
           },
           {
-            "text": "B. Do you want my lens service?",
+            "text": "B. Hold my luggage right now.",
             "correct": false,
-            "feedback": "不自然。"
+            "feedback": "語氣過於命令。"
           }
         ]
       }
